@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>실례하겠냥 캐릭터 만들기</title>
 <meta name="claude:search" content="고양이 소셜 메타버스 '실례하겠냥'의 게임 속 캐릭터 생성 화면. 옥상 광장 배경 앞에서 로우폴리 3D 고양이의 털색, 무늬, 눈 색, 포즈, 옷·신발·모자·가방 같은 액세서리, 이름을 고르고 고양이 등록증 카드로 완성한다. 만든 고양이를 3마리까지 저장해 좌우 화살표로 바꿔 볼 수 있다. 게임 HUD처럼 두꺼운 테두리의 아이콘 탭과 아이템 트레이로 구성된 캐릭터 커스터마이저.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="실례하겠냥"><meta name="theme-color" content="#5B4BA0">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2F2660;--pu:#5B4BA0;--lav:#EEE7FF;--mint:#A6DCC6;--yel:#FFD24D;--f:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -82,7 +84,7 @@ body.ingame .slots,body.ingame .sw{display:none}
 <img class="tlg" src="logo.png" alt="">
 <div class="tws"><span class="c1">실</span><span class="c2">례</span><span class="c3">하</span><span class="c4">겠</span><span class="c5">냥<svg class="ears" viewBox="0 0 100 40" aria-hidden="true"><path d="M10 38 18 4 42 30Z M90 38 82 4 58 30Z" fill="#FFD24D" stroke="#2F2660" stroke-width="5" stroke-linejoin="round"/><path d="M19 30 21 16 31 28Z M81 30 79 16 69 28Z" fill="#FF9DB5"/></svg><svg class="tail" viewBox="0 0 60 90" aria-hidden="true"><path d="M8 84C40 80 52 60 44 40S20 14 40 6" fill="none" stroke="#2F2660" stroke-width="17" stroke-linecap="round"/><path d="M8 84C40 80 52 60 44 40S20 14 40 6" fill="none" stroke="#FFD24D" stroke-width="8" stroke-linecap="round"/></svg></span></div>
 <svg class="paws" viewBox="0 0 120 30" aria-hidden="true"><g fill="#2F2660" opacity=".85"><g transform="translate(14 18) rotate(-20)"><ellipse cx="0" cy="3" rx="6" ry="5"/><circle cx="-6" cy="-5" r="2.6"/><circle cx="-2" cy="-8" r="2.6"/><circle cx="3" cy="-8" r="2.6"/><circle cx="7" cy="-4" r="2.6"/></g><g transform="translate(46 12) rotate(15)"><ellipse cx="0" cy="3" rx="6" ry="5"/><circle cx="-6" cy="-5" r="2.6"/><circle cx="-2" cy="-8" r="2.6"/><circle cx="3" cy="-8" r="2.6"/><circle cx="7" cy="-4" r="2.6"/></g><g transform="translate(78 18) rotate(-20)"><ellipse cx="0" cy="3" rx="6" ry="5"/><circle cx="-6" cy="-5" r="2.6"/><circle cx="-2" cy="-8" r="2.6"/><circle cx="3" cy="-8" r="2.6"/><circle cx="7" cy="-4" r="2.6"/></g></g></svg></div>
-<p class="trib">고양이가 되어 서로의 집에 놀러 가는 메타버스</p><button class="out" id="tGo">입장</button></div></section>
+<p class="trib">고양이가 되어 서로의 집에 놀러 가는 메타버스</p><button class="out" id="tGo">입장</button><p id="tIos" hidden>아이폰은 아래 <b>공유</b> → <b>홈 화면에 추가</b>로 열면 주소창 없이 전체 화면이에요</p></div></section>
 <section id="select"><div class="tbg"></div><div class="sin"><button class="out sback" id="selBack">‹</button><h2>내 고양이</h2><p id="selHint"></p><div id="selList"></div>
 <button class="out" id="selNew">+ 새로 만들기</button></div>
 <div id="ncho"><div class="ncin"><h3>어떻게 만들까요?</h3>
@@ -382,13 +384,15 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 #ncPhoto{background:#E3F6EE}#ncCustom{background:#FFF6D6}#ncClose{grid-column:1/-1;height:46px;border-radius:6px;background:#fff;font-size:16px}
 @media(max-width:620px){.ncin{grid-template-columns:1fr}.nc{flex-direction:row;text-align:left;flex-wrap:wrap}.nc small{flex-basis:100%}}
 #gview2[aria-pressed=true]{background:var(--lav)}
+#tIos{margin:4px 0 0;max-width:min(420px,88vw);padding:8px 12px;background:rgba(255,255,255,.9);border:2px solid #2F2660;border-radius:6px;font-size:14px;color:#2F2660;line-height:1.4}#tIos b{font-weight:400;color:#5B4BA0}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
 <div id="gsetp" class="out gpanel" role="dialog" aria-label="설정"><b>설정</b>
  <div class="row"><span>시점</span><div class="seg" data-s="view"><button data-v="3">3인칭</button><button data-v="1">1인칭</button></div></div>
  <div class="row"><span>고양이 눈</span><div class="seg" data-s="eye"><button data-v="0">끔</button><button data-v="1">켬</button></div></div>
- <div class="row"><span>소리</span><div class="seg" data-s="snd"><button data-v="1">켬</button><button data-v="0">끔</button></div></div></div>
+ <div class="row"><span>소리</span><div class="seg" data-s="snd"><button data-v="1">켬</button><button data-v="0">끔</button></div></div>
+ <div class="row" id="gfullr"><span>전체 화면</span><div class="seg"><button id="gfull">켜기</button></div></div></div>
 <div id="gmovep" class="out gpanel" role="dialog" aria-label="이동"><b>어디로 갈까냥?</b>
  <button data-go="plaza">옥상 광장<small>친구들이 모이는 곳</small></button><button data-go="home">우리 집<small>내 집 꾸미기</small></button>
  <button data-go="nb">보리네 집<small>이웃 집 · 캣타워 꼭대기까지 점프!</small></button>
@@ -2358,7 +2362,15 @@ function drawSelect(){const g=$("selList");g.textContent="";
   $("selHint").textContent=count()?"함께 놀 고양이를 골라 주세요":"아직 저장한 고양이가 없어요. 새로 만들어 볼까요?"}
 function newCat(){CUR=-1;DRAFT=null;applyCat({fur:"#2B2A30",pat:"tuxedo",eyeL:"#E2A42E",eyeR:"#E2A42E",odd:false,pose:"stand",hat:"",glass:"",neck:"",cloth:"",shoe:"",bag:"",name:"까망"});S.tab="fur";ui();slotUI();scr("")}
 function newChoice(){$("ncho").classList.add("on")}
-function startInit(){$("ncPhoto").addEventListener("click",()=>{$("ncho").classList.remove("on");newCat();$("pmod").classList.add("on");try{$("pfile").click()}catch(e){}});
+function goFull(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;
+  const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)return;try{const p=f.call(el,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const IS_IOS=/iP(hone|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1&&!document.documentElement.requestFullscreen);
+const STANDALONE=matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone;
+function fullSync(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement),b=$("gfull");if(b){b.textContent=on?"끄기":"켜기";b.classList.toggle("on",on)}}
+function startInit(){const fr=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(!fr)$("gfullr").hidden=true;
+  $("gfull").addEventListener("click",()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else goFull()});
+  ["fullscreenchange","webkitfullscreenchange"].forEach(k=>document.addEventListener(k,()=>{fullSync();setTimeout(()=>dispatchEvent(new Event("resize")),120)}));fullSync();if(IS_IOS&&!STANDALONE&&window.top===window)$("tIos").hidden=false;
+  $("tGo").addEventListener("click",()=>{if(matchMedia("(pointer:coarse)").matches)goFull()});$("ncPhoto").addEventListener("click",()=>{$("ncho").classList.remove("on");newCat();$("pmod").classList.add("on");try{$("pfile").click()}catch(e){}});
   $("ncCustom").addEventListener("click",()=>{$("ncho").classList.remove("on");newCat()});$("ncClose").addEventListener("click",()=>$("ncho").classList.remove("on"));
   $("ncho").addEventListener("click",e=>{if(e.target.id==="ncho")$("ncho").classList.remove("on")});$("tGo").addEventListener("click",()=>{sndInit&&0;scr("select")});$("selNew").addEventListener("click",newChoice);$("selBack").addEventListener("click",()=>scr("title"));
   document.querySelector(".plate").addEventListener("click",()=>{if(!G.on)scr("select")});scr("title")}

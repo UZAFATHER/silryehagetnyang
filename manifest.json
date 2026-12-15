@@ -1,0 +1,1 @@
+{"name": "실례하겠냥", "short_name": "실례하겠냥", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#BFD9F2", "theme_color": "#5B4BA0", "icons": [{"src": "icon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon512.png", "sizes": "512x512", "type": "image/png"}]}
