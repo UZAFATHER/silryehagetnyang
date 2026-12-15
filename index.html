@@ -142,7 +142,10 @@ body:not(.ingame) #gexit,body:not(.ingame) #gpunch,body:not(.ingame) #gmark{disp
 #knob{width:80px;height:80px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);pointer-events:none}
 .gbtns{position:fixed;z-index:4;right:max(32px,env(safe-area-inset-right));bottom:calc(32px + env(safe-area-inset-bottom));gap:14px;align-items:flex-end}
 .gbtns button{border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.05}
-#gjump{width:128px;height:128px;background:var(--yel);font-size:26px;touch-action:none}
+#gjump{width:128px;height:128px;background:var(--yel);font-size:26px;touch-action:none;position:relative;--g:0}
+#gjump::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(#FF6B5E calc(var(--g)*1turn),rgba(255,255,255,.55) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));opacity:0;transition:opacity .15s;pointer-events:none}
+#gjump.ch::before{opacity:1}#gjump.ch{transform:scale(.94)}#gjump.full{animation:jfull .35s ease-in-out infinite alternate}
+@keyframes jfull{to{background:#FFB36B}}
 #gloaf{width:80px;height:80px;background:#fff;font-size:17px}
 .gcol{display:flex;flex-direction:column;gap:10px}
 @media(max-width:620px){.gtop{left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));width:170px;gap:8px}.gtop .pl{height:48px;border-radius:16px;padding:0 10px 0 8px;gap:8px}.gtop .pl svg{width:28px;height:28px}.gtop .pl b{font-size:18px}.gtop .pl small{display:none}
@@ -833,6 +836,7 @@ function gameFrame(t,dt){
   const walk=mag>.08&&G.ground;c.legs.forEach(l=>{l.g.rotation.x=walk?Math.sin(t/90+l.ph)*.55*mag:l.g.rotation.x*.8});
   if(c.tail)c.tail.rotation.z=Math.sin(t/300)*.12;
   if(walk&&!SIT)c.g.position.y+=Math.abs(Math.sin(t/90))*.05;
+  {const pw=G.jgauge?G.jgauge():0,sq=G.ground?pw:0;c.g.scale.set(1+.08*sq,1-.18*sq,1+.08*sq)}
   // items
   G.items.forEach(it=>{if(!it.on)return;it.g.rotation.y+=dt*2.5;it.g.position.y=it.base+Math.sin(t/300+it.base)*.12;
     if(it.g.position.distanceTo(tv.copy(G.p).setY(G.p.y+.5))<1.1){it.on=false;it.g.visible=false;G.churu++;$("gch").textContent=G.churu;toast(G.churu===G.items.length?"츄르를 모두 모았다냥!":"츄르 +1")}});
@@ -881,9 +885,14 @@ function gameFrame(t,dt){
  const end=e=>{if(e.pointerId!==id)return;id=null;kn.style.transform="";G.joy.x=G.joy.z=0};jz.addEventListener("pointerup",end);jz.addEventListener("pointercancel",end);
  let lx=null;cv.addEventListener("pointerdown",e=>{if(G.on){lx=e.clientX;G.drag=true}});cv.addEventListener("pointermove",e=>{if(G.on&&lx!==null){G.yaw-=(e.clientX-lx)*.008;lx=e.clientX}});
  const up2=()=>{lx=null;G.drag=false};cv.addEventListener("pointerup",up2);cv.addEventListener("pointercancel",up2);
- const jump=()=>{if(G.ground){if(G.sitting){G.sitting=false;G.gp=-1;setGameCat("walk")}G.vy=8.6;G.ground=false;sfx("jump")}};
+ /* 점프: 누르고 있을수록 게이지가 차서 더 높이 (최대 0.9초 충전) */
+ G.ch=0;const JB=$("gjump");
+ const jcharge=()=>{if(!G.ch){G.ch=performance.now();JB.classList.add("ch")}};
+ const jump=()=>{if(!G.ch)return;const pw=Math.min(1,(performance.now()-G.ch)/900);G.ch=0;JB.classList.remove("ch","full");JB.style.setProperty("--g",0);
+   if(G.ground){if(G.sitting){G.sitting=false;G.gp=-1;setGameCat("walk")}G.vy=8.6+5.6*pw*pw;G.ground=false;sfx("jump",.6+.4*pw)}};
+ G.jgauge=()=>{if(!G.ch)return 0;const pw=Math.min(1,(performance.now()-G.ch)/900);JB.style.setProperty("--g",pw);JB.classList.toggle("full",pw>=1);return pw};
  $("gsnd").addEventListener("click",()=>{SND.on=!SND.on;try{localStorage.setItem("silrye_sound",SND.on?"on":"off")}catch(e){}sndInit();if(SND.gain)SND.gain.gain.setTargetAtTime(SND.on?1:0,SND.ctx.currentTime,.05);if(SND.on&&G.on)bgmStart();sndUI()});sndUI();
- $("gjump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
+ $("gjump").addEventListener("pointerdown",e=>{e.preventDefault();JB.setPointerCapture&&JB.setPointerCapture(e.pointerId);jcharge()});for(const ev of["pointerup","pointercancel"])JB.addEventListener(ev,e=>{e.preventDefault();jump()});
  /* 포즈 휠: 화면 가운데 원형으로 펼쳐서 고름 */
  const GP=["stand","sit","knead","loaf","wash"];G.gp=-1;
  const ICO={stand:"M-14 8h28M-10 8v-12h20v12M8-4l6-10",sit:"M-8 10h18M-6 10c0-10 2-18 10-20M4-10l2-8 4 6",knead:"M-14 6h28M-8 6v-6M8 6v-10M-8 0l-3-6M8-4l3-6",loaf:"M-16 8h32M-14 8c0-10 8-14 16-14s14 4 14 14",wash:"M-8 10h16M-6 10c0-10 2-16 8-18M2-8l8-4 2 6"};
@@ -907,7 +916,7 @@ function gameFrame(t,dt){
  addEventListener("keydown",e=>{if(G.on&&(e.key==="f"||e.key==="F"||e.key==="Enter")&&$("gpunch").classList.contains("on"))punch()});
  
  $("gexit").addEventListener("click",exitGame);$("enter").addEventListener("click",enterGame);$("enter2").addEventListener("click",enterGame);
- addEventListener("keydown",e=>{if(!G.on)return;G.keys[e.key]=true;if(e.key===" "){e.preventDefault();jump()}});addEventListener("keyup",e=>{G.keys[e.key]=false});}
+ addEventListener("keydown",e=>{if(!G.on)return;G.keys[e.key]=true;if(e.key===" "){e.preventDefault();if(!e.repeat)jcharge()}});addEventListener("keyup",e=>{G.keys[e.key]=false;if(G.on&&e.key===" ")jump()});}
 
 /* ---------- 시트 기반 앉은 고양이 (정적 메시 + 부위 마스크) ---------- */
 let SIT=null;
