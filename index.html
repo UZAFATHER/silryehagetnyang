@@ -310,6 +310,15 @@ body.ingame .gtop .pl,body.ingame .gtop .vw,#gexit,#gsnd{display:none!important}
 @media(max-width:620px){#gmenu{left:14px;top:max(12px,env(safe-area-inset-top));gap:8px}#gset,#gmove{height:52px;font-size:16px}#gset{width:52px}#gset svg,#gmove svg{width:28px;height:28px}
  .gtop{top:calc(max(12px,env(safe-area-inset-top)) + 62px)!important;left:16px!important}.gtop .ch b,.gtop .on b{font-size:21px!important}.gpanel{left:12px;right:12px;min-width:0;top:calc(max(12px,env(safe-area-inset-top)) + 62px)}}
 @media (orientation:landscape) and (max-height:520px){#gmenu{top:8px}#gset,#gmove{height:46px;font-size:15px}#gset{width:46px}.gtop{top:60px!important}.gpanel{top:60px;max-height:calc(100vh - 70px);overflow:auto;padding:10px;gap:6px}#gmovep [data-go]{padding:6px 10px;font-size:15px}}
+#glog{position:fixed;z-index:4;left:max(28px,env(safe-area-inset-left));top:calc(max(24px,env(safe-area-inset-top)) + 124px);width:330px;background:#2F2660cc;border-radius:6px;color:#fff;font-size:15px;overflow:hidden}
+body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::before{content:"말하기로 인사해 보세요";opacity:.6}
+#glogt{width:100%;height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2F2660;color:#FFD24D;font-size:14px;text-align:left}
+#glogt em{margin-left:auto;width:0;height:0;border:6px solid transparent;border-top:7px solid #FFD24D;border-bottom:0}#glog.min #glogt em{border-top:0;border-bottom:7px solid #FFD24D}
+#glogn{font-style:normal;background:#E0524F;color:#fff;border-radius:3px;padding:0 6px;font-size:12px}
+#gloglist{padding:6px 10px 8px;display:flex;flex-direction:column;gap:3px;line-height:1.3}#gloglist div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gloglist b{font-weight:400;color:#BFE9D6}#gloglist .me b{color:#FFD24D}
+#glog.min{width:auto}#glog.min #gloglist{display:none}
+@media(max-width:620px){#gtoast{top:calc(max(12px,env(safe-area-inset-top)) + 232px)!important;white-space:normal;max-width:90vw;text-align:center}#glog{left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 102px);width:calc(100vw - 110px);font-size:13px}#glogt{height:26px;font-size:12px}}
+@media (orientation:landscape) and (max-height:520px){#glog{top:98px;width:280px;font-size:12px}#glogt{height:24px}#gloglist{padding:4px 8px}}
 </style>
 <button class="hud ent2 out" id="enter2">옥상 광장 가기</button><button class="hud ent2 ent3 out" id="enter3">우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button></div>
@@ -338,7 +347,7 @@ body.ingame .gtop .pl,body.ingame .gtop .vw,#gexit,#gsnd{display:none!important}
 <div id="gwarn" role="alert"><div class="bd"></div><div class="mid"><b>보따리 쥐가 나타났다!</b><small>가까이 가서 냥냥펀치로 잡아라냥</small></div><div class="bd"></div></div>
 <div id="gmark" aria-hidden="true">!</div>
 <div id="gwheel" role="dialog" aria-label="포즈 고르기"><svg id="gwsvg" viewBox="-200 -200 400 400"></svg></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="catvision" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".52 .38 .10 0 .04  .50 .40 .10 0 .04  .12 .28 .60 0 .05  0 0 0 1 0"/></filter></svg><div id="ghgt" class="out"><b>0m</b><small>최고 0m</small></div><div id="gtoast"></div><div id="gbub" class="out"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="catvision" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".52 .38 .10 0 .04  .50 .40 .10 0 .04  .12 .28 .60 0 .05  0 0 0 1 0"/></filter></svg><div id="ghgt" class="out"><b>0m</b><small>최고 0m</small></div><div id="glog" class="out empty" aria-live="polite"><button id="glogt" aria-expanded="true"><span>채팅</span><i id="glogn" hidden>0</i><em aria-hidden="true"></em></button><div id="gloglist"></div></div><div id="gtoast"></div><div id="gbub" class="out"></div>
 <style>
 .modal{position:fixed;inset:0;z-index:9;background:#2f2660cc;display:none;place-items:center;padding:16px;overflow:auto}
 .modal.on{display:grid;animation:pop .35s}
@@ -1456,6 +1465,13 @@ function menuInit(){$("gset").addEventListener("click",()=>menuOpen("gsetp"));$(
     if(id==="char"){exitGame();return}if(id===G.mode)return;if(G.edit)exitEdit();if(id==="tower")TOWER_DONE=false;goWorld(id);
     toast({plaza:"옥상 광장으로 왔다냥",home:"우리 집이다냥! 꾸미기로 집을 바꿔 보세요",tower:"점프만으로 꼭대기 황금 츄르까지!",nb:"실례하겠냥~ 보리네 집에 놀러 왔다냥"}[id])});
   cv.addEventListener("pointerdown",()=>menuOpen(null))}
+
+/* ---------- 채팅창 (왼쪽, 최근 4줄, 접기) ---------- */
+const CLOG=[];let CUNREAD=0;
+function chatLog(name,text,me){CLOG.push({name,text,me});if(CLOG.length>40)CLOG.shift();const box=$("glog");if(box.classList.contains("min")){CUNREAD++;$("glogn").textContent=CUNREAD;$("glogn").hidden=false}chatRender()}
+function chatRender(){const l=$("gloglist");l.textContent="";CLOG.slice(-4).forEach(m=>{const d=document.createElement("div"),b=document.createElement("b");b.textContent=m.name+": ";if(m.me)d.className="me";d.append(b,document.createTextNode(m.text));l.append(d)});
+  $("glog").classList.toggle("empty",!CLOG.length)}
+function chatLogInit(){$("glogt").addEventListener("click",()=>{const b=$("glog"),min=!b.classList.contains("min");b.classList.toggle("min",min);$("glogt").setAttribute("aria-expanded",!min);if(!min){CUNREAD=0;$("glogn").hidden=true}});chatRender()}
 /* ---------- 같이 놀기 (Firebase 실시간): 같은 맵(옥상 광장·보리네 집)에 있는 친구 고양이가 보임 ---------- */
 const FB_CONFIG={apiKey:"AIzaSyCsl8TNsfeikim4l7EIiFId6fGXodAajP8",authDomain:"silryehagetnyang.firebaseapp.com",databaseURL:"https://silryehagetnyang-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"silryehagetnyang",storageBucket:"silryehagetnyang.firebasestorage.app",messagingSenderId:"688311247437",appId:"1:688311247437:web:d171cca4b0c8c68ff73204"};
 const MP={chat:null,on:false,busy:false,db:null,me:null,ref:null,pr:null,o:new Map(),sent:0,lastKey:"",lookKey:""};
@@ -1476,7 +1492,7 @@ function mpLabel(name){const c=document.createElement("canvas"),x=c.getContext("
 function mpSet(k,v){if(!v||k===MP.me||typeof v!=="object")return;let o=MP.o.get(k);
   const look=v.l&&typeof v.l==="object"?v.l:{},lk=JSON.stringify(look)+"|"+(v.p||"walk");
   if(!o){o={k,tp:V(),f:0,g:null,lk:"",lbl:null};MP.o.set(k,o)}
-  if(v.c&&typeof v.c==='object'&&v.c.i!==o.ci){o.ci=v.c.i;o.say=String(v.c.s||"").slice(0,40);o.sayT=Date.now()+5000;o.sayNew=1}
+  if(v.c&&typeof v.c==='object'&&v.c.i!==o.ci){o.ci=v.c.i;o.say=String(v.c.s||"").slice(0,40);o.sayT=Date.now()+5000;o.sayNew=1;if(Date.now()-(+v.c.i||0)<15000&&String(v.w||"")===G.mode)chatLog(String((v.l&&v.l.name)||"냥이").slice(0,10),o.say,0)}
   o.w=String(v.w||"");o.t=+v.t||0;o.m=v.m?1:0;o.tp.set(+v.x||0,+v.y||0,+v.z||0);o.f=+v.f||0;
   if(o.lk!==lk){o.lk=lk;if(o.g){scene.remove(o.g);o.g.traverse(m=>{if(m.geometry&&m.geometry!==SIT.geo)m.geometry.dispose()})}
     const st=Object.assign({fur:"#F0A050",pat:"solid",eyeL:"#E2A42E",eyeR:"#E2A42E",odd:false,name:"냥이"},look,{pose:String(v.p||"walk")});
@@ -1499,7 +1515,7 @@ function mpTick(t,dt){if(!MP.on)return;const now=Date.now(),share=G.on&&MP_SHARE
   if(((t/500)|0)!==MP.ct){MP.ct=(t/500)|0;mpCount()}}
 /* ---------- 말하기: 채팅 + 이모트 (말풍선으로 머리 위에 5초) ---------- */
 const EMOTES=["냐옹~","반가워냥!","같이 놀자냥","츄르 줘냥","고마워냥","ㅋㅋㅋ","♥"];
-function chatSay(text){text=String(text||"").replace(/\s+/g," ").trim().slice(0,40);if(!text)return;
+function chatSay(text){text=String(text||"").replace(/\s+/g," ").trim().slice(0,40);if(!text)return;chatLog((S.name||"나")+" (나)",text,1);
   const b=$("gbub");b.textContent=text;b.classList.add("on");G.bubbleT=5;
   MP.chat={s:text,i:Date.now()};MP.sent=0;MP.lastKey=""}
 function chatBubble(text){const c=document.createElement("canvas"),x=c.getContext("2d"),f="bold 40px sans-serif";x.font=f;const w=Math.min(1000,x.measureText(text).width+56);
@@ -1676,7 +1692,7 @@ function gameFrame(t,dt){
  $("gpunch").addEventListener("pointerdown",e=>{e.preventDefault();punch()});
  addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input"))return;if(G.on&&(e.key==="f"||e.key==="F"||e.key==="Enter")&&$("gpunch").classList.contains("on"))punch()});
  
- $("gexit").addEventListener("click",exitGame);initEdit();chatInit();menuInit();$("enter").addEventListener("click",enterGame);$("enter2").addEventListener("click",enterGame);
+ $("gexit").addEventListener("click",exitGame);initEdit();chatInit();menuInit();chatLogInit();$("enter").addEventListener("click",enterGame);$("enter2").addEventListener("click",enterGame);
  addEventListener("keydown",e=>{if(!G.on||e.target.closest&&e.target.closest("input"))return;G.keys[e.key]=true;if(e.key===" "){e.preventDefault();if(!e.repeat)jcharge()}});addEventListener("keyup",e=>{G.keys[e.key]=false;if(G.on&&e.key===" ")jump()});}
 
 /* ---------- 시트 기반 앉은 고양이 (정적 메시 + 부위 마스크) ---------- */
