@@ -2090,11 +2090,11 @@ function poseAnim(pose,BN,BODY,body,C){
     if(pose==="stand")add("head",0,.15*Math.sin(t/1900),.05*Math.sin(t/1300));
     if(pose==="sit")add("head",0,.12*Math.sin(t/1900),.04*Math.sin(t/1300));
     if(pose==="knead"){ /* 꾹꾹이: 왼발 들기→꾸욱, 오른발 들기→꾸욱 … 한 발씩만 움직이고 몸 전체는 펌프질하지 않음. 누르는 쪽 어깨로만 체중 이동 */
-      const T=1.5,cyc=(t/1000)%(T*2),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let roll=0;
+      const T=1.6,cyc=(t/1000)%(T*2),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let roll=0;
       for(const [sd,o,sg] of[["L",0,1],["R",T,-1]]){const u=((cyc-o+T*2)%(T*2))/T;
-        let l=0,p=0;if(u<1){l=u<.32?sm(u/.32):1-sm((u-.32)/.22);p=sm((u-.5)/.1)*(1-sm((u-.85)/.15))}
-        add("upperarm."+sd,.6*l-.14*p,0,sg*.03*l);add("forearm."+sd,-1.2*l+.08*p,0,0);add("hand."+sd,1.45*l-.38*p,0,0);
-        roll+=sg*(p-.35*l)}
+        let l=0;if(u<1)l=u<.45?sm(u/.45):1-sm((u-.45)/.45);   /* 천천히 들었다가 천천히 내려놓기만 — 내려놓은 뒤 추가 누르기 없음 */
+        add("upperarm."+sd,.6*l,0,sg*.03*l);add("forearm."+sd,-1.2*l,0,0);add("hand."+sd,1.45*l,0,0);
+        roll-=sg*.35*l}
       add("chest",.04,0,-roll*.07);add("spine",-.02,roll*.03,-roll*.04);add("hips",0,0,roll*.015);
       add("neck",.03,0,0);add("head",0,roll*.06,roll*.03);add("ear.L",0,0,.04);add("ear.R",0,0,-.04)}
     if(pose==="wash"){const p=Math.sin(t/230);if(C.userData.tongue){const e=.45+.75*Math.min(1,Math.max(0,1.4*Math.sin(t/230+.6)));C.userData.tongue.scale.set(1,1,e)}add("upperarm.L",.08*p,0,0);add("forearm.L",.12*p,0,0);add("head",-.05*p,.04*p,0)}
