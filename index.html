@@ -990,7 +990,10 @@ function makeSit(st){
     H.add(mesh(new THREE.ConeGeometry(.045,.04,3),M({color:0xE07F92,roughness:.5,flatShading:true}),[...np.toArray()],[1,1,.7],[Math.PI/2,Math.PI,0]));
     const lm=M({color:0x3A2A2A,roughness:.6}),by=np.y-.03,bz=np.z-.008;
     H.add(mesh(new THREE.BoxGeometry(.01,.032,.01),lm,[np.x,np.y-.035,bz]));
-    for(const s of [-1,1])H.add(mesh(new THREE.BoxGeometry(.045,.01,.01),lm,[np.x+s*.02,by-.022,bz-.004],null,[0,0,s*.5]))}
+    for(const s of [-1,1])H.add(mesh(new THREE.BoxGeometry(.045,.01,.01),lm,[np.x+s*.02,by-.022,bz-.004],null,[0,0,s*.5]))
+    if(st.pose==="wash"){const tg=new THREE.Group();tg.position.set(np.x,by-.03,bz-.03);   /* 세수: 혀 내밀기 */
+      const tm=M({color:0xE8607A,roughness:.45});tg.add(mesh(sph(10,8),tm,[0,0,.035],[.036,.012,.05]));tg.add(mesh(new THREE.BoxGeometry(.003,.004,.05),M({color:0xC7445E}),[0,.009,.03]));
+      tg.rotation.x=.35;H.add(tg);C.userData.tongue=tg}}
   /* 안경: 두 눈 위치 기준 */
   if(st.glass&&d.a.eyeL&&d.a.eyeR){const L=rel(d.a.eyeL),Rr=rel(d.a.eyeR),c=L.clone().add(Rr).multiplyScalar(.5),hw=Math.abs(L.x-Rr.x)/2,g=new THREE.Group();
     g.position.copy(c).add(V(0,.01,.075));const fr=M({color:0x16141C,roughness:.35});
@@ -1132,14 +1135,15 @@ function poseAnim(pose,BN,BODY,body,C){
       add("head",.04*mv*Math.sin(ph*2),0,0);add("spine",0,0,.025*mv*s);}
     if(pose==="stand")add("head",0,.15*Math.sin(t/1900),.05*Math.sin(t/1300));
     if(pose==="sit")add("head",0,.12*Math.sin(t/1900),.04*Math.sin(t/1300));
-    if(pose==="knead"){ /* 꾹꾹이: 발을 바닥에서 거의 떼지 않고, 양발 번갈아 앞·아래로 지그시 밀어 누름 (반죽 누르듯) */
-      const ph=t/1000*Math.PI*2*.42;
-      for(const [sd,o] of[["L",0],["R",Math.PI]]){const p=(1-Math.cos(ph+o))/2,r=1-p,sq=Math.pow(p,3);   // p: 누르는 힘, r: 살짝 거둬들임
-        add("upperarm."+sd,-.16*r+.14*p,0,0);add("forearm."+sd,-.32*r+.08*p,0,0);add("hand."+sd,.5*r-.38*p-.1*sq,0,0)}
-      const pl=(1-Math.cos(ph))/2,pr=1-pl,sh=pl-pr;
-      add("chest",.05+.03*Math.abs(sh),0,(sh)*.05);add("spine",-.02,sh*.03,sh*.04);add("hips",0,0,-sh*.02);
-      add("neck",.03,0,0);add("head",.02*Math.abs(sh),-sh*.04,0);add("ear.L",0,0,.04);add("ear.R",0,0,-.04)}
-    if(pose==="wash"){const p=Math.sin(t/230);add("upperarm.L",.08*p,0,0);add("forearm.L",.12*p,0,0);add("head",-.05*p,.04*p,0)}
+    if(pose==="knead"){ /* 꾹꾹이: 한 발씩 천천히 들어 올렸다가 → 앞·아래로 꾸욱 눌러 잠깐 버티고 → 다른 발로 교대 */
+      const T=3.4,cyc=(t/1000)%(T*2),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let wl=0;
+      for(const [sd,o,sg] of[["L",0,1],["R",T,-1]]){const u=((cyc-o+T*2)%(T*2))/T;   // 0~1: 이 발 차례, 1~2: 쉬는 중(바닥 지지)
+        let l=0,p=0;if(u<1){l=u<.32?sm(u/.32):u<.58?1-sm((u-.32)/.26):0;p=sm((u-.45)/.17)*(1-sm((u-.86)/.14));wl+=sg*Math.max(l,p*.6)}
+        add("upperarm."+sd,-.5*l+.12*p,0,sg*.04*l);add("forearm."+sd,-1.35*l+.1*p,0,0);add("hand."+sd,1.0*l-.32*p,0,0)}
+      const pr=Math.max(0,Math.sin(Math.PI*Math.min(1,((cyc%T)/T-.45)/.45)))*((cyc%T)/T>.45?1:0);   // 누를 때 몸무게 실림
+      add("chest",.04+.07*pr,0,-wl*.05);add("spine",-.02+.02*pr,wl*.03,-wl*.04);add("hips",0,0,wl*.02);
+      add("neck",.03-.03*pr,0,0);add("head",-.03*pr,wl*.05,0);add("ear.L",0,0,.04);add("ear.R",0,0,-.04)}
+    if(pose==="wash"){const p=Math.sin(t/230);if(C.userData.tongue){const e=.45+.75*Math.min(1,Math.max(0,1.4*Math.sin(t/230+.6)));C.userData.tongue.scale.set(1,1,e)}add("upperarm.L",.08*p,0,0);add("forearm.L",.12*p,0,0);add("head",-.05*p,.04*p,0)}
     if(pose==="loaf"){add("head",0,.12*Math.sin(t/2300),0);const br=Math.sin(t/900)*.012;add("spine",br,0,0);add("chest",-br,0,0)}
     if(C.userData.punch){const e=(performance.now()-C.userData.punch)/380;if(e<1){const a=Math.sin(Math.PI*Math.min(1,e*1.4));add("upperarm.R",-1.5*a,0,-.15*a);add("forearm.R",-.9*a,0,0);add("hand.R",.5*a,0,0);add("chest",-.18*a,0,0);add("head",.1*a,0,0)}else C.userData.punch=0}
     names.forEach(n=>{const c=cur[n],o=off[n]||[0,0,0];BN[n].rotation.set(c[0]+o[0],c[1]+o[1],c[2]+o[2])});
