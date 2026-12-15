@@ -1693,6 +1693,11 @@ function sfxPunch(hit){const c=SND.ctx;if(!c||!SND.on)return;if(c.state==="suspe
   ng.gain.setValueAtTime(.55*v,t);ng.gain.exponentialRampToValueAtTime(.001,t+.12);ns.connect(bp);bp.connect(ng);ng.connect(SND.gain);ns.start(t);
   const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(hit?190:150,t);o.frequency.exponentialRampToValueAtTime(45,t+.16);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7*v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(SND.gain);o.start(t);o.stop(t+.22)}
+/* 잡힌 쥐: "찍!" 한 번 높게 */
+function sfxSqueak(delay=0){const c=SND.ctx;if(!c||!SND.on)return;if(c.state==="suspended")c.resume();const t=c.currentTime+.01+delay,o=c.createOscillator(),g=c.createGain(),v=c.createOscillator(),vg=c.createGain();
+  o.type="triangle";o.frequency.setValueAtTime(2600,t);o.frequency.exponentialRampToValueAtTime(4200,t+.06);o.frequency.exponentialRampToValueAtTime(2900,t+.17);
+  v.frequency.value=38;vg.gain.value=180;v.connect(vg);vg.connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.012);g.gain.setValueAtTime(.2,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g);g.connect(SND.gain);o.start(t);o.stop(t+.2);v.start(t);v.stop(t+.2)}
 function sndUI(){const b=$("gsnd");b.setAttribute("aria-pressed",SND.on);b.setAttribute("aria-label",SND.on?"소리 끄기":"소리 켜기");b.querySelector("span").textContent=SND.on?"소리":"음소거"}
 function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmStart();mpStart();
   G.on=true;spin.visible=false;ped.visible=rim.visible=false;scene.children.forEach(o=>{if(o.userData.stage)o.visible=false});HL.intensity=.55;L1.intensity=.8;
@@ -1825,7 +1830,7 @@ function gameFrame(t,dt){
  $("gwheel").addEventListener("keydown",e=>{const g=e.target.closest("[data-gp]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickPose(g.dataset.gp)}if(e.key==="Escape")pickPose(null)});
  /* 냥냥펀치: 가까이 있을 때만 크게 나타남 */
  const punch=()=>{if(!G.on||!G.cat)return;G.cat.g.userData.punch=performance.now();const m=G.mouse;if(!m.on){sfxPunch(false);return}
-   const d=tv.copy(m.g.position).sub(G.p);d.y=0;if(d.length()>3.4){sfxPunch(false);toast("조금 더 가까이!");return}sfxPunch(true);
+   const d=tv.copy(m.g.position).sub(G.p);d.y=0;if(d.length()>3.4){sfxPunch(false);toast("조금 더 가까이!");return}sfxPunch(true);sfxSqueak(.06);
    m.on=false;m.g.visible=false;G.churu+=5;sfxChuru(5);$("gch").textContent=G.churu;$("gpunch").classList.remove("on");toast("보따리 쥐를 잡았다! 보따리가 터져서 츄르 +5");G.nextMouse=22;
    const cs=[0xF4CF3F,0x8FD3B8,0xC9B6F2,0xF29AB8,0xF08A2E];for(let i=0;i<14;i++){const g=new THREE.Group();g.add(mesh(new THREE.BoxGeometry(.12,.38,.05),M({color:cs[i%5],roughness:.4})));g.add(mesh(new THREE.BoxGeometry(.13,.09,.06),M({color:0x8E64C9}),[0,.22,0]));
      g.position.copy(m.g.position).add(V(0,.7,0));G.world.add(g);const a=Math.random()*Math.PI*2;m.burst.push({g,v:V(Math.cos(a)*(2+Math.random()*2),4+Math.random()*3,Math.sin(a)*(2+Math.random()*2)),life:1.3})}};
