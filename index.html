@@ -1144,13 +1144,14 @@ function poseAnim(pose,BN,BODY,body,C){
       add("head",.04*mv*Math.sin(ph*2),0,0);add("spine",0,0,.025*mv*s);}
     if(pose==="stand")add("head",0,.15*Math.sin(t/1900),.05*Math.sin(t/1300));
     if(pose==="sit")add("head",0,.12*Math.sin(t/1900),.04*Math.sin(t/1300));
-    if(pose==="knead"){ /* 꾹꾹이(실제 동작 참고): 제자리걸음처럼 한 발씩 — 팔꿈치를 뒤로 빼며 무릎(앞발목)을 접어 발을 위로 들고(발가락 오므림) → 천천히 내려 바닥을 꾸욱 누르며 발가락 펴기 → 교대 */
-      const T=2.6,cyc=(t/1000)%(T*2),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let wl=0,pw=0;
+    if(pose==="knead"){ /* 꾹꾹이: 왼발 들기→꾸욱, 오른발 들기→꾸욱 … 한 발씩만 움직이고 몸 전체는 펌프질하지 않음. 누르는 쪽 어깨로만 체중 이동 */
+      const T=1.5,cyc=(t/1000)%(T*2),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let roll=0;
       for(const [sd,o,sg] of[["L",0,1],["R",T,-1]]){const u=((cyc-o+T*2)%(T*2))/T;
-        let l=0,p=0;if(u<1){l=u<.3?sm(u/.3):u<.42?1:1-sm((u-.42)/.26);p=sm((u-.6)/.12)*(1-sm((u-.88)/.12));wl+=sg*l;pw=Math.max(pw,p)}
-        add("upperarm."+sd,.56*l-.1*p,0,sg*.03*l);add("forearm."+sd,-1.16*l+.06*p,0,0);add("hand."+sd,1.4*l-.3*p,0,0)}
-      add("chest",.04+.06*pw,0,-wl*.05);add("spine",-.02+.02*pw,wl*.03,-wl*.04);add("hips",0,0,wl*.02);
-      add("neck",.03-.02*pw,0,0);add("head",-.04*pw,wl*.05,0);add("ear.L",0,0,.04);add("ear.R",0,0,-.04)}
+        let l=0,p=0;if(u<1){l=u<.32?sm(u/.32):1-sm((u-.32)/.22);p=sm((u-.5)/.1)*(1-sm((u-.85)/.15))}
+        add("upperarm."+sd,.6*l-.14*p,0,sg*.03*l);add("forearm."+sd,-1.2*l+.08*p,0,0);add("hand."+sd,1.45*l-.38*p,0,0);
+        roll+=sg*(p-.35*l)}
+      add("chest",.04,0,-roll*.07);add("spine",-.02,roll*.03,-roll*.04);add("hips",0,0,roll*.015);
+      add("neck",.03,0,0);add("head",0,roll*.06,roll*.03);add("ear.L",0,0,.04);add("ear.R",0,0,-.04)}
     if(pose==="wash"){const p=Math.sin(t/230);if(C.userData.tongue){const e=.45+.75*Math.min(1,Math.max(0,1.4*Math.sin(t/230+.6)));C.userData.tongue.scale.set(1,1,e)}add("upperarm.L",.08*p,0,0);add("forearm.L",.12*p,0,0);add("head",-.05*p,.04*p,0)}
     if(pose==="loaf"){add("head",0,.12*Math.sin(t/2300),0);const br=Math.sin(t/900)*.012;add("spine",br,0,0);add("chest",-br,0,0)}
     if(C.userData.punch){const e=(performance.now()-C.userData.punch)/380;if(e<1){const a=Math.sin(Math.PI*Math.min(1,e*1.4));add("upperarm.R",-1.5*a,0,-.15*a);add("forearm.R",-.9*a,0,0);add("hand.R",.5*a,0,0);add("chest",-.18*a,0,0);add("head",.1*a,0,0)}else C.userData.punch=0}
