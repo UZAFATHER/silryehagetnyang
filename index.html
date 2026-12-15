@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .dice:active,.go:active,.tab:active,.it:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #tag{position:fixed;z-index:2;transform:translate(-50%,-100%);background:#fff;border-radius:6px;padding:8px 22px 10px;font-size:30px;color:var(--ink);white-space:nowrap;pointer-events:none}
 #tag::after{content:"";position:absolute;left:50%;bottom:-27px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink)}
-#tag.side{transform:translate(0,-50%)}#tag.side::after{left:-20px;bottom:auto;top:50%;margin:-10px 0 0;border-top-color:transparent;border-right-color:var(--ink)}
+#tag.side{transform:translate(0,-50%)}#tag.side::after{left:auto;right:-20px;bottom:auto;top:50%;margin:-10px 0 0;border-top-color:transparent;border-left-color:var(--ink)}
 #tag i{font-style:normal;color:#E0607A;margin-right:4px}
 .load{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;color:#fff;text-shadow:0 2px 4px #2f2660aa;z-index:1}
 </style>
@@ -2032,7 +2032,7 @@ let lastT=0;
   const top=SIT?(S.pose==="loaf"?1.62:S.pose==="stand"||S.pose==="walk"?(SIT.top||2)+.45:2.35):2.92;
   hp.set(0,top,S.pose==="loaf"?.7:.4).applyAxisAngle(V(0,1,0),ang);if(cat)hp.y+=cat.position.y;hp.project(cam);
   const side=innerWidth<620&&innerHeight>innerWidth;tag.classList.toggle("side",side);   /* 세로 폰: 이름표를 머리 옆으로 → 고양이를 가리지 않음 */
-  if(side){const hx=(hp.x+1)/2*innerWidth,hy=(1-hp.y)/2*innerHeight;tag.style.left=Math.min(innerWidth-tag.offsetWidth-8,hx+innerWidth*.14)+"px";tag.style.top=Math.max(150,hy+innerHeight*.06)+"px"}
+  if(side){const hx=(hp.x+1)/2*innerWidth,hy=(1-hp.y)/2*innerHeight;tag.style.left=Math.max(8,hx-innerWidth*.14-tag.offsetWidth)+"px";tag.style.top=Math.max(150,hy+innerHeight*.06)+"px"}
   else{tag.style.left=((hp.x+1)/2*innerWidth)+"px";tag.style.top=Math.max(tag.offsetHeight+((innerWidth>innerHeight&&innerHeight<=520)?142:14),(1-hp.y)/2*innerHeight)+"px"}
 })();
 
