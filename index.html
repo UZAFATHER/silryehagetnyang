@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>실례하겠냥 캐릭터 만들기</title>
-<meta name="claude:search" content="고양이 소셜 메타버스 '실례하겠냥'의 게임 속 캐릭터 생성 화면. 옥상 광장 배경 앞에서 로우폴리 3D 고양이의 털색, 무늬, 눈 색, 포즈, 옷·신발·모자·가방 같은 액세서리, 이름을 고르고 냥민등록증 카드로 완성한다. 만든 고양이를 3마리까지 저장해 좌우 화살표로 바꿔 볼 수 있다. 게임 HUD처럼 두꺼운 테두리의 아이콘 탭과 아이템 트레이로 구성된 캐릭터 커스터마이저.">
+<meta name="claude:search" content="고양이 소셜 메타버스 '실례하겠냥'의 게임 속 캐릭터 생성 화면. 옥상 광장 배경 앞에서 로우폴리 3D 고양이의 털색, 무늬, 눈 색, 포즈, 옷·신발·모자·가방 같은 액세서리, 이름을 고르고 고양이 등록증 카드로 완성한다. 만든 고양이를 3마리까지 저장해 좌우 화살표로 바꿔 볼 수 있다. 게임 HUD처럼 두꺼운 테두리의 아이콘 탭과 아이템 트레이로 구성된 캐릭터 커스터마이저.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2F2660;--pu:#5B4BA0;--lav:#EEE7FF;--mint:#A6DCC6;--yel:#FFD24D;--f:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -233,8 +233,8 @@ body:not(.ingame) #gexit,body:not(.ingame) #gpunch,body:not(.ingame) #gmark{disp
 .mb .sv{background:var(--mint)}
 .enter{display:block;width:100%;height:58px;margin-top:12px;border-radius:16px;background:var(--yel);font-size:22px}
 </style>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="완성된 냥민등록증">
-<div class="mc"><h3>냥민 등록 완료!</h3><img id="cardImg" alt="완성된 고양이 캐릭터 카드"><p id="saveHint">카드를 길게 눌러 저장하거나 화면을 캡처하세요</p>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="완성된 고양이 등록증">
+<div class="mc"><h3>고양이 등록 완료!</h3><img id="cardImg" alt="완성된 고양이 캐릭터 카드"><p id="saveHint">카드를 길게 눌러 저장하거나 화면을 캡처하세요</p>
 <button class="out enter" id="enter">옥상 광장 입장하기</button>
 <div class="mb"><button class="out" id="again">다시 꾸미기</button><button class="sv out" id="save" hidden>이미지 저장</button></div></div>
 </div>
@@ -1226,7 +1226,7 @@ async function card(){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   spin.rotation.y=.55;hop=0;if(cat)cat.position.y=0;
   cam.clearViewOffset();cam.fov=24;cam.aspect=cv.width/cv.height;cam.updateProjectionMatrix();R.render(scene,cam);
-  const W=900,Hh=1320,c=document.createElement("canvas");c.width=W;c.height=Hh;const g=c.getContext("2d");
+  const W=900,Hh=1060,c=document.createElement("canvas");c.width=W;c.height=Hh;const g=c.getContext("2d");
   try{await document.fonts.ready}catch(e){}
   g.fillStyle="#2F2660";g.fillRect(0,0,W,Hh);
   g.fillStyle="#fff";rr(g,24,24,W-48,Hh-48,40);g.fill();
@@ -1236,18 +1236,10 @@ async function card(){
   else{g.fillStyle="#BFD9F2";g.fillRect(48,48,W-96,760)}
   const src=cv,box=720,s=box/src.height,dw=src.width*s;g.drawImage(src,(W-dw)/2,48+30,dw,box);g.restore();
   g.lineWidth=6;g.strokeStyle="#2F2660";rr(g,48,48,W-96,760,30);g.stroke();
-  g.fillStyle="#5B4BA0";rr(g,72,72,330,60,30);g.fill();g.fillStyle="#fff";g.font="34px Jua,sans-serif";g.fillText("실례하겠냥 냥민등록증",92,114);
+  g.font="34px Jua,sans-serif";const bt="실례하겠냥 고양이 등록증",bw=g.measureText(bt).width+40;g.fillStyle="#5B4BA0";rr(g,72,72,bw,60,30);g.fill();g.fillStyle="#fff";g.fillText(bt,92,114);
   g.fillStyle="#2F2660";g.font="84px Jua,sans-serif";g.fillText(S.name,64,910);
   const no="No."+String(Math.floor(Math.random()*9000)+1000);g.fillStyle="#8F8AA8";g.font="30px Jua,sans-serif";g.fillText(no,W-64-g.measureText(no).width,906);
-  const eye=S.odd&&S.eyeL!==S.eyeR?"오드아이 "+nameOf(EYE,S.eyeL)+"·"+nameOf(EYE,S.eyeR):nameOf(EYE,S.eyeL);
-  const acc=Object.keys(ACC).map(k=>nameOf(ACC[k][1],S[k])).filter(x=>x!=="없음").join(" · ")||"없음";
-  const cell=(k,v,x,y,w)=>{g.fillStyle="#EEE7FF";rr(g,x-8,y-40,w,58,16);g.fill();g.fillStyle="#5B4BA0";g.font="28px Jua,sans-serif";g.fillText(k,x+8,y);
-    g.fillStyle="#2F2660";let f=32;g.font=f+"px Jua,sans-serif";while(g.measureText(v).width>w-150&&f>18){f-=2;g.font=f+"px Jua,sans-serif"}g.fillText(v,x+130,y)};
-  const half=(W-128)/2-16;
-  cell("털색",nameOf(FUR,S.fur),64,990,half);cell("무늬",nameOf(PAT,S.pat),64+(W-128)/2,990,half);
-  cell("눈",eye,64,1068,W-128-8);
-  cell("액세서리",acc,64,1146,W-128-8);
-  g.fillStyle="#8F8AA8";g.font="24px Jua,sans-serif";const ft="고양이가 되어 서로의 집에 놀러 가는 메타버스";g.fillText(ft,(W-g.measureText(ft).width)/2,1252);
+  g.fillStyle="#8F8AA8";g.font="24px Jua,sans-serif";const ft="고양이가 되어 서로의 집에 놀러 가는 메타버스";g.fillText(ft,(W-g.measureText(ft).width)/2,990);
   size();
   $("cardImg").src=c.toDataURL("image/png");$("modal").classList.add("on");c.toBlob(b=>{dl=b},"image/png");
 }
