@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <div class="load" id="load">옥상 광장으로 가는 중…</div>
 <canvas id="cv" aria-label="3D 고양이 미리보기. 끌어서 돌릴 수 있어요"></canvas>
 <div id="tag" class="out"><i>♥</i><span id="tagName">치즈</span></div>
-<div class="hud plate out"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><g fill="#fff"><ellipse cx="20" cy="25" rx="7.5" ry="6.2"/><circle cx="11.5" cy="17" r="3.2"/><circle cx="17" cy="12" r="3.2"/><circle cx="23" cy="12" r="3.2"/><circle cx="28.5" cy="17" r="3.2"/></g></svg><div><b>캐릭터 만들기</b><small>옥상 광장 입장 전, 나만의 고양이</small></div></div>
+<div class="hud plate out" role="button" tabindex="0" title="고양이 선택으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><g fill="#fff"><ellipse cx="20" cy="25" rx="7.5" ry="6.2"/><circle cx="11.5" cy="17" r="3.2"/><circle cx="17" cy="12" r="3.2"/><circle cx="23" cy="12" r="3.2"/><circle cx="28.5" cy="17" r="3.2"/></g></svg><div><b>‹ 캐릭터 만들기</b><small>옥상 광장 입장 전, 나만의 고양이</small></div></div>
 <style>
 .slots{right:max(32px,env(safe-area-inset-right));top:calc(max(28px,env(safe-area-inset-top)) + 96px);width:84px;height:84px;border-radius:6px;background:var(--lav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;color:var(--ink)}
 .slots svg{width:34px;height:34px}.slots small{font-size:13px;color:var(--pu)}
@@ -68,10 +68,24 @@ body.ingame .slots,body.ingame .sw{display:none}
 #svToast{position:fixed;z-index:10;left:50%;top:84px;transform:translate(-50%,-10px);background:var(--ink);color:#fff;border-radius:6px;padding:8px 16px;font-size:16px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
 #svToast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<button class="hud slots out" id="photo" aria-label="우리 고양이 사진으로 만들기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 13h7l3-4h8l3 4h7v19H6z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="22" r="6" fill="#B9A2E6" stroke="#2F2660" stroke-width="3"/></svg><span>사진</span></button>
 <button class="hud slots out" id="slots" hidden aria-label="내 고양이 저장하기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20l6 6v22H8z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><rect x="13" y="6" width="12" height="9" fill="#5B4BA0"/><rect x="13" y="22" width="16" height="10" rx="2" fill="#FFD24D" stroke="#2F2660" stroke-width="2.5"/></svg><span>저장</span><small id="slotN">0/3</small></button>
 <button class="sw out" id="swL" aria-label="이전 고양이" hidden><svg viewBox="0 0 20 20"><path d="M13 3L6 10l7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="sw out" id="swR" aria-label="다음 고양이" hidden><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="svToast"></div>
+<div class="modal" id="pmod" role="dialog" aria-modal="true" aria-label="우리 고양이 사진으로 만들기"><div class="pm"><h3>📷 우리 고양이 사진으로</h3>
+<p id="phint">고양이가 잘 보이는 사진을 찍거나 골라 주세요. 사진은 이 기기 안에서만 분석해요.</p>
+<div id="pstage" hidden><canvas id="pcv"></canvas><div id="pbox" hidden></div></div><div id="pres"></div>
+<label class="pbtn out">사진 찍기 / 고르기<input type="file" id="pfile" accept="image/*" hidden></label>
+<div class="mb"><button class="sv out" id="papply" disabled>이렇게 만들기</button><button class="out" id="pclose">닫기</button></div></div></div>
+<section id="title" class="on"><div class="tbg"></div><div class="tin"><small>고양이 소셜 메타버스</small><div class="tlogo"><img src="logo.png" alt=""><h1><em>실</em>례하겠냥</h1></div>
+<p>고양이가 되어 서로의 집에 놀러 가는 메타버스</p><button class="out" id="tGo">입장</button></div></section>
+<section id="select"><div class="tbg"></div><div class="sin"><button class="out sback" id="selBack">‹</button><h2>내 고양이</h2><p id="selHint"></p><div id="selList"></div>
+<button class="out" id="selNew">+ 새로 만들기</button></div>
+<div id="ncho"><div class="ncin"><h3>어떻게 만들까요?</h3>
+<button class="out nc" id="ncPhoto"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 13h7l3-4h8l3 4h7v19H6z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="22" r="6" fill="#B9A2E6" stroke="#2F2660" stroke-width="3"/></svg><b>직접 촬영</b><small>우리 고양이 사진을 찍으면<br>털색·무늬를 비슷하게 만들어 줘요</small></button>
+<button class="out nc" id="ncCustom"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L26 8l6 6-15 15z" fill="#FFD24D" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><path d="M23 11l6 6" stroke="#2F2660" stroke-width="3"/></svg><b>커스텀 제작</b><small>털색·무늬·눈·옷을<br>직접 골라 꾸며요</small></button>
+<button class="out" id="ncClose">닫기</button></div></div></section>
 <div class="modal" id="smod" role="dialog" aria-modal="true" aria-label="내 고양이 저장 칸"><div class="sm"><h3>내 고양이</h3><p id="smHint">저장할 칸을 고르세요. 최대 3마리까지 저장돼요.</p><div class="sl" id="sl"></div><button class="cl" id="smClose">닫기</button></div></div>
 <button class="hud dice out" id="rnd" aria-label="랜덤으로 꾸미기"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#fff" stroke="#2F2660" stroke-width="3"/><g fill="#5B4BA0"><circle cx="13" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="13" cy="27" r="3"/><circle cx="27" cy="27" r="3"/></g></svg><span>랜덤</span></button>
 
@@ -321,6 +335,36 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 @media(max-width:620px){#gtoast{top:calc(max(12px,env(safe-area-inset-top)) + 232px)!important;white-space:normal;max-width:90vw;text-align:center}#glog{left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 102px);width:calc(100vw - 110px);font-size:13px}#glogt{height:26px;font-size:12px}}
 @media (orientation:landscape) and (max-height:520px){#glog{top:98px;width:280px;font-size:12px}#glogt{height:24px}#gloglist{padding:4px 8px}}
 #slots[hidden]{display:none!important}
+#pmod .pm{background:#fff;border-radius:6px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+#pmod h3{margin:0;font-weight:400;font-size:24px;color:var(--pu)}#phint{margin:0;font-size:14px;color:#5A5578}
+#pstage{position:relative;border:3px solid var(--ink);border-radius:6px;overflow:hidden;background:#EEE}#pcv{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#pbox{position:absolute;border:3px solid #FFD24D;box-shadow:0 0 0 2000px #0005;pointer-events:none;border-radius:2px}
+#pres{display:flex;flex-direction:column;gap:6px}.pr{display:flex;align-items:center;gap:8px;font-size:16px}.pr span{width:44px;color:#6E6A8C}.pr i{width:28px;height:28px;border:3px solid var(--ink);border-radius:4px}.pr b{font-weight:400}.pr small{color:#6E6A8C;font-size:13px}
+.pbtn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:6px;background:var(--lav);font-size:19px;cursor:pointer}
+#papply:disabled{opacity:.4}
+#title,#select{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center}#title.on,#select.on{display:flex}
+.tbg{position:absolute;inset:0;background:url(cover.jpg) center/cover}#select .tbg{filter:blur(6px) brightness(1.05);transform:scale(1.05)}
+.tin{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:36px 44px;background:rgba(255,255,255,.78);border-radius:6px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 0 #2F266022;margin-right:auto;margin-left:max(5vw,24px);margin-top:-18vh}
+.tin small{font-size:20px;color:var(--pu)}.tlogo{display:flex;align-items:center;gap:18px}.tlogo img{width:clamp(70px,10vw,120px);height:auto}
+.tlogo h1{margin:0;font-size:clamp(54px,9vw,112px);font-weight:900;letter-spacing:-.04em;color:#1E1B2E;line-height:1}.tlogo h1 em{font-style:normal;color:#5B4BA0}
+.tin p{margin:0;font-size:clamp(16px,2vw,24px);color:#2F2660}
+#tGo{margin-top:18px;height:74px;padding:0 64px;border-radius:6px;background:var(--yel);font-size:30px;color:var(--ink)}
+.sin{position:relative;background:#fff;border-radius:6px;padding:24px;width:min(760px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:center;gap:12px}
+.sin h2{margin:0;font-weight:400;font-size:30px;color:var(--pu)}.sin p{margin:0;color:#5A5578}.sback{position:absolute;left:14px;top:14px;width:48px;height:48px;border-radius:6px;background:#fff;font-size:28px}
+#selList{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.sel-c{border:3px solid var(--ink);border-radius:6px;background:#F4F0FC;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}.sel-c.empty{background:#fff;border-style:dashed}
+.sel-c img,.sel-c .em{width:100%;aspect-ratio:1;object-fit:contain;display:grid;place-items:center;font-size:40px;color:#B9B4C4}.sel-c b{font-weight:400;font-size:19px}
+.sel-c button{width:100%;height:44px;border-radius:6px;font-size:16px}.go2{background:var(--yel)}.ed2{background:#fff}
+#selNew{height:60px;padding:0 36px;border-radius:6px;background:var(--mint);font-size:22px}
+@media(max-width:620px){.tin{margin:0 auto;margin-top:-30vh;align-items:center;text-align:center;padding:20px}.tin small{font-size:15px}.tlogo{gap:10px}.tlogo img{width:62px}.tlogo h1{font-size:50px}#tGo{height:62px;font-size:26px;padding:0 54px}
+ #selList{grid-template-columns:1fr;gap:8px}.sel-c{flex-direction:row;flex-wrap:wrap}.sel-c img,.sel-c .em{width:72px}.sel-c b{flex:1}.sel-c button{width:auto;flex:1 1 40%}.sin{padding:16px;max-height:calc(100vh - 24px);overflow:auto}}
+@media (orientation:landscape) and (max-height:520px){.tin{margin-top:0}.tlogo h1{font-size:56px}#tGo{height:56px;margin-top:6px}.sin{max-height:calc(100vh - 16px);overflow:auto;padding:12px}.sel-c img,.sel-c .em{width:90px}}
+@media(max-width:620px){.plate b{font-size:15px!important;white-space:nowrap}#svToast{max-width:calc(100vw - 24px);white-space:normal;text-align:center}}
+#ncho{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#2F266066;z-index:2}#ncho.on{display:flex}
+.ncin{background:#fff;border-radius:6px;padding:22px;width:min(560px,calc(100vw - 24px));display:grid;grid-template-columns:1fr 1fr;gap:12px}.ncin h3{grid-column:1/-1;margin:0;text-align:center;font-weight:400;font-size:26px;color:var(--pu)}
+.nc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border-radius:6px;background:#F4F0FC;color:var(--ink);text-align:center}.nc svg{width:56px;height:56px}.nc b{font-weight:400;font-size:22px}.nc small{font-size:13px;color:#6E6A8C;line-height:1.35}
+#ncPhoto{background:#E3F6EE}#ncCustom{background:#FFF6D6}#ncClose{grid-column:1/-1;height:46px;border-radius:6px;background:#fff;font-size:16px}
+@media(max-width:620px){.ncin{grid-template-columns:1fr}.nc{flex-direction:row;text-align:left;flex-wrap:wrap}.nc small{flex-basis:100%}}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button></div>
@@ -331,7 +375,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 <div id="gmovep" class="out gpanel" role="dialog" aria-label="이동"><b>어디로 갈까냥?</b>
  <button data-go="plaza">옥상 광장<small>친구들이 모이는 곳</small></button><button data-go="home">우리 집<small>내 집 꾸미기</small></button>
  <button data-go="nb">보리네 집<small>이웃 집 · 캣타워 꼭대기까지 점프!</small></button>
- <button data-go="char" class="out2">캐릭터 만들기로 나가기</button></div>
+ <button data-go="char" class="out2">고양이 선택으로 나가기</button></div>
 <div class="gh gtop"><div class="pl out"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><path d="M9 28V17l11-7 11 7v11z" fill="#fff"/><rect x="17" y="20" width="6" height="8" fill="#FFD24D"/></svg><div><b id="gtitle">옥상 광장</b><small id="gsub">츄르를 모으고 보따리 쥐를 잡아요</small></div></div><div class="ch"><i aria-hidden="true"></i><span class="sr">츄르</span><b id="gch">0</b></div><div class="vw"><button class="out" id="gview" aria-pressed="false">3인칭</button><button class="out" id="geye" aria-pressed="false">고양이 눈</button></div><div class="on" id="gon" title="함께 있는 고양이"><i aria-hidden="true"></i><span class="sr">함께 있는 고양이</span><b>0</b></div></div>
 <button class="gh out" id="gexit" aria-label="나가기"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="18" height="30" rx="3" fill="#fff" stroke="#2F2660" stroke-width="3"/><path d="M20 20h15m-5-5 5 5-5 5" fill="none" stroke="#2F2660" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>나가기</span></button>
 <button class="gh out" id="gsnd" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15h7l9-7v24l-9-7H7z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><path class="w" d="M28 14c3 3 3 9 0 12M32 10c5 5 5 15 0 20" fill="none" stroke="#2F2660" stroke-width="3" stroke-linecap="round"/><path class="x" d="M28 15l9 10M37 15l-9 10" stroke="#E0524F" stroke-width="3.4" stroke-linecap="round"/></svg><span>소리</span></button>
@@ -375,6 +419,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 const FUR=[["치즈","#E39A4B"],["회색","#9C9CA3"],["검정","#2B2A30"],["흰색","#F2F1F5"],["크림","#EFE1C4"],["갈색","#7B5139"],
  ["빨강","#E0524F"],["주황","#F08A2E"],["노랑","#F4CF3F"],["초록","#5DBB63"],["파랑","#4C8FE0"],["남색","#2C3463"],["보라","#8E64C9"],["분홍","#F29AB8"],["민트","#7FD6C2"]];
 const PAT=[["단색","solid"],["삼색이","calico"],["턱시도","tuxedo"],["흰양말","socks"],["샴","siamese"],
+["줄무늬","tabby"],["줄무늬 흰배","tabbyw"],
  ["물방울","polka"],["하트","heart"],["별","star"],["달마시안","dalma"]];
 const EYE=[["빨강","#E0524F"],["주황","#F08A2E"],["노랑","#F4CF3F"],["초록","#5DBB63"],["파랑","#4C8FE0"],["남색","#3348A0"],["보라","#9B6BD6"],
  ["호박","#E2A42E"],["구리","#C9662A"],["하늘","#8CCBF2"],["분홍","#F07AA0"],["흰색","#F6F3EA"]];
@@ -461,7 +506,7 @@ function turn(d){PG[pgKey]=(PG[pgKey]||0)+d;fillPage()}
 function ui(){
   $("tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab out" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${ICON[k]}${n}</button>`).join("");
   const t=S.tab,tr=$("tray");
-  if(t==="fur")tr.innerHTML=`<h2>털색</h2>`+pager("fur",FUR.map(([n,v])=>item("fur",v,n,dot(v))));
+  if(t==="fur")tr.innerHTML=`<h2>털색</h2>`+pager("fur",(FUR.some(f=>f[1]===S.fur)?FUR:[...FUR,["사진 색",S.fur]]).map(([n,v])=>item("fur",v,n,dot(v))));
   if(t==="pat")tr.innerHTML=`<div class="sub"><button data-bare="0" aria-pressed="${!S.bare}">옷 입은 채로</button><button data-bare="1" aria-pressed="${S.bare}">옷 모두 벗기기</button><span class="lbl2">무늬는 털색에 맞춰 바뀌어요</span></div>`+pager("pat",PAT.map(([n,v])=>item("pat",v,n,catThumb(v)?`<img class="ct" alt="" data-pt="${v}" src="${catThumb(v)}">`:`<img alt="" data-pt="${v}" src="${thumb(v)}">`)));
   if(t==="eye"){S.eyeSide=S.eyeSide||"eyeL";const k=S.odd?S.eyeSide:"eyeL";
     const mode=`<div class="sub"><button data-odd="0" aria-pressed="${!S.odd}">같은 색</button><button data-odd="1" aria-pressed="${S.odd}">오드아이</button>${S.odd?`<span class="gap"></span><button data-side="eyeL" aria-pressed="${S.eyeSide==="eyeL"}">왼쪽</button><button data-side="eyeR" aria-pressed="${S.eyeSide==="eyeR"}">오른쪽</button>`:""}</div>`;
@@ -1570,7 +1615,7 @@ function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmSta
   useWorld(mode);setGameCat("walk");{const sp=MODES[mode].spawn.slice();if(mode==="plaza"){sp[0]+=(Math.random()-.5)*8;sp[2]+=(Math.random()-.5)*5}spawnAt(...sp)}G.mouse.on=false;G.mouse.g.visible=false;G.nextMouse=8;G.churu=0;$("gch").textContent="0";
   G.items.forEach(i=>{i.on=true;i.g.visible=true});gsize();toast(mode==="plaza"?"옥상 동네에 왔다냥! 지붕·담장·다리를 건너 츄르를 모아보세요":"우리 집이다냥! 꾸미기로 가구를 옮겨 보세요");
 }
-function exitGame(){menuOpen(null);if(G.edit)exitEdit();if(G.fp)setView(false);if(G.catEye)setCatEye(false);mpStop();$("gchatp").classList.remove("on");bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
+function exitGame(){setTimeout(()=>scr("select"),0);menuOpen(null);if(G.edit)exitEdit();if(G.fp)setView(false);if(G.catEye)setCatEye(false);mpStop();$("gchatp").classList.remove("on");bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
   scene.background=null;scene.fog=null;HL.intensity=.85;L1.intensity=1;$("bg").style.display=$("shade").style.display="";document.body.classList.remove("ingame");size()}
 function gsize(){gcam.aspect=innerWidth/innerHeight;gcam.fov=(innerWidth/innerHeight<.8?60:48)+(G.fp?18:0)+(G.catEye?10:0);gcam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}
 addEventListener("resize",()=>{if(G.on)gsize()});
@@ -1723,6 +1768,7 @@ const PTEX={};
 function patTex(p){if(!PTEX[p]){const t=new THREE.TextureLoader().load((window.PATDIR||"textures/")+"pat_"+p+".png");
   t.flipY=false;t.anisotropy=8;t.minFilter=THREE.LinearMipmapLinearFilter;PTEX[p]=t}return PTEX[p]}
 function patCols(p,f){ /* [바탕색, 무늬색] */
+  if(p==="tabby"||p==="tabbyw")return[f,lum(f)<.12?shade(f,.2):shade(f,-.3)];
   if(p==="siamese")return["#EFE4D3",pale(f)?"#5A4034":shade(f,-.05)];
   if(p==="dalma")return[pale(f)?DARK:f,f];
   if(p==="calico")return[f,lum(f)<.3?ORG:"#2A2828"];
@@ -2100,7 +2146,7 @@ const SLOT_KEY="silrye_cats_v1",KEEP=["fur","pat","eyeL","eyeR","odd","pose","ha
 let SLOTS=[null,null,null],CUR=-1,DRAFT=null,DB=null,UID=null;
 const vals=l=>l.map(x=>x[1]);
 function clean(o){const d={};if(!o||typeof o!=="object")return null;
-  d.fur=vals(FUR).includes(o.fur)?o.fur:FUR[0][1];d.pat=vals(PAT).includes(o.pat)?o.pat:"solid";
+  d.fur=vals(FUR).includes(o.fur)||/^#[0-9A-Fa-f]{6}$/.test(o.fur||"")?o.fur:FUR[0][1];d.pat=vals(PAT).includes(o.pat)?o.pat:"solid";
   d.eyeL=vals(EYE).includes(o.eyeL)?o.eyeL:EYE[7][1];d.eyeR=vals(EYE).includes(o.eyeR)?o.eyeR:d.eyeL;d.odd=!!o.odd&&d.eyeL!==d.eyeR;
   d.pose=vals(POSE).includes(o.pose)?o.pose:"stand";for(const k in ACC)d[k]=vals(ACC[k][1]).includes(o[k])?o[k]:"";
   d.name=(typeof o.name==="string"&&o.name.trim()?o.name.trim():"이름 없는 냥").slice(0,8);return d}
@@ -2176,6 +2222,88 @@ function openSlots(){armed=null;drawSlots();$("smod").classList.add("on")}
 function closeSlots(){$("smod").classList.remove("on")}
 $("slots").addEventListener("click",openSlots);$("smClose").addEventListener("click",closeSlots);
 $("smod").addEventListener("click",e=>{if(e.target.id==="smod")closeSlots()});
+/* ---------- 📷 우리 고양이 사진으로 만들기: 사진 속 고양이를 찾아(자동 또는 손으로 네모) 털색·흰털·줄무늬·삼색을 분석 → 털색·무늬·눈 자동 선택 ---------- */
+const PH={img:null,box:null,res:null,eye:null,det:null,scale:1};
+function srgb2lab(r,g,b){const f=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};const R=f(r),G=f(g),B=f(b);
+  let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  x=h(x);y=h(y);z=h(z);return [116*y-16,500*(x-y),200*(y-z)]}
+function lab2hex(L,a,b){let y=(L+16)/116,x=a/500+y,z=y-b/200;const h=t=>t*t*t>.008856?t*t*t:(t-16/116)/7.787;x=h(x)*.95047;y=h(y);z=h(z)*1.08883;
+  const g=c=>{c=c<=.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-.055;return Math.max(0,Math.min(255,Math.round(c*255)))};
+  const r=g(x*3.2406+y*-1.5372+z*-.4986),gg=g(x*-.9689+y*1.8758+z*.0415),bb=g(x*.0557+y*-.204+z*1.057);return "#"+[r,gg,bb].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase()}
+function kmeans(P,k,it=12){let C=[P[(P.length*.5)|0]];while(C.length<k){let best=null,bd=-1;for(let i=0;i<P.length;i+=3){let d=1e9;for(const c of C)d=Math.min(d,(P[i][0]-c[0])**2+(P[i][1]-c[1])**2+(P[i][2]-c[2])**2);if(d>bd){bd=d;best=P[i]}}C.push(best.slice())}
+  let A=new Int32Array(P.length);for(let t=0;t<it;t++){const S=C.map(()=>[0,0,0,0]);P.forEach((p,i)=>{let b=0,bd=1e9;C.forEach((c,j)=>{const d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(d<bd){bd=d;b=j}});A[i]=b;const s=S[b];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++});
+    C=S.map((s,j)=>s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:C[j])}const n=C.map(()=>0);A.forEach(a=>n[a]++);return C.map((c,j)=>({L:c[0],a:c[1],b:c[2],w:n[j]/P.length}))}
+function furType(c){const ch=Math.hypot(c.a,c.b),hue=(Math.atan2(c.b,c.a)*180/Math.PI+360)%360;
+  if(c.L>80&&ch<15)return "white";if(c.L<24)return "black";if(ch<10)return c.L>62?"white":"gray";
+  if(hue>25&&hue<95&&ch>24&&c.L>38)return c.L>72&&ch<32?"cream":"orange";if(hue>25&&hue<100)return c.L>66?"cream":"brown";return "gray"}
+function analyzeCat(cv,box){const W=cv.width,H=cv.height,x0=Math.max(0,box.x|0),y0=Math.max(0,box.y|0),w=Math.min(W-x0,box.w|0),h=Math.min(H-y0,box.h|0);if(w<8||h<8)return null;
+  const d=cv.getContext("2d").getImageData(x0,y0,w,h).data,P=[],st=Math.max(1,Math.round(Math.sqrt(w*h/9000)));
+  for(let y=0;y<h;y+=st)for(let x=0;x<w;x+=st){const ex=(x/w-.5)/.47,ey=(y/h-.5)/.47;if(ex*ex+ey*ey>1)continue;const i=(y*w+x)*4;P.push(srgb2lab(d[i],d[i+1],d[i+2]))}
+  /* 네모 테두리 색(배경)과 아주 비슷한 점은 빼기 */
+  const B=[];for(let x=0;x<w;x+=st*2){for(const y of[1,h-2]){const i=(y*w+x)*4;B.push(srgb2lab(d[i],d[i+1],d[i+2]))}}for(let y=0;y<h;y+=st*2){for(const x of[1,w-2]){const i=(y*w+x)*4;B.push(srgb2lab(d[i],d[i+1],d[i+2]))}}
+  const bg=kmeans(B,2,6).filter(c=>c.w>.35),Q=P.filter(p=>!bg.some(c=>(p[0]-c.L)**2+(p[1]-c.a)**2+(p[2]-c.b)**2<120));const pts=Q.length>P.length*.35?Q:P;
+  const cl=kmeans(pts,6).filter(c=>c.w>.015);cl.forEach(c=>c.t=furType(c));
+  const share=t=>cl.filter(c=>c.t===t).reduce((s,c)=>s+c.w,0),wht=share("white");
+  const types=["black","gray","orange","brown","cream"].map(t=>[t,share(t)]).sort((a,b)=>b[1]-a[1]),main=types[0][0];
+  const mainCl=cl.filter(c=>c.t===main).sort((a,b)=>b.L-a.L);
+  const calico=share("orange")>.07&&share("black")+share("brown")*.5>.07&&(share("orange")<.75);
+  const pointy=(main==="cream"||main==="white")&&(share("brown")+share("black"))>.08&&(share("brown")+share("black"))<.45&&wht<.25;
+  const stripes=mainCl.length>=2&&mainCl[0].L-mainCl[mainCl.length-1].L>14&&mainCl[mainCl.length-1].w>.06&&main!=="black";
+  let pat,fur;
+  if(wht>.82){pat="solid";fur="#F2F1F5"}
+  else if(calico){pat="calico";const o=cl.filter(c=>c.t==="orange").sort((a,b)=>b.w-a.w)[0];fur=lab2hex(Math.min(85,o.L*1.06),o.a*1.1,o.b*1.1)}
+  else if(pointy){pat="siamese";const c=cl.filter(q=>q.t==="cream"||q.t==="white").sort((a,b)=>b.w-a.w)[0];fur=lab2hex(c.L,c.a,c.b)}
+  else{const c=stripes?mainCl[0]:mainCl.reduce((s,q)=>q.w>s.w?q:s,mainCl[0]);fur=lab2hex(Math.min(88,c.L*1.08+3),c.a*1.12,c.b*1.12);
+    pat=wht>.3?(stripes?"tabbyw":"tuxedo"):wht>.07?(stripes?"tabbyw":"socks"):(stripes?"tabby":"solid")}
+  return {fur,pat,white:wht,main,cl}}
+function nearestEye(hex){const t=new THREE.Color(hex);let best=EYE[0][1],bd=1e9;for(const [,v] of EYE){const c=new THREE.Color(v),d=(c.r-t.r)**2+(c.g-t.g)**2+(c.b-t.b)**2;if(d<bd){bd=d;best=v}}return best}
+async function findCat(img){try{if(!window.cocoSsd){const L=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+    await L("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js");await L("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")}
+  if(!PH.det)PH.det=await Promise.race([cocoSsd.load({base:"lite_mobilenet_v2"}),new Promise((_,no)=>setTimeout(()=>no("timeout"),15000))]);
+  const r=(await PH.det.detect(img)).filter(q=>q.class==="cat"||q.class==="dog").sort((a,b)=>b.score-a.score)[0];return r?{x:r.bbox[0],y:r.bbox[1],w:r.bbox[2],h:r.bbox[3]}:null}catch(e){return null}}
+function phDraw(){const cv=$("pcv"),b=PH.box,el=$("pbox");if(!b){el.hidden=true;return}const k=cv.clientWidth/cv.width;el.hidden=false;
+  Object.assign(el.style,{left:b.x*k+"px",top:b.y*k+"px",width:b.w*k+"px",height:b.h*k+"px"})}
+function phShow(){const r=PH.res,o=$("pres");if(!r){o.innerHTML="";$("papply").disabled=true;return}$("papply").disabled=false;
+  const pn=(PAT.find(p=>p[1]===r.pat)||["?"])[0];o.innerHTML=`<div class="pr"><span>털색</span><i style="background:${r.fur}"></i><b>${r.fur}</b></div><div class="pr"><span>무늬</span><b>${pn}</b><small>흰 털 ${Math.round(r.white*100)}%</small></div>
+   <div class="pr"><span>눈</span>${PH.eye?`<i style="background:${PH.eye}"></i><b>골랐어요</b>`:`<small>사진에서 고양이 눈을 콕 누르면 눈 색을 가져와요</small>`}</div>`}
+async function phLoad(file){const url=URL.createObjectURL(file),img=new Image();img.onload=async()=>{const cv=$("pcv"),M=720,k=Math.min(1,M/Math.max(img.width,img.height));cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);PH.img=img;PH.eye=null;$("pstage").hidden=false;$("phint").textContent="고양이를 찾는 중이에요…";
+    PH.box={x:cv.width*.15,y:cv.height*.12,w:cv.width*.7,h:cv.height*.78};phDraw();PH.res=analyzeCat(cv,PH.box);phShow();
+    const f=await findCat(cv);if(f){PH.box=f;phDraw();PH.res=analyzeCat(cv,PH.box);phShow();$("phint").textContent="고양이를 찾았어요! 네모가 어긋나면 사진 위를 끌어서 다시 그려 주세요"}
+    else $("phint").textContent="고양이 주변을 손가락으로 끌어서 네모를 그려 주세요";URL.revokeObjectURL(url)};img.src=url}
+function photoInit(){
+  $("photo").addEventListener("click",()=>{$("pmod").classList.add("on")});$("pclose").addEventListener("click",()=>$("pmod").classList.remove("on"));
+  $("pmod").addEventListener("click",e=>{if(e.target.id==="pmod")$("pmod").classList.remove("on")});
+  $("pfile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)phLoad(f);e.target.value=""});
+  const cv=$("pcv");let dr=null;const pt=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+  cv.addEventListener("pointerdown",e=>{if(!PH.img)return;cv.setPointerCapture(e.pointerId);const [x,y]=pt(e);dr={x,y,moved:0}});
+  cv.addEventListener("pointermove",e=>{if(!dr)return;const [x,y]=pt(e);if(Math.hypot(x-dr.x,y-dr.y)>12){dr.moved=1;PH.box={x:Math.min(x,dr.x),y:Math.min(y,dr.y),w:Math.abs(x-dr.x),h:Math.abs(y-dr.y)};phDraw()}});
+  cv.addEventListener("pointerup",e=>{if(!dr)return;const [x,y]=pt(e);
+    if(!dr.moved){const d=cv.getContext("2d").getImageData(Math.max(0,x-2)|0,Math.max(0,y-2)|0,5,5).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4;
+      PH.eye=nearestEye("#"+[r/n,g/n,b/n].map(v=>Math.round(v).toString(16).padStart(2,"0")).join(""));phShow()}
+    else if(PH.box&&PH.box.w>20&&PH.box.h>20){PH.res=analyzeCat(cv,PH.box);phShow();$("phint").textContent="다시 분석했어요"}dr=null});
+  $("papply").addEventListener("click",()=>{const r=PH.res;if(!r)return;S.fur=r.fur;S.pat=r.pat;if(PH.eye){S.eyeL=S.eyeR=PH.eye;S.odd=false}S.tab="fur";
+    $("pmod").classList.remove("on");ui();build();hop=1;toast2("사진 속 우리 고양이처럼 꾸몄어요! 마음에 안 드는 부분은 직접 고쳐 주세요")});
+}
+/* ---------- 시작 화면 → 고양이 선택 → (새로 만들기) 캐릭터 만들기 → 광장 ---------- */
+function scr(n){document.body.dataset.scr=n;$("title").classList.toggle("on",n==="title");$("select").classList.toggle("on",n==="select");if(n==="select")drawSelect()}
+function drawSelect(){const g=$("selList");g.textContent="";
+  for(let i=0;i<3;i++){const s=SLOTS[i],c=document.createElement("div");c.className="sel-c"+(s?"":" empty");
+    if(s){const u=shotOf(s);const im=document.createElement(u?"img":"div");if(u){im.src=u;im.alt=s.name}else{im.className="em";im.textContent="…";setTimeout(()=>document.body.dataset.scr==="select"&&drawSelect(),400)}c.append(im);
+      const b=document.createElement("b");b.textContent=s.name;c.append(b);
+      const go=document.createElement("button");go.className="out go2";go.textContent="이 고양이로 입장";go.addEventListener("click",()=>{CUR=i;applyCat(SLOTS[i]);slotUI();scr("");enterGame("plaza")});
+      const ed=document.createElement("button");ed.className="out ed2";ed.textContent="꾸미기";ed.addEventListener("click",()=>{CUR=i;applyCat(SLOTS[i]);slotUI();scr("")});c.append(go,ed)}
+    else{const em=document.createElement("div");em.className="em";em.textContent="+";c.append(em);const b=document.createElement("b");b.textContent="빈 칸";c.append(b);
+      const nb=document.createElement("button");nb.className="out ed2";nb.textContent="새로 만들기";nb.addEventListener("click",newChoice);c.append(nb)}
+    g.append(c)}
+  $("selHint").textContent=count()?"함께 놀 고양이를 골라 주세요":"아직 저장한 고양이가 없어요. 새로 만들어 볼까요?"}
+function newCat(){CUR=-1;DRAFT=null;applyCat({fur:"#2B2A30",pat:"tuxedo",eyeL:"#E2A42E",eyeR:"#E2A42E",odd:false,pose:"stand",hat:"",glass:"",neck:"",cloth:"",shoe:"",bag:"",name:"까망"});S.tab="fur";ui();slotUI();scr("")}
+function newChoice(){$("ncho").classList.add("on")}
+function startInit(){$("ncPhoto").addEventListener("click",()=>{$("ncho").classList.remove("on");newCat();$("pmod").classList.add("on");try{$("pfile").click()}catch(e){}});
+  $("ncCustom").addEventListener("click",()=>{$("ncho").classList.remove("on");newCat()});$("ncClose").addEventListener("click",()=>$("ncho").classList.remove("on"));
+  $("ncho").addEventListener("click",e=>{if(e.target.id==="ncho")$("ncho").classList.remove("on")});$("tGo").addEventListener("click",()=>{sndInit&&0;scr("select")});$("selNew").addEventListener("click",newChoice);$("selBack").addEventListener("click",()=>scr("title"));
+  document.querySelector(".plate").addEventListener("click",()=>{if(!G.on)scr("select")});scr("title")}
+photoInit();startInit();
 slotUI();
 
 ui();build();size();snap();
