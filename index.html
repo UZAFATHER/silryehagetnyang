@@ -1541,7 +1541,7 @@ function chatInit(){const p=$("gchatp"),inp=$("gchatin");
   $("gchatgo").addEventListener("click",send);
   inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!e.isComposing){e.preventDefault();send()}if(e.key==="Escape")open(false)});
   inp.addEventListener("keyup",e=>e.stopPropagation());
-  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if((e.key==="t"||e.key==="T")&&!p.classList.contains("on")){e.preventDefault();open(true)}});
+  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if((e.key==="t"||e.key==="T"||(e.key==="Enter"&&!e.isComposing&&!$("gpunch").classList.contains("on")))&&!p.classList.contains("on")){e.preventDefault();open(true);setTimeout(()=>inp.focus(),30)}});
 }
 /* ground + collision */
 const STEP=.4,RAD=.45;
