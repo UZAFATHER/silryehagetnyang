@@ -1249,7 +1249,7 @@ function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmSta
   G.on=true;spin.visible=false;ped.visible=rim.visible=false;scene.children.forEach(o=>{if(o.userData.stage)o.visible=false});HL.intensity=.55;L1.intensity=.8;
   $("bg").style.display=$("shade").style.display="none";document.body.classList.add("ingame");$("modal").classList.remove("on");
   G.crouch=false;$("gcrouch").classList.remove("on");$("gcrouch").setAttribute("aria-pressed",false);G.sitting=false;G.gp=-1;
-  useWorld(mode);setGameCat("walk");spawnAt(...MODES[mode].spawn);G.mouse.on=false;G.mouse.g.visible=false;G.nextMouse=8;G.churu=0;$("gch").textContent="0";
+  useWorld(mode);setGameCat("walk");{const sp=MODES[mode].spawn.slice();if(mode==="plaza"){sp[0]+=(Math.random()-.5)*8;sp[2]+=(Math.random()-.5)*5}spawnAt(...sp)}G.mouse.on=false;G.mouse.g.visible=false;G.nextMouse=8;G.churu=0;$("gch").textContent="0";
   G.items.forEach(i=>{i.on=true;i.g.visible=true});gsize();toast(mode==="plaza"?"옥상 동네에 왔다냥! 지붕·담장·다리를 건너 츄르를 모아보세요":"우리 집이다냥! 꾸미기로 가구를 옮겨 보세요");
 }
 function exitGame(){if(G.edit)exitEdit();mpStop();bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
