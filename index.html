@@ -180,6 +180,36 @@ body:not(.ingame) #gexit,body:not(.ingame) #gpunch,body:not(.ingame) #gmark{disp
 .ent2{position:fixed;z-index:3;left:max(32px,env(safe-area-inset-left));top:calc(max(28px,env(safe-area-inset-top)) + 72px);width:270px;height:52px;padding:0 14px;border-radius:20px;background:var(--yel);font-size:20px}
 @media(max-width:620px){.ent2{left:max(16px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 56px);width:170px;height:40px;font-size:16px;border-radius:16px}}
 </style>
+<style>
+/* ===== 폰 가로 화면: 고양이는 왼쪽, 꾸미기 패널은 오른쪽 ===== */
+@media (orientation:landscape) and (max-height:520px){
+ .plate{left:max(12px,env(safe-area-inset-left));top:10px;width:184px;height:40px;border-radius:14px;padding:0 10px 0 8px;gap:8px}.plate svg{width:24px;height:24px}.plate b{font-size:16px}.plate small{display:none}
+ .ent2{left:max(12px,env(safe-area-inset-left));top:58px;width:184px;height:34px;font-size:14px;border-radius:14px}
+ .dice,.slots{top:auto;bottom:12px;width:56px;height:56px;border-radius:16px}.dice{right:auto;left:max(12px,env(safe-area-inset-left))}.slots{right:auto;left:calc(max(12px,env(safe-area-inset-left)) + 66px)}
+ .dice svg,.slots svg{width:24px;height:24px}.dice span{font-size:13px}.slots span{font-size:12px}.slots small{font-size:10px}
+ .dock{position:fixed;left:auto;right:max(8px,env(safe-area-inset-right));top:8px;bottom:8px;width:min(54vw,470px);max-width:none;margin:0;padding:0;
+   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tabs" "tray" "go";gap:6px}
+ .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;padding:0 0 4px}
+ .tab{height:44px;padding:2px 0 0;flex-direction:column;justify-content:center;gap:1px;font-size:12px;border-radius:12px}.tab svg{width:20px;height:20px}
+ .tray{min-height:0;overflow:auto;padding:6px 8px 4px;border-radius:16px}.tray h2{display:none}
+ .sub{gap:4px;margin-bottom:4px}.sub button{height:30px;padding:0 9px;font-size:13px;border-radius:10px}.lbl2{display:none}
+ .it,.it .f{width:52px}.it .f{height:52px;border-radius:13px}.it .dot{width:30px;height:30px}.it img{width:36px;height:36px}.it img.ct{width:48px;height:48px}.it span{font-size:11px;margin-top:3px}.it .lb2{width:60px;margin-left:-4px}
+ .arw{width:26px;height:88px}
+ .go{width:100%;height:44px;min-height:0;font-size:22px;flex-direction:row;gap:8px;justify-content:center;align-items:center;border-radius:16px}.go small{display:inline;font-size:12px}
+ #tag{font-size:19px;padding:4px 14px 6px;border-radius:13px}
+ .sw{width:46px;height:46px;top:46%}.sw svg{width:22px;height:22px}#swL{left:max(12px,env(safe-area-inset-left))}#swR{left:auto;right:calc(min(54vw,470px) + 22px)}
+ #svToast{top:12px;font-size:14px}
+ /* 옥상 광장 */
+ .gtop{left:max(12px,env(safe-area-inset-left));top:10px;width:184px;gap:6px}.gtop .pl{height:40px;border-radius:14px;padding:0 10px 0 8px;gap:8px}.gtop .pl svg{width:24px;height:24px}.gtop .pl b{font-size:16px}.gtop .pl small{display:none}
+ .gtop .ch{height:34px;border-radius:14px;font-size:14px;gap:8px}.gtop .ch i{height:22px;width:9px;border-top-width:6px}.gtop .ch b{font-size:17px}
+ #gexit{right:max(12px,env(safe-area-inset-right));top:10px;width:56px;height:56px;border-radius:16px;font-size:12px}#gexit svg{width:24px;height:24px}
+ #joy{left:max(18px,env(safe-area-inset-left));bottom:14px;width:124px;height:124px}#knob{width:56px;height:56px}
+ .gbtns{right:max(16px,env(safe-area-inset-right));bottom:14px;gap:10px}#gjump{width:92px;height:92px;font-size:20px}#gloaf{width:58px;height:58px;font-size:13px}
+ #gpunch{right:max(16px,env(safe-area-inset-right));bottom:118px;width:112px;height:112px;font-size:18px}#gpunch svg{width:38px;height:38px}
+ #gtoast{top:12px;font-size:14px;padding:6px 12px}#gwarn .mid{padding:8px 10px 10px}#gwarn b{font-size:30px}#gwarn small{font-size:14px}#gwarn .bd{height:9px}
+ #gwheel svg{width:min(300px,86vh)}
+}
+</style>
 <button class="hud ent2 out" id="enter2">옥상 광장 가기</button>
 <div class="gh gtop"><div class="pl out"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><path d="M9 28V17l11-7 11 7v11z" fill="#fff"/><rect x="17" y="20" width="6" height="8" fill="#FFD24D"/></svg><div><b>옥상 광장</b><small>츄르를 모으고 보따리 쥐를 잡아요</small></div></div><div class="ch out"><i></i><span>츄르</span><b id="gch">0</b></div></div>
 <button class="gh out" id="gexit" aria-label="나가기"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="18" height="30" rx="3" fill="#fff" stroke="#2F2660" stroke-width="3"/><path d="M20 20h15m-5-5 5 5-5 5" fill="none" stroke="#2F2660" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>나가기</span></button>
@@ -290,7 +320,7 @@ function pager(key,items){pgKey=key;pgItems=items;
   if(PG[key]===undefined){const i=items.findIndex(h=>h.includes('aria-pressed="true"'));PG[key]=i<0?0:Math.floor(i/perPage)}
   return `<div class="pager"><button class="arw out" data-pg="-1" aria-label="이전">${ARW(-1)}</button><div class="pg" id="pg"></div><button class="arw out" data-pg="1" aria-label="다음">${ARW(1)}</button></div><div class="dots" id="pdots"></div>`}
 function fillPage(){const g=$("pg");if(!g)return;
-  const tw=g.clientWidth,tile=innerWidth<620?58:66,cols=Math.max(3,Math.floor((tw+8)/(tile+8)));
+  const tw=g.clientWidth,tile=innerWidth<620?58:(innerWidth>innerHeight&&innerHeight<=520)?52:66,cols=Math.max(3,Math.floor((tw+8)/(tile+8)));
   const np=cols*2;if(np!==perPage){perPage=np}
   const pages=Math.max(1,Math.ceil(pgItems.length/perPage));PG[pgKey]=Math.min(Math.max(0,PG[pgKey]||0),pages-1);const p=PG[pgKey];
   g.style.setProperty("--c",cols);g.innerHTML=pgItems.slice(p*perPage,(p+1)*perPage).join("");
@@ -1156,7 +1186,9 @@ const up=()=>{drag=null};cv.addEventListener("pointerup",up);cv.addEventListener
 function size(){
   const w=innerWidth,h=innerHeight;dockH=document.querySelector(".dock").offsetHeight;
   R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?(h<780?48:44):w/h<1.2?33:28;
-  cam.setViewOffset(w,h,0,(w/h<.8?Math.min(dockH*.44,h*.27):Math.min(dockH*.45,h*.2)),w,h);cam.updateProjectionMatrix();
+  const LAND=w>h&&h<=520;
+  if(LAND){const dw=document.querySelector(".dock").offsetWidth;cam.fov=31;cam.setViewOffset(w,h,(dw+8)/2,-h*.07,w,h)}   /* 가로: 고양이를 왼쪽 빈 공간 가운데로 */
+  else cam.setViewOffset(w,h,0,(w/h<.8?Math.min(dockH*.44,h*.27):Math.min(dockH*.45,h*.2)),w,h);cam.updateProjectionMatrix();
 }
 addEventListener("resize",size);new ResizeObserver(size).observe(document.querySelector(".dock"));
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1175,7 +1207,7 @@ let lastT=0;
   R.render(scene,cam);
   const top=SIT?(S.pose==="loaf"?1.62:S.pose==="stand"||S.pose==="walk"?(SIT.top||2)+.45:2.35):2.92;
   hp.set(0,top,S.pose==="loaf"?.7:.4).applyAxisAngle(V(0,1,0),ang);if(cat)hp.y+=cat.position.y;hp.project(cam);
-  tag.style.left=((hp.x+1)/2*innerWidth)+"px";tag.style.top=Math.max(tag.offsetHeight+(innerWidth<620?122:14),(1-hp.y)/2*innerHeight)+"px";
+  tag.style.left=((hp.x+1)/2*innerWidth)+"px";tag.style.top=Math.max(tag.offsetHeight+(innerWidth<620?122:(innerWidth>innerHeight&&innerHeight<=520)?100:14),(1-hp.y)/2*innerHeight)+"px";
 })();
 
 /* ---------- random / card ---------- */
