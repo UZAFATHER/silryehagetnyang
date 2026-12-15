@@ -309,8 +309,8 @@ body.editing:not(.eroom) #efab.on{display:flex;gap:10px;position:fixed;z-index:6
 @media(max-width:620px){#ghgt{top:auto;bottom:calc(250px + env(safe-area-inset-bottom));padding:5px 12px}#ghgt b{font-size:22px}#ghgt small{font-size:12px}}
 @media (orientation:landscape) and (max-height:520px){#ghgt{top:8px;padding:4px 12px}#ghgt b{font-size:20px}}
 #gmenu{position:fixed;z-index:6;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top));display:flex;gap:10px}body:not(.ingame) #gmenu,body.editing #gmenu{display:none}
-#gset,#gmove{height:64px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-size:19px}#gset{width:64px}#gmove{padding:0 16px 0 10px}
-#gset svg,#gmove svg{width:36px;height:36px}#gset[aria-expanded=true],#gmove[aria-expanded=true]{background:var(--lav)}
+#gset,#gmove,#gview2{height:64px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-size:19px}#gset{width:64px}#gmove,#gview2{padding:0 16px 0 10px}
+#gset svg,#gmove svg,#gview2 svg{width:36px;height:36px}#gset[aria-expanded=true],#gmove[aria-expanded=true]{background:var(--lav)}
 body.ingame .gtop .pl,body.ingame .gtop .vw,#gexit,#gsnd{display:none!important}
 .gtop{top:calc(max(24px,env(safe-area-inset-top)) + 76px)!important;left:max(30px,env(safe-area-inset-left))!important;width:auto!important;flex-direction:row!important;gap:18px!important}
 .gtop .ch,.gtop .on{background:none!important;border:0!important;box-shadow:none!important;height:auto!important;padding:0!important;display:flex;align-items:center;gap:6px;color:var(--ink);text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 2px #fff}
@@ -325,9 +325,9 @@ body.ingame .gtop .pl,body.ingame .gtop .vw,#gexit,#gsnd{display:none!important}
 #gmovep [data-go]{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:3px solid var(--ink);border-radius:6px;background:#fff;font-size:18px;color:var(--ink);text-align:left}
 #gmovep [data-go] small{font-size:13px;color:#6E6A8C}#gmovep [data-go].here{background:var(--lav)}#gmovep [data-go].here::after{content:"지금 여기";font-size:12px;color:var(--pu)}
 #gmovep .out2{align-items:center;background:#FFE3E0;font-size:16px}
-@media(max-width:620px){#gmenu{left:14px;top:max(12px,env(safe-area-inset-top));gap:8px}#gset,#gmove{height:52px;font-size:16px}#gset{width:52px}#gset svg,#gmove svg{width:28px;height:28px}
+@media(max-width:620px){#gmenu{left:14px;top:max(12px,env(safe-area-inset-top));gap:8px}#gset,#gmove,#gview2{height:52px;font-size:16px}#gset{width:52px}#gset svg,#gmove svg{width:28px;height:28px}
  .gtop{top:calc(max(12px,env(safe-area-inset-top)) + 62px)!important;left:16px!important}.gtop .ch b,.gtop .on b{font-size:21px!important}.gpanel{left:12px;right:12px;min-width:0;top:calc(max(12px,env(safe-area-inset-top)) + 62px)}}
-@media (orientation:landscape) and (max-height:520px){#gmenu{top:8px}#gset,#gmove{height:46px;font-size:15px}#gset{width:46px}.gtop{top:60px!important}.gpanel{top:60px;max-height:calc(100vh - 70px);overflow:auto;padding:10px;gap:6px}#gmovep [data-go]{padding:6px 10px;font-size:15px}}
+@media (orientation:landscape) and (max-height:520px){#gmenu{top:8px}#gset,#gmove,#gview2{height:46px;font-size:15px}#gset{width:46px}.gtop{top:60px!important}.gpanel{top:60px;max-height:calc(100vh - 70px);overflow:auto;padding:10px;gap:6px}#gmovep [data-go]{padding:6px 10px;font-size:15px}}
 #glog{position:fixed;z-index:4;left:max(28px,env(safe-area-inset-left));top:calc(max(24px,env(safe-area-inset-top)) + 124px);width:330px;background:#2F2660cc;border-radius:6px;color:#fff;font-size:15px;overflow:hidden}
 body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::before{content:"말하기로 인사해 보세요";opacity:.6}
 #glogt{width:100%;height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2F2660;color:#FFD24D;font-size:14px;text-align:left}
@@ -381,9 +381,10 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 .nc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border-radius:6px;background:#F4F0FC;color:var(--ink);text-align:center}.nc svg{width:56px;height:56px}.nc b{font-weight:400;font-size:22px}.nc small{font-size:13px;color:#6E6A8C;line-height:1.35}
 #ncPhoto{background:#E3F6EE}#ncCustom{background:#FFF6D6}#ncClose{grid-column:1/-1;height:46px;border-radius:6px;background:#fff;font-size:16px}
 @media(max-width:620px){.ncin{grid-template-columns:1fr}.nc{flex-direction:row;text-align:left;flex-wrap:wrap}.nc small{flex-basis:100%}}
+#gview2[aria-pressed=true]{background:var(--lav)}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
-<div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button></div>
+<div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
 <div id="gsetp" class="out gpanel" role="dialog" aria-label="설정"><b>설정</b>
  <div class="row"><span>시점</span><div class="seg" data-s="view"><button data-v="3">3인칭</button><button data-v="1">1인칭</button></div></div>
  <div class="row"><span>고양이 눈</span><div class="seg" data-s="eye"><button data-v="0">끔</button><button data-v="1">켬</button></div></div>
@@ -1453,7 +1454,7 @@ function initEdit(){
     if(EORB&&e.pointerId===EORB.id){if(EORB.moved<8)eSelect(null);EORB=null}});
   addEventListener("keydown",e=>{if(!G.edit||e.target.closest&&e.target.closest("input"))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?eRedo():eUndo()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();eRedo()}
     if((e.key==="Delete"||e.key==="Backspace")&&ESEL)eDelete(ESEL);if((e.key==="r"||e.key==="R")&&ESEL)$("efrot").click()});
-  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));$("gview").addEventListener("click",()=>setView(!G.fp));$("geye").addEventListener("click",()=>setCatEye(!G.catEye));$("grun").addEventListener("click",()=>setRun(!G.run));
+  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));$("gview").addEventListener("click",()=>setView(!G.fp));$("gview2").addEventListener("click",()=>setView(!G.fp));$("geye").addEventListener("click",()=>setCatEye(!G.catEye));$("grun").addEventListener("click",()=>setRun(!G.run));
   $("gdoor").addEventListener("click",()=>{if(G.door)G.door.go()});
   $("enter3").addEventListener("click",()=>enterGame("home"));
   addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C")setCrouch(!G.crouch);if((e.key==="r"||e.key==="R"||e.key==="Shift")&&!e.repeat)setRun(!G.run);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
@@ -1657,7 +1658,7 @@ function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmSta
 }
 function exitGame(){setTimeout(()=>scr("select"),0);menuOpen(null);if(G.edit)exitEdit();if(G.fp)setView(false);if(G.catEye)setCatEye(false);mpStop();$("gchatp").classList.remove("on");bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
   scene.background=null;scene.fog=null;HL.intensity=.85;L1.intensity=1;$("bg").style.display=$("shade").style.display="";document.body.classList.remove("ingame");size()}
-function gsize(){gcam.aspect=innerWidth/innerHeight;gcam.fov=(innerWidth/innerHeight<.8?60:48)+(G.fp?18:0)+(G.catEye?10:0);gcam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}
+function gsize(){gcam.aspect=innerWidth/innerHeight;gcam.fov=(innerWidth/innerHeight<.8?60:48)+(G.fp?30:0)+(G.catEye?10:0);gcam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}
 addEventListener("resize",()=>{if(G.on)gsize()});
 const tv=V(),cp=V(),CRC=new THREE.Raycaster();CRC.camera=gcam;const isChild=(o,p)=>{while(o){if(o===p)return true;o=o.parent}return false};
 /* ---------- 시점: 1인칭(고양이 눈 그대로, 앞발만 보임) / 3인칭(뒤에서 따라감) + 고양이 눈 모드 ---------- */
@@ -1668,7 +1669,7 @@ function fpPawsMake(){if(FPAW){gcam.remove(FPAW);}FPAW=new THREE.Group();const f
     g.add(mesh(sph(8,6),wm,[0,-.02,-.14],[.1,.07,.12]));for(let i=-1;i<=1;i++)g.add(mesh(sph(6,5),wm,[i*.05,.01,-.24],[.035,.03,.04]));g.userData.s=s;FPAW.add(g)}
   FPAW.traverse(o=>{if(o.isMesh){o.material.depthTest=false;o.renderOrder=10}});gcam.add(FPAW);if(!gcam.parent)scene.add(gcam)}
 function fpPaws(t,mag){if(!FPAW)return;FPAW.visible=G.fp&&!G.sitting;const w=mag>.08&&G.ground;FPAW.children.forEach(g=>{const p=w?Math.sin(t/(G.run?70:110)+(g.userData.s>0?Math.PI:0)):0;g.position.y=-.33+Math.max(0,p)*.06;g.position.z=-.62-p*.05})}
-function setView(fp){G.fp=fp;$("gview").textContent=fp?"1인칭":"3인칭";$("gview").setAttribute("aria-pressed",fp);if(fp)fpPawsMake();else if(FPAW)FPAW.visible=false;
+function setView(fp){G.fp=fp;$("gview").textContent=fp?"1인칭":"3인칭";for(const k of["gview","gview2"])$(k).setAttribute("aria-pressed",fp);$("gview2").querySelector("span").textContent=fp?"1인칭":"3인칭";if(fp)fpPawsMake();else if(FPAW)FPAW.visible=false;
   if(G.cat)G.cat.g.visible=!fp;document.body.classList.toggle("fp",fp);gsize();toast(fp?"1인칭: 고양이 눈 그대로 (좌우는 고개 돌리기)":"3인칭: 내 고양이를 보면서")}
 function setCatEye(on){G.catEye=on;$("geye").setAttribute("aria-pressed",on);$("geye").classList.toggle("act",on);document.body.classList.toggle("cateye",on);applyFog();gsize();
   toast(on?"고양이의 눈: 파랑·노랑 위주, 빨강은 흐리게, 멀리는 흐릿":"사람의 눈")}
@@ -2279,6 +2280,9 @@ function lab2hex(L,a,b){let y=(L+16)/116,x=a/500+y,z=y-b/200;const h=t=>t*t*t>.0
 function kmeans(P,k,it=12){let C=[P[(P.length*.5)|0]];while(C.length<k){let best=null,bd=-1;for(let i=0;i<P.length;i+=3){let d=1e9;for(const c of C)d=Math.min(d,(P[i][0]-c[0])**2+(P[i][1]-c[1])**2+(P[i][2]-c[2])**2);if(d>bd){bd=d;best=P[i]}}C.push(best.slice())}
   let A=new Int32Array(P.length);for(let t=0;t<it;t++){const S=C.map(()=>[0,0,0,0]);P.forEach((p,i)=>{let b=0,bd=1e9;C.forEach((c,j)=>{const d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(d<bd){bd=d;b=j}});A[i]=b;const s=S[b];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++});
     C=S.map((s,j)=>s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:C[j])}const n=C.map(()=>0);A.forEach(a=>n[a]++);return C.map((c,j)=>({L:c[0],a:c[1],b:c[2],w:n[j]/P.length}))}
+/* 3D 조명에서 털은 지정 색보다 살짝 밝게 보임(실측: 화면 ≈ 1.04×색 + 10) → 사진 색이 화면에 그대로 보이도록 거꾸로 보정 */
+function furMatch(hex){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round((v-10)/1.04)));
+  return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase()}
 function furType(c){const ch=Math.hypot(c.a,c.b),hue=(Math.atan2(c.b,c.a)*180/Math.PI+360)%360;
   if(c.L>80&&ch<15)return "white";if(c.L<24)return "black";if(ch<10)return c.L>62?"white":"gray";
   if(hue>25&&hue<95&&ch>24&&c.L>38)return c.L>72&&ch<32?"cream":"orange";if(hue>25&&hue<100)return c.L>66?"cream":"brown";return "gray"}
@@ -2297,9 +2301,9 @@ function analyzeCat(cv,box){const W=cv.width,H=cv.height,x0=Math.max(0,box.x|0),
   const stripes=mainCl.length>=2&&mainCl[0].L-mainCl[mainCl.length-1].L>14&&mainCl[mainCl.length-1].w>.06&&main!=="black";
   let pat,fur;
   if(wht>.82){pat="solid";fur="#F2F1F5"}
-  else if(calico){pat="calico";const o=cl.filter(c=>c.t==="orange").sort((a,b)=>b.w-a.w)[0];fur=lab2hex(Math.min(85,o.L*1.06),o.a*1.1,o.b*1.1)}
-  else if(pointy){pat="siamese";const c=cl.filter(q=>q.t==="cream"||q.t==="white").sort((a,b)=>b.w-a.w)[0];fur=lab2hex(c.L,c.a,c.b)}
-  else{const c=stripes?mainCl[0]:mainCl.reduce((s,q)=>q.w>s.w?q:s,mainCl[0]);fur=lab2hex(Math.min(88,c.L*1.08+3),c.a*1.12,c.b*1.12);
+  else if(calico){pat="calico";const o=cl.filter(c=>c.t==="orange").sort((a,b)=>b.w-a.w)[0];fur=furMatch(lab2hex(o.L,o.a,o.b))}
+  else if(pointy){pat="siamese";const c=cl.filter(q=>q.t==="cream"||q.t==="white").sort((a,b)=>b.w-a.w)[0];fur=furMatch(lab2hex(c.L,c.a,c.b))}
+  else{const c=stripes?mainCl[0]:mainCl.reduce((s,q)=>q.w>s.w?q:s,mainCl[0]);fur=furMatch(lab2hex(c.L,c.a,c.b));
     pat=wht>.3?(stripes?"tabbyw":"tuxedo"):wht>.07?(stripes?"tabbyw":"socks"):(stripes?"tabby":"solid")}
   return {fur,pat,white:wht,main,cl}}
 function nearestEye(hex){const t=new THREE.Color(hex);let best=EYE[0][1],bd=1e9;for(const [,v] of EYE){const c=new THREE.Color(v),d=(c.r-t.r)**2+(c.g-t.g)**2+(c.b-t.b)**2;if(d<bd){bd=d;best=v}}return best}
