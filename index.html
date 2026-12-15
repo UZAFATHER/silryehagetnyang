@@ -251,6 +251,15 @@ body.editing #tag,body.editing #gbub{display:none!important}
 @media(max-width:620px){.gtop .on{height:34px;border-radius:14px;font-size:12px;padding:0 10px}.gtop .on b{font-size:16px}}
 @media (orientation:landscape) and (max-height:520px){.gtop .on{height:30px;font-size:12px}.gtop .on b{font-size:15px}}
 body.editing .gtop .on{display:none}
+#gchat{position:fixed;z-index:4;left:max(32px,env(safe-area-inset-left));bottom:calc(266px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:22px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}
+#gchat svg{width:36px;height:36px}body:not(.ingame) #gchat,body.editing #gchat,body.inhome #gchat{display:none}
+#gchatp{position:fixed;z-index:7;left:50%;top:calc(max(28px,env(safe-area-inset-top)) + 196px);transform:translateX(-50%);width:min(560px,calc(100vw - 32px));background:#fff;border-radius:22px;padding:12px;display:none;flex-direction:column;gap:10px}
+#gchatp.on{display:flex;animation:pop .25s}#gemo{display:flex;flex-wrap:wrap;gap:8px}
+#gemo button{height:42px;padding:0 14px;border-radius:21px;background:var(--lav);font-size:17px}#gemo button:active{transform:translateY(2px)}
+#gchatp .row{display:flex;gap:8px}#gchatin{flex:1;min-width:0;height:50px;border:3px solid var(--ink);border-radius:16px;padding:0 14px;font:inherit;font-size:18px;color:var(--ink)}
+#gchatgo{height:50px;padding:0 18px;border-radius:16px;border:3px solid var(--ink);background:var(--yel);font:inherit;font-size:18px;color:var(--ink)}
+@media(max-width:620px){#gchat{left:18px;bottom:calc(214px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:18px;font-size:12px}#gchat svg{width:26px;height:26px}#gchatp{top:calc(max(14px,env(safe-area-inset-top)) + 96px)}#gemo button{height:38px;font-size:15px;padding:0 11px}}
+@media (orientation:landscape) and (max-height:520px){#gchat{left:max(12px,env(safe-area-inset-left));bottom:172px;width:54px;height:54px;border-radius:16px;font-size:11px}#gchat svg{width:22px;height:22px}#gchatp{top:8px;padding:8px;gap:6px}#gemo button{height:34px;font-size:14px}#gchatin,#gchatgo{height:42px}}
 </style>
 <button class="hud ent2 out" id="enter2">옥상 광장 가기</button><button class="hud ent2 ent3 out" id="enter3">우리 집 가기</button>
 <div class="gh gtop"><div class="pl out"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><path d="M9 28V17l11-7 11 7v11z" fill="#fff"/><rect x="17" y="20" width="6" height="8" fill="#FFD24D"/></svg><div><b id="gtitle">옥상 광장</b><small id="gsub">츄르를 모으고 보따리 쥐를 잡아요</small></div></div><div class="ch out"><i></i><span>츄르</span><b id="gch">0</b></div><div class="on out" id="gon"><i></i><span>함께 있는 고양이</span><b>0</b></div></div>
@@ -261,6 +270,8 @@ body.editing .gtop .on{display:none}
 <div id="etop" class="out"><b>꾸미기</b><button id="ereset">처음 배치로</button><button id="edone">완료</button></div>
 <div id="etool" class="out"><b id="ename"></b><button id="erot">돌리기</button><button id="edel">지우기</button></div>
 <div id="epal"></div>
+<button class="gh out" id="gchat" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h28v18H17l-7 6v-6H6z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="18" r="2" fill="#2F2660"/><circle cx="20" cy="18" r="2" fill="#2F2660"/><circle cx="26" cy="18" r="2" fill="#2F2660"/></svg><span>말하기</span></button>
+<div id="gchatp" class="out" role="dialog" aria-label="말하기"><div id="gemo"></div><div class="row"><input id="gchatin" maxlength="40" placeholder="하고 싶은 말 (40자)" autocomplete="off" enterkeyhint="send"><button id="gchatgo">보내기</button></div></div>
 <div class="gh" id="joy"><div id="knob"></div></div>
 <div class="gh gbtns"><div class="gcol"><button class="out" id="gcrouch" aria-pressed="false">엎드리기</button><button class="out" id="gloaf">포즈</button></div><button class="out" id="gjump" aria-label="점프"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--ink)"><path d="M50 50c-13 0-27 13-27 26 0 9 8 13 16 12 5-1 7-3 11-3s6 2 11 3c8 1 16-3 16-12 0-13-14-26-27-26z"/><ellipse cx="24" cy="40" rx="9" ry="11.5" transform="rotate(-20 24 40)"/><ellipse cx="39" cy="22" rx="9.5" ry="12.5" transform="rotate(-6 39 22)"/><ellipse cx="61" cy="22" rx="9.5" ry="12.5" transform="rotate(6 61 22)"/><ellipse cx="76" cy="40" rx="9" ry="11.5" transform="rotate(20 76 40)"/></g><g fill="#fff" opacity=".45"><ellipse cx="44" cy="62" rx="7" ry="4"/><ellipse cx="36" cy="17" rx="3" ry="4"/><ellipse cx="58" cy="17" rx="3" ry="4"/></g></svg><span>점프</span></button></div>
 <button class="out" id="gpunch" aria-label="냥냥펀치"><span><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="15" ry="12.5" fill="#fff"/><circle cx="14" cy="22" r="6.5" fill="#fff"/><circle cx="24" cy="14" r="6.5" fill="#fff"/><circle cx="36" cy="14" r="6.5" fill="#fff"/><circle cx="46" cy="22" r="6.5" fill="#fff"/></svg>냥냥펀치</span></button>
@@ -1186,11 +1197,11 @@ function initEdit(){
   $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));
   $("gdoor").addEventListener("click",()=>{if(G.door)G.door.go()});
   $("enter3").addEventListener("click",()=>enterGame("home"));
-  addEventListener("keydown",e=>{if(!G.on||G.edit)return;if(e.key==="c"||e.key==="C"||e.key==="Shift")setCrouch(!G.crouch);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
+  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C"||e.key==="Shift")setCrouch(!G.crouch);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
 }
 /* ---------- 같이 놀기 (Firebase 실시간): 같은 맵(옥상 광장·보리네 집)에 있는 친구 고양이가 보임 ---------- */
 const FB_CONFIG={apiKey:"AIzaSyCsl8TNsfeikim4l7EIiFId6fGXodAajP8",authDomain:"silryehagetnyang.firebaseapp.com",databaseURL:"https://silryehagetnyang-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"silryehagetnyang",storageBucket:"silryehagetnyang.firebasestorage.app",messagingSenderId:"688311247437",appId:"1:688311247437:web:d171cca4b0c8c68ff73204"};
-const MP={on:false,busy:false,db:null,me:null,ref:null,pr:null,o:new Map(),sent:0,lastKey:"",lookKey:""};
+const MP={chat:null,on:false,busy:false,db:null,me:null,ref:null,pr:null,o:new Map(),sent:0,lastKey:"",lookKey:""};
 const MP_SHARED={plaza:1,nb:1};   /* 우리 집은 나만의 공간이라 공유 안 함 */
 function mpId(){try{let v=sessionStorage.getItem("silrye_mp");if(!v){v="c"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);sessionStorage.setItem("silrye_mp",v)}return v}catch(e){return "c"+Math.random().toString(36).slice(2,12)}}
 function mpScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -1208,10 +1219,12 @@ function mpLabel(name){const c=document.createElement("canvas"),x=c.getContext("
 function mpSet(k,v){if(!v||k===MP.me||typeof v!=="object")return;let o=MP.o.get(k);
   const look=v.l&&typeof v.l==="object"?v.l:{},lk=JSON.stringify(look)+"|"+(v.p||"walk");
   if(!o){o={k,tp:V(),f:0,g:null,lk:"",lbl:null};MP.o.set(k,o)}
+  if(v.c&&typeof v.c==='object'&&v.c.i!==o.ci){o.ci=v.c.i;o.say=String(v.c.s||"").slice(0,40);o.sayT=Date.now()+5000;o.sayNew=1}
   o.w=String(v.w||"");o.t=+v.t||0;o.m=v.m?1:0;o.tp.set(+v.x||0,+v.y||0,+v.z||0);o.f=+v.f||0;
   if(o.lk!==lk){o.lk=lk;if(o.g){scene.remove(o.g);o.g.traverse(m=>{if(m.geometry&&m.geometry!==SIT.geo)m.geometry.dispose()})}
     const st=Object.assign({fur:"#F0A050",pat:"solid",eyeL:"#E2A42E",eyeR:"#E2A42E",odd:false,name:"냥이"},look,{pose:String(v.p||"walk")});
     const r=makeSit(st);r.g.userData.lite=true;o.g=r.g;o.lbl=mpLabel(String(st.name).slice(0,10));o.lbl.position.set(0,2.35,0);o.g.add(o.lbl);o.g.position.copy(o.tp);o.g.rotation.y=o.f;scene.add(o.g)}
+  if(o.sayNew&&o.g){o.sayNew=0;if(o.bub)o.g.remove(o.bub);if(o.say){o.bub=chatBubble(o.say);o.bub.position.set(0,3.05,0);o.g.add(o.bub)}}
   mpCount()}
 function mpDel(k){const o=MP.o.get(k);if(!o)return;if(o.g){scene.remove(o.g);o.g.traverse(m=>{if(m.geometry&&m.geometry!==SIT.geo)m.geometry.dispose()})}MP.o.delete(k);mpCount()}
 function mpCount(){let n=0;const now=Date.now();for(const o of MP.o.values())if(o.w===G.mode&&now-o.t<45000)n++;const e=$("gon");if(e){e.querySelector("b").textContent=n;e.classList.toggle("off",!MP.on)}}
@@ -1219,13 +1232,36 @@ function mpTick(t,dt){if(!MP.on)return;const now=Date.now(),share=G.on&&MP_SHARE
   /* 보내기: 초당 약 6번, 움직였거나 모습이 바뀌었을 때만 (멈춰 있어도 5초마다 살아있다고 알림) */
   if(now-MP.sent>160){const p=G.cat?G.cat.pose:"walk",key=[G.mode,G.p.x.toFixed(2),G.p.y.toFixed(2),G.p.z.toFixed(2),G.face.toFixed(2),p].join(),look=JSON.stringify(mpLook());
     if(key!==MP.lastKey||look!==MP.lookKey||now-MP.sent>5000){MP.sent=now;const moved=key!==MP.lastKey;MP.lastKey=key;MP.lookKey=look;
-      MP.ref.set(share?{t:now,w:G.mode,x:+G.p.x.toFixed(2),y:+G.p.y.toFixed(2),z:+G.p.z.toFixed(2),f:+G.face.toFixed(2),p,m:moved&&p==="walk"||moved&&p==="crawl"?1:0,l:JSON.parse(look)}:{t:now,w:"away"}).catch(()=>{})}}
+      MP.ref.set(share?{t:now,w:G.mode,x:+G.p.x.toFixed(2),y:+G.p.y.toFixed(2),z:+G.p.z.toFixed(2),f:+G.face.toFixed(2),p,m:moved&&p==="walk"||moved&&p==="crawl"?1:0,l:JSON.parse(look),c:MP.chat&&now-MP.chat.i<8000?MP.chat:null}:{t:now,w:"away"}).catch(()=>{})}}
   /* 그리기: 받은 위치로 부드럽게 따라감 */
   let i=0;for(const o of MP.o.values()){if(!o.g)continue;const vis=o.w===G.mode&&G.on&&now-o.t<45000;o.g.visible=vis;if(!vis)continue;
+    if(o.bub&&now>o.sayT){o.g.remove(o.bub);o.bub.material.map.dispose();o.bub=null}
     const k=Math.min(1,dt*9),d=o.tp.distanceTo(o.g.position);if(d>8)o.g.position.copy(o.tp);else o.g.position.lerp(o.tp,k);
     let a=o.f-o.g.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));o.g.rotation.y+=a*k;o.g.userData.moving=o.m&&d>.03?1:0;
     const far=o.g.position.distanceTo(G.p)>22;if(o.g.userData.anim&&(!far||(i++%3===0)))o.g.userData.anim(t,dt)}
   if(((t/500)|0)!==MP.ct){MP.ct=(t/500)|0;mpCount()}}
+/* ---------- 말하기: 채팅 + 이모트 (말풍선으로 머리 위에 5초) ---------- */
+const EMOTES=["냐옹~","반가워냥!","같이 놀자냥","츄르 줘냥","고마워냥","ㅋㅋㅋ","♥"];
+function chatSay(text){text=String(text||"").replace(/\s+/g," ").trim().slice(0,40);if(!text)return;
+  const b=$("gbub");b.textContent=text;b.classList.add("on");G.bubbleT=5;
+  MP.chat={s:text,i:Date.now()};MP.sent=0;MP.lastKey=""}
+function chatBubble(text){const c=document.createElement("canvas"),x=c.getContext("2d"),f="bold 40px sans-serif";x.font=f;const w=Math.min(1000,x.measureText(text).width+56);
+  c.width=Math.ceil(w)+12;c.height=104;x.font=f;x.fillStyle="#FFD24D";x.strokeStyle="#2F2660";x.lineWidth=6;x.beginPath();x.roundRect?x.roundRect(6,6,w,72,26):x.rect(6,6,w,72);x.fill();x.stroke();
+  x.beginPath();x.moveTo(c.width/2-12,77);x.lineTo(c.width/2,98);x.lineTo(c.width/2+12,77);x.fill();x.stroke();
+  x.fillStyle="#2F2660";x.textAlign="center";x.textBaseline="middle";x.fillText(text,6+w/2,43);
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  const h=.62;s.scale.set(h*c.width/c.height,h,1);s.renderOrder=9;return s}
+function chatInit(){const p=$("gchatp"),inp=$("gchatin");
+  $("gemo").innerHTML=EMOTES.map(e=>`<button class="out" data-e="${e}">${e}</button>`).join("");
+  const open=v=>{p.classList.toggle("on",v);$("gchat").setAttribute("aria-expanded",v);if(v&&matchMedia("(pointer:fine)").matches)setTimeout(()=>inp.focus(),30);if(!v)inp.blur()};
+  $("gchat").addEventListener("click",()=>open(!p.classList.contains("on")));
+  $("gemo").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(b){chatSay(b.dataset.e);open(false)}});
+  const send=()=>{chatSay(inp.value);inp.value="";open(false)};
+  $("gchatgo").addEventListener("click",send);
+  inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter"&&!e.isComposing){e.preventDefault();send()}if(e.key==="Escape")open(false)});
+  inp.addEventListener("keyup",e=>e.stopPropagation());
+  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if((e.key==="t"||e.key==="T")&&!p.classList.contains("on")){e.preventDefault();open(true)}});
+}
 /* ground + collision */
 const STEP=.4,RAD=.45;
 function groundAt(x,z,y){let gy=-50;for(const b of G.boxes){if(x>b.x0-.15&&x<b.x1+.15&&z>b.z0-.15&&z<b.z1+.15&&b.y1<=y+STEP&&b.y1>gy)gy=b.y1}return gy}
@@ -1252,7 +1288,7 @@ function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmSta
   useWorld(mode);setGameCat("walk");{const sp=MODES[mode].spawn.slice();if(mode==="plaza"){sp[0]+=(Math.random()-.5)*8;sp[2]+=(Math.random()-.5)*5}spawnAt(...sp)}G.mouse.on=false;G.mouse.g.visible=false;G.nextMouse=8;G.churu=0;$("gch").textContent="0";
   G.items.forEach(i=>{i.on=true;i.g.visible=true});gsize();toast(mode==="plaza"?"옥상 동네에 왔다냥! 지붕·담장·다리를 건너 츄르를 모아보세요":"우리 집이다냥! 꾸미기로 가구를 옮겨 보세요");
 }
-function exitGame(){if(G.edit)exitEdit();mpStop();bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
+function exitGame(){if(G.edit)exitEdit();mpStop();$("gchatp").classList.remove("on");bgmStop();$("gdoor").classList.remove("on");document.body.classList.remove("inhome","inhouse");G.on=false;["gpunch","gmark","gwheel","gwarn"].forEach(i=>$(i).classList.remove("on"));G.world.visible=false;spin.visible=true;ped.visible=rim.visible=true;scene.children.forEach(o=>{if(o.userData.stage)o.visible=true});
   scene.background=null;scene.fog=null;HL.intensity=.85;L1.intensity=1;$("bg").style.display=$("shade").style.display="";document.body.classList.remove("ingame");size()}
 function gsize(){gcam.aspect=innerWidth/innerHeight;gcam.fov=innerWidth/innerHeight<.8?60:48;gcam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}
 addEventListener("resize",()=>{if(G.on)gsize()});
@@ -1352,10 +1388,10 @@ function gameFrame(t,dt){
    const cs=[0xF4CF3F,0x8FD3B8,0xC9B6F2,0xF29AB8,0xF08A2E];for(let i=0;i<14;i++){const g=new THREE.Group();g.add(mesh(new THREE.BoxGeometry(.12,.38,.05),M({color:cs[i%5],roughness:.4})));g.add(mesh(new THREE.BoxGeometry(.13,.09,.06),M({color:0x8E64C9}),[0,.22,0]));
      g.position.copy(m.g.position).add(V(0,.7,0));G.world.add(g);const a=Math.random()*Math.PI*2;m.burst.push({g,v:V(Math.cos(a)*(2+Math.random()*2),4+Math.random()*3,Math.sin(a)*(2+Math.random()*2)),life:1.3})}};
  $("gpunch").addEventListener("pointerdown",e=>{e.preventDefault();punch()});
- addEventListener("keydown",e=>{if(G.on&&(e.key==="f"||e.key==="F"||e.key==="Enter")&&$("gpunch").classList.contains("on"))punch()});
+ addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input"))return;if(G.on&&(e.key==="f"||e.key==="F"||e.key==="Enter")&&$("gpunch").classList.contains("on"))punch()});
  
- $("gexit").addEventListener("click",exitGame);initEdit();$("enter").addEventListener("click",enterGame);$("enter2").addEventListener("click",enterGame);
- addEventListener("keydown",e=>{if(!G.on)return;G.keys[e.key]=true;if(e.key===" "){e.preventDefault();if(!e.repeat)jcharge()}});addEventListener("keyup",e=>{G.keys[e.key]=false;if(G.on&&e.key===" ")jump()});}
+ $("gexit").addEventListener("click",exitGame);initEdit();chatInit();$("enter").addEventListener("click",enterGame);$("enter2").addEventListener("click",enterGame);
+ addEventListener("keydown",e=>{if(!G.on||e.target.closest&&e.target.closest("input"))return;G.keys[e.key]=true;if(e.key===" "){e.preventDefault();if(!e.repeat)jcharge()}});addEventListener("keyup",e=>{G.keys[e.key]=false;if(G.on&&e.key===" ")jump()});}
 
 /* ---------- 시트 기반 앉은 고양이 (정적 메시 + 부위 마스크) ---------- */
 let SIT=null;
