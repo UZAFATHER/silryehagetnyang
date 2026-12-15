@@ -1945,7 +1945,7 @@ function poseAnim(pose,BN,BODY,body,C){
       if(ch>0&&(pose==="walk"||pose==="crawl"||pose==="stand")){const k=Math.min(1,ch*1.6),wig=ch>.6?Math.sin(t/55)*.09*(ch-.6)/.4:0;
         add("upperarm.L",.7*k,0,0);add("upperarm.R",.7*k,0,0);add("forearm.L",-1.3*k,0,0);add("forearm.R",-1.3*k,0,0);add("hand.L",.6*k,0,0);add("hand.R",.6*k,0,0);
         add("thigh.L",-.4*k,0,0);add("thigh.R",-.4*k,0,0);add("shin.L",.65*k,0,0);add("shin.R",.65*k,0,0);add("foot.L",-.1*k,0,0);add("foot.R",-.1*k,0,0);   /* 뒷발이 바닥에 닿도록 맞춘 값 */
-        add("spine",.08*k,0,0);add("neck",.12*k,0,0);add("head",-.12*k,0,0);add("hips",0,0,wig);add("tail.01",.25*k,0,0);add("tail.03",0,0,wig*1.5)}
+        add("neck",.12*k,0,0);add("head",-.12*k,0,0);add("hips",0,wig*.8,0);add("tail.01",.25*k,0,0);add("tail.03",0,0,wig*1.5)}   /* 씰룩: 옆으로 비틀기(높이 그대로 → 뒷발이 안 뜸) */
       if(air&&(pose==="walk"||pose==="crawl"||pose==="stand")){const up=Math.max(0,Math.min(1,air/6)),dn=Math.max(0,Math.min(1,-air/6));
         add("upperarm.L",-.9*up-.55*dn,0,0);add("upperarm.R",-.9*up-.55*dn,0,0);add("forearm.L",.15*up,0,0);add("forearm.R",.15*up,0,0);add("hand.L",-.3*up+.2*dn,0,0);add("hand.R",-.3*up+.2*dn,0,0);
         add("thigh.L",.75*up-.35*dn,0,0);add("thigh.R",.75*up-.35*dn,0,0);add("shin.L",-.25*up+.3*dn,0,0);add("shin.R",-.25*up+.3*dn,0,0);add("foot.L",.3*up,0,0);add("foot.R",.3*up,0,0);
