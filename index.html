@@ -270,7 +270,7 @@ body.editing .gtop .on{display:none}
 #gchatgo{height:50px;padding:0 18px;border-radius:6px;border:3px solid var(--ink);background:var(--yel);font:inherit;font-size:18px;color:var(--ink)}
 @media(max-width:620px){#gchat{left:18px;bottom:calc(214px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:6px;font-size:12px}#gchat svg{width:26px;height:26px}#gchatp{top:calc(max(14px,env(safe-area-inset-top)) + 96px)}#gemo button{height:38px;font-size:15px;padding:0 11px}}
 @media (orientation:landscape) and (max-height:520px){#gchat{left:max(12px,env(safe-area-inset-left));bottom:172px;width:54px;height:54px;border-radius:6px;font-size:11px}#gchat svg{width:22px;height:22px}#gchatp{top:8px;padding:8px;gap:6px}#gemo button{height:34px;font-size:14px}#gchatin,#gchatgo{height:42px}}
-#grun{width:80px;height:80px;background:#fff;font-size:15px;position:relative;--g:0}#grun.on{background:#9FE3C2}#grun.tired{background:#E8E4EE;color:#8A84A0}
+#grun{width:80px;height:80px;background:#fff;font-size:15px;position:relative;--g:0}#grun{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#grun.on{background:#9FE3C2}#grun.tired{background:#E8E4EE;color:#8A84A0}
 #grun::before{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:7px;border-radius:2px;background:linear-gradient(90deg,#FF8A5B calc(var(--g)*100%),rgba(47,38,96,.12) 0);pointer-events:none}
 #grun.tired::before{background:linear-gradient(90deg,#E0524F calc(var(--g)*100%),rgba(47,38,96,.12) 0)}
 @media(max-width:620px){#grun,#gcrouch,#gloaf{width:58px!important;height:58px!important;font-size:12px!important}}
@@ -1454,10 +1454,12 @@ function initEdit(){
     if(EORB&&e.pointerId===EORB.id){if(EORB.moved<8)eSelect(null);EORB=null}});
   addEventListener("keydown",e=>{if(!G.edit||e.target.closest&&e.target.closest("input"))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?eRedo():eUndo()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();eRedo()}
     if((e.key==="Delete"||e.key==="Backspace")&&ESEL)eDelete(ESEL);if((e.key==="r"||e.key==="R")&&ESEL)$("efrot").click()});
-  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));$("gview").addEventListener("click",()=>setView(!G.fp));$("gview2").addEventListener("click",()=>setView(!G.fp));$("geye").addEventListener("click",()=>setCatEye(!G.catEye));$("grun").addEventListener("click",()=>setRun(!G.run));
+  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));$("gview").addEventListener("click",()=>setView(!G.fp));$("gview2").addEventListener("click",()=>setView(!G.fp));$("geye").addEventListener("click",()=>setCatEye(!G.catEye));{const rb=$("grun"),off=()=>{if(G.run)setRun(false)};rb.addEventListener("pointerdown",e=>{e.preventDefault();try{rb.setPointerCapture(e.pointerId)}catch(_){}setRun(true)});
+   ["pointerup","pointercancel","lostpointercapture"].forEach(k=>rb.addEventListener(k,off));rb.addEventListener("contextmenu",e=>e.preventDefault());addEventListener("blur",off)}
   $("gdoor").addEventListener("click",()=>{if(G.door)G.door.go()});
   $("enter3").addEventListener("click",()=>enterGame("home"));
-  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C")setCrouch(!G.crouch);if((e.key==="r"||e.key==="R"||e.key==="Shift")&&!e.repeat)setRun(!G.run);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
+  addEventListener("keyup",e=>{if(e.key==="r"||e.key==="R"||e.key==="Shift"){if(G.run)setRun(false)}});
+  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C")setCrouch(!G.crouch);if((e.key==="r"||e.key==="R"||e.key==="Shift")&&!e.repeat)setRun(true);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
 }
 /* ================= 냥냥 점프 탑: 항아리 게임처럼 점프만으로 꼭대기까지. 떨어지면 아래로 그대로 떨어짐 =================
    일반 점프 높이 ≈1.7, 꾹 눌러 최대 ≈4.4 · 걷기 4.6/s, 달리기 8.5/s. 구간마다 점점 어려워짐 */
