@@ -1779,8 +1779,8 @@ function gameFrame(t,dt){
     if(Math.abs(d)<2.2)G.yaw+=d*Math.min(1,dt*1.4*Math.min(1,(.25-iz)*1.6))}
   if(G.edit){const a=innerWidth/innerHeight,k=a<1?Math.min(2.2,1.1/a):1,D=34*k*ECAM.z,el=ECAM.el;cp.set(Math.sin(ECAM.yaw)*Math.cos(el)*D,Math.sin(el)*D,2+Math.cos(ECAM.yaw)*Math.cos(el)*D);gcam.position.lerp(cp,Math.min(1,dt*6));gcam.lookAt(0,0,2)}
   else if(G.fp){if(!G.drag&&mag>.08)G.pitch+=(0-G.pitch)*Math.min(1,dt*2.2);G.pitch=Math.max(-.9,Math.min(1.1,G.pitch));
-    const eh=(G.crouch?.5:G.sitting?.95:.92)+(mag>.08&&G.ground?Math.sin(t/(G.run?70:110))*.025:0),fx=Math.sin(G.yaw),fz=Math.cos(G.yaw);
-    gcam.position.set(G.p.x+fx*.42,G.p.y+eh,G.p.z+fz*.42);tv.set(gcam.position.x+fx*3,gcam.position.y-G.pitch*3,gcam.position.z+fz*3);gcam.lookAt(tv);fpPaws(t,mag)}
+    const eh=(G.crouch?.8:G.sitting?1.45:1.55)+(mag>.08&&G.ground?Math.sin(t/(G.run?70:110))*.025:0),fx=Math.sin(G.yaw),fz=Math.cos(G.yaw);
+    gcam.position.set(G.p.x+fx*.95,G.p.y+eh,G.p.z+fz*.95);tv.set(gcam.position.x+fx*3,gcam.position.y-G.pitch*3,gcam.position.z+fz*3);gcam.lookAt(tv);fpPaws(t,mag)}
   else{const md=MODES[G.mode],dist=Math.hypot(md.camD,md.camH),el0=Math.atan2(md.camH,md.camD);
     if(!G.drag&&mag>.08)G.pitch+=(0-G.pitch)*Math.min(1,dt*2.2);   /* 앞으로 가면 원래 시점으로 */
     const el=Math.max(.04,Math.min(1.35,el0+G.pitch));G.pitch=el-el0;
