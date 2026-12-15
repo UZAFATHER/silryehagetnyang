@@ -260,6 +260,11 @@ body.editing .gtop .on{display:none}
 #gchatgo{height:50px;padding:0 18px;border-radius:16px;border:3px solid var(--ink);background:var(--yel);font:inherit;font-size:18px;color:var(--ink)}
 @media(max-width:620px){#gchat{left:18px;bottom:calc(214px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:18px;font-size:12px}#gchat svg{width:26px;height:26px}#gchatp{top:calc(max(14px,env(safe-area-inset-top)) + 96px)}#gemo button{height:38px;font-size:15px;padding:0 11px}}
 @media (orientation:landscape) and (max-height:520px){#gchat{left:max(12px,env(safe-area-inset-left));bottom:172px;width:54px;height:54px;border-radius:16px;font-size:11px}#gchat svg{width:22px;height:22px}#gchatp{top:8px;padding:8px;gap:6px}#gemo button{height:34px;font-size:14px}#gchatin,#gchatgo{height:42px}}
+#grun{width:80px;height:80px;background:#fff;font-size:15px;position:relative;--g:0}#grun.on{background:#9FE3C2}#grun.tired{background:#E8E4EE;color:#8A84A0}
+#grun::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#FF8A5B calc(var(--g)*1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));pointer-events:none}
+#grun.tired::before{background:conic-gradient(#E0524F calc(var(--g)*1turn),transparent 0)}
+@media(max-width:620px){#grun{width:68px;height:68px;font-size:13px}}
+@media (orientation:landscape) and (max-height:520px){#grun{width:58px;height:58px;font-size:12px}.gbtns .gcol{gap:8px}}
 </style>
 <button class="hud ent2 out" id="enter2">옥상 광장 가기</button><button class="hud ent2 ent3 out" id="enter3">우리 집 가기</button>
 <div class="gh gtop"><div class="pl out"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><path d="M9 28V17l11-7 11 7v11z" fill="#fff"/><rect x="17" y="20" width="6" height="8" fill="#FFD24D"/></svg><div><b id="gtitle">옥상 광장</b><small id="gsub">츄르를 모으고 보따리 쥐를 잡아요</small></div></div><div class="ch out"><i></i><span>츄르</span><b id="gch">0</b></div><div class="on out" id="gon"><i></i><span>함께 있는 고양이</span><b>0</b></div></div>
@@ -273,7 +278,7 @@ body.editing .gtop .on{display:none}
 <button class="gh out" id="gchat" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h28v18H17l-7 6v-6H6z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="18" r="2" fill="#2F2660"/><circle cx="20" cy="18" r="2" fill="#2F2660"/><circle cx="26" cy="18" r="2" fill="#2F2660"/></svg><span>말하기</span></button>
 <div id="gchatp" class="out" role="dialog" aria-label="말하기"><div id="gemo"></div><div class="row"><input id="gchatin" maxlength="40" placeholder="하고 싶은 말 (40자)" autocomplete="off" enterkeyhint="send"><button id="gchatgo">보내기</button></div></div>
 <div class="gh" id="joy"><div id="knob"></div></div>
-<div class="gh gbtns"><div class="gcol"><button class="out" id="gcrouch" aria-pressed="false">엎드리기</button><button class="out" id="gloaf">포즈</button></div><button class="out" id="gjump" aria-label="점프"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--ink)"><path d="M50 50c-13 0-27 13-27 26 0 9 8 13 16 12 5-1 7-3 11-3s6 2 11 3c8 1 16-3 16-12 0-13-14-26-27-26z"/><ellipse cx="24" cy="40" rx="9" ry="11.5" transform="rotate(-20 24 40)"/><ellipse cx="39" cy="22" rx="9.5" ry="12.5" transform="rotate(-6 39 22)"/><ellipse cx="61" cy="22" rx="9.5" ry="12.5" transform="rotate(6 61 22)"/><ellipse cx="76" cy="40" rx="9" ry="11.5" transform="rotate(20 76 40)"/></g><g fill="#fff" opacity=".45"><ellipse cx="44" cy="62" rx="7" ry="4"/><ellipse cx="36" cy="17" rx="3" ry="4"/><ellipse cx="58" cy="17" rx="3" ry="4"/></g></svg><span>점프</span></button></div>
+<div class="gh gbtns"><div class="gcol"><button class="out" id="grun" aria-pressed="false"><span>달리기</span></button><button class="out" id="gcrouch" aria-pressed="false">엎드리기</button><button class="out" id="gloaf">포즈</button></div><button class="out" id="gjump" aria-label="점프"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--ink)"><path d="M50 50c-13 0-27 13-27 26 0 9 8 13 16 12 5-1 7-3 11-3s6 2 11 3c8 1 16-3 16-12 0-13-14-26-27-26z"/><ellipse cx="24" cy="40" rx="9" ry="11.5" transform="rotate(-20 24 40)"/><ellipse cx="39" cy="22" rx="9.5" ry="12.5" transform="rotate(-6 39 22)"/><ellipse cx="61" cy="22" rx="9.5" ry="12.5" transform="rotate(6 61 22)"/><ellipse cx="76" cy="40" rx="9" ry="11.5" transform="rotate(20 76 40)"/></g><g fill="#fff" opacity=".45"><ellipse cx="44" cy="62" rx="7" ry="4"/><ellipse cx="36" cy="17" rx="3" ry="4"/><ellipse cx="58" cy="17" rx="3" ry="4"/></g></svg><span>점프</span></button></div>
 <button class="out" id="gpunch" aria-label="냥냥펀치"><span><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="36" rx="15" ry="12.5" fill="#fff"/><circle cx="14" cy="22" r="6.5" fill="#fff"/><circle cx="24" cy="14" r="6.5" fill="#fff"/><circle cx="36" cy="14" r="6.5" fill="#fff"/><circle cx="46" cy="22" r="6.5" fill="#fff"/></svg>냥냥펀치</span></button>
 <div id="gwarn" role="alert"><div class="bd"></div><div class="mid"><b>보따리 쥐가 나타났다!</b><small>가까이 가서 냥냥펀치로 잡아라냥</small></div><div class="bd"></div></div>
 <div id="gmark" aria-hidden="true">!</div>
@@ -1156,7 +1161,7 @@ function doorCheck(){let d=null;
 const H_STAND=1.1,H_CROUCH=.62;
 function canStand(){for(const b of G.boxes)if(G.p.x>b.x0-RAD&&G.p.x<b.x1+RAD&&G.p.z>b.z0-RAD&&G.p.z<b.z1+RAD&&b.y1>G.p.y+STEP&&b.y0<G.p.y+H_STAND)return false;return true}
 function setCrouch(on){if(on===G.crouch)return true;if(!on&&!canStand()){toast("여기선 일어날 수 없다냥");return false}
-  G.crouch=on;$("gcrouch").setAttribute("aria-pressed",on);$("gcrouch").classList.toggle("on",on);G.sitting=false;G.gp=-1;setGameCat("walk");return true}
+  if(on&&G.run)setRun(false);G.crouch=on;$("gcrouch").setAttribute("aria-pressed",on);$("gcrouch").classList.toggle("on",on);G.sitting=false;G.gp=-1;setGameCat("walk");return true}
 /* ---------- 꾸미기 모드 (내 집) ---------- */
 const ETH={};let ERT=null;
 function assetThumb(k){if(ETH[k])return ETH[k];const Z=160;if(!ERT){ERT=new THREE.WebGLRenderTarget(Z,Z);ERT.texture.encoding=THREE.sRGBEncoding}
@@ -1168,14 +1173,14 @@ function assetThumb(k){if(ETH[k])return ETH[k];const Z=160;if(!ERT){ERT=new THRE
   return ETH[k]=cv2.toDataURL()}
 function editPalette(){const p=$("epal");if(p.dataset.ok)return;p.dataset.ok=1;
   p.innerHTML=Object.keys(AS).map(k=>`<button class="ei out" data-k="${k}"><img alt="" src="${assetThumb(k)}"><span>${AS[k].n}</span></button>`).join("")}
-let ESEL=null,EBOX=null,EDRAG=null,ERESET=0;
+let ESEL=null,EBOX=null,EDRAG=null,ERESET=0;const ECAM={yaw:0,el:.83,z:1},EPT=new Map();let EORB=null,EPINCH=0;
 function eRec(){return G.worlds.home}
 function eSelect(o){ESEL=o;if(EBOX){scene.remove(EBOX);EBOX=null}if(o){EBOX=new THREE.BoxHelper(eRec().amap.get(o),0xFFC83D);EBOX.material.depthTest=false;EBOX.renderOrder=9;scene.add(EBOX)}
   $("etool").classList.toggle("on",!!o);if(o)$("ename").textContent=AS[o.k].n}
 function eClamp(o){const [hx,hz]=assetHalf(o),{X0,X1,Z0,Z1}=ROOM;o.x=Math.max(X0+hx,Math.min(X1-hx,Math.round(o.x*2)/2));o.z=Math.max(Z0+hz,Math.min(Z1-hz,Math.round(o.z*2)/2))}
 function eRebuildOne(o){const rec=eRec(),old=rec.amap.get(o);if(old){rec.AG.remove(old);old.traverse(m=>{if(m.geometry)m.geometry.dispose()})}
   if(rec.layout.includes(o)){const {g}=makeAsset(o);rec.AG.add(g);rec.amap.set(o,g)}else rec.amap.delete(o)}
-function enterEdit(){if(G.mode!=="home")return;G.edit=true;document.body.classList.add("editing");setCrouch(false);editPalette();eSelect(null);toast("가구를 눌러 옮기고, 아래에서 새 가구를 골라요")}
+function enterEdit(){if(G.mode!=="home")return;G.edit=true;ECAM.yaw=0;ECAM.el=.83;ECAM.z=1;document.body.classList.add("editing");setCrouch(false);editPalette();eSelect(null);toast("가구는 끌어서 옮기고, 빈 곳을 끌면 화면이 돌아가요")}
 function exitEdit(){G.edit=false;document.body.classList.remove("editing");eSelect(null);const rec=eRec();homeAssets(rec);saveMyHome();
   if(!canStand()||groundAt(G.p.x,G.p.z,G.p.y+20)>G.p.y+.5){for(let r=0;r<14;r+=.5){let ok=false;for(let a=0;a<6.28;a+=.4){const x=G.p.x+Math.cos(a)*r,z=G.p.z+Math.sin(a)*r;if(Math.abs(x)>13||Math.abs(z)>10)continue;G.p.set(x,0,z);if(canStand()&&groundAt(x,z,20)<.3){ok=true;break}}if(ok)break}}
   toast("우리 집을 저장했다냥")}
@@ -1189,15 +1194,22 @@ function initEdit(){
     const f=eFloor(eRay({clientX:innerWidth/2,clientY:innerHeight*.42}));if(f){o.x=f.x;o.z=f.z}eClamp(o);rec.layout.push(o);eRebuildOne(o);eSelect(o)});
   $("erot").addEventListener("click",()=>{if(!ESEL)return;ESEL.r=(ESEL.r+1)%4;eClamp(ESEL);eRebuildOne(ESEL);eSelect(ESEL)});
   $("edel").addEventListener("click",()=>{if(!ESEL)return;const rec=eRec();rec.layout.splice(rec.layout.indexOf(ESEL),1);eRebuildOne(ESEL);eSelect(null)});
-  cv.addEventListener("pointerdown",e=>{if(!G.edit)return;const rc=eRay(e),hits=rc.intersectObjects(eRec().AG.children,true),o=hits.length?hits[0].object.userData.asset:null;
-    if(!o){eSelect(null);return}eSelect(o);const f=eFloor(rc);EDRAG=f?{id:e.pointerId,dx:o.x-f.x,dz:o.z-f.z}:null;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener("pointermove",e=>{if(!G.edit||!EDRAG||e.pointerId!==EDRAG.id||!ESEL)return;const f=eFloor(eRay(e));if(!f)return;ESEL.x=f.x+EDRAG.dx;ESEL.z=f.z+EDRAG.dz;eClamp(ESEL);
+  cv.addEventListener("wheel",e=>{if(!G.edit)return;e.preventDefault();ECAM.z=Math.max(.35,Math.min(1.6,ECAM.z*(e.deltaY>0?1.1:.9)))},{passive:false});
+  cv.addEventListener("pointerdown",e=>{if(!G.edit)return;EPT.set(e.pointerId,[e.clientX,e.clientY]);
+    if(EPT.size===2){EDRAG=null;EORB=null;const [a,b]=[...EPT.values()];EPINCH=Math.hypot(a[0]-b[0],a[1]-b[1]);return}
+    const rc=eRay(e),hits=rc.intersectObjects(eRec().AG.children,true),o=hits.length?hits[0].object.userData.asset:null;
+    if(!o){EORB={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};return}eSelect(o);const f=eFloor(rc);EDRAG=f?{id:e.pointerId,dx:o.x-f.x,dz:o.z-f.z}:null;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener("pointermove",e=>{if(!G.edit)return;if(EPT.has(e.pointerId))EPT.set(e.pointerId,[e.clientX,e.clientY]);
+    if(EPT.size===2&&EPINCH){const [a,b]=[...EPT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);ECAM.z=Math.max(.35,Math.min(1.6,ECAM.z*EPINCH/d));EPINCH=d;return}
+    if(EORB&&e.pointerId===EORB.id){const dx=e.clientX-EORB.x,dy=e.clientY-EORB.y;EORB.moved+=Math.abs(dx)+Math.abs(dy);ECAM.yaw-=dx*.008;ECAM.el=Math.max(.25,Math.min(1.5,ECAM.el+dy*.006));EORB.x=e.clientX;EORB.y=e.clientY;return}
+    if(!EDRAG||e.pointerId!==EDRAG.id||!ESEL)return;const f=eFloor(eRay(e));if(!f)return;ESEL.x=f.x+EDRAG.dx;ESEL.z=f.z+EDRAG.dz;eClamp(ESEL);
     const g=eRec().amap.get(ESEL);g.position.set(ESEL.x,0,ESEL.z);EBOX&&EBOX.update()});
-  for(const ev of["pointerup","pointercancel"])cv.addEventListener(ev,e=>{if(EDRAG&&e.pointerId===EDRAG.id)EDRAG=null});
-  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));
+  for(const ev of["pointerup","pointercancel"])cv.addEventListener(ev,e=>{EPT.delete(e.pointerId);if(EPT.size<2)EPINCH=0;if(EDRAG&&e.pointerId===EDRAG.id)EDRAG=null;
+    if(EORB&&e.pointerId===EORB.id){if(EORB.moved<8)eSelect(null);EORB=null}});
+  $("gcrouch").addEventListener("click",()=>setCrouch(!G.crouch));$("grun").addEventListener("click",()=>setRun(!G.run));
   $("gdoor").addEventListener("click",()=>{if(G.door)G.door.go()});
   $("enter3").addEventListener("click",()=>enterGame("home"));
-  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C"||e.key==="Shift")setCrouch(!G.crouch);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
+  addEventListener("keydown",e=>{if(!G.on||G.edit||e.target.closest&&e.target.closest("input"))return;if(e.key==="c"||e.key==="C")setCrouch(!G.crouch);if((e.key==="r"||e.key==="R"||e.key==="Shift")&&!e.repeat)setRun(!G.run);if((e.key==="e"||e.key==="E")&&G.door)G.door.go()});
 }
 /* ---------- 같이 놀기 (Firebase 실시간): 같은 맵(옥상 광장·보리네 집)에 있는 친구 고양이가 보임 ---------- */
 const FB_CONFIG={apiKey:"AIzaSyCsl8TNsfeikim4l7EIiFId6fGXodAajP8",authDomain:"silryehagetnyang.firebaseapp.com",databaseURL:"https://silryehagetnyang-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"silryehagetnyang",storageBucket:"silryehagetnyang.firebasestorage.app",messagingSenderId:"688311247437",appId:"1:688311247437:web:d171cca4b0c8c68ff73204"};
@@ -1284,7 +1296,7 @@ function sndUI(){const b=$("gsnd");b.setAttribute("aria-pressed",SND.on);b.setAt
 function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmStart();mpStart();
   G.on=true;spin.visible=false;ped.visible=rim.visible=false;scene.children.forEach(o=>{if(o.userData.stage)o.visible=false});HL.intensity=.55;L1.intensity=.8;
   $("bg").style.display=$("shade").style.display="none";document.body.classList.add("ingame");$("modal").classList.remove("on");
-  G.crouch=false;$("gcrouch").classList.remove("on");$("gcrouch").setAttribute("aria-pressed",false);G.sitting=false;G.gp=-1;
+  G.crouch=false;$("gcrouch").classList.remove("on");$("gcrouch").setAttribute("aria-pressed",false);G.run=false;G.tired=false;G.st=0;G.pitch=0;$("grun").classList.remove("on","tired");G.sitting=false;G.gp=-1;
   useWorld(mode);setGameCat("walk");{const sp=MODES[mode].spawn.slice();if(mode==="plaza"){sp[0]+=(Math.random()-.5)*8;sp[2]+=(Math.random()-.5)*5}spawnAt(...sp)}G.mouse.on=false;G.mouse.g.visible=false;G.nextMouse=8;G.churu=0;$("gch").textContent="0";
   G.items.forEach(i=>{i.on=true;i.g.visible=true});gsize();toast(mode==="plaza"?"옥상 동네에 왔다냥! 지붕·담장·다리를 건너 츄르를 모아보세요":"우리 집이다냥! 꾸미기로 가구를 옮겨 보세요");
 }
@@ -1293,11 +1305,19 @@ function exitGame(){if(G.edit)exitEdit();mpStop();$("gchatp").classList.remove("
 function gsize(){gcam.aspect=innerWidth/innerHeight;gcam.fov=innerWidth/innerHeight<.8?60:48;gcam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)}
 addEventListener("resize",()=>{if(G.on)gsize()});
 const tv=V(),cp=V();
+/* 달리기: 달리는 동안 숨 게이지가 차고, 꽉 차면 헥헥 → 게이지가 다 빠질 때까지 못 뜀 */
+G.run=false;G.tired=false;G.st=0;
+function setRun(on){if(on&&G.tired){toast("헥헥… 숨 좀 돌리고 다시 뛰자냥");return}if(on&&G.crouch&&!setCrouch(false))return;G.run=on;const b=$("grun");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+function runTick(dt,mag){const b=$("grun");const running=G.run&&!G.tired&&mag>.08&&G.ground;
+  if(running){G.st=Math.min(1,G.st+dt/5);if(G.st>=1){G.tired=true;G.run=false;b.classList.remove("on");b.setAttribute("aria-pressed",false);toast("헥헥… 힘들어서 못 뛰겠다냥");sfx&&0}}
+  else G.st=Math.max(0,G.st-dt/(G.tired?3.2:2.4));
+  if(G.tired&&G.st<=0){G.tired=false;toast("다시 뛸 수 있다냥!")}
+  b.style.setProperty("--g",G.st.toFixed(3));b.classList.toggle("tired",G.tired);if(G.cat&&G.cat.g)G.cat.g.userData.runK=running?1.75:1}
 function gameFrame(t,dt){
   const k=G.keys;let ix=G.joy.x+((k.ArrowRight||k.d)?1:0)-((k.ArrowLeft||k.a)?1:0),iz=G.joy.z+((k.ArrowDown||k.s)?1:0)-((k.ArrowUp||k.w)?1:0);
   if(G.edit){ix=0;iz=0}const mag=Math.min(1,Math.hypot(ix,iz));
   if(mag>.08){if(G.sitting){G.sitting=false;G.gp=-1;setGameCat("walk")}
-    const sx=Math.sin(G.yaw),cz=Math.cos(G.yaw),dx=-(iz*sx)-ix*cz,dz=-(iz*cz)+ix*sx,L=Math.hypot(dx,dz)||1,sp=4.6*mag*dt*(G.crouch?.55:1);
+    const sx=Math.sin(G.yaw),cz=Math.cos(G.yaw),dx=-(iz*sx)-ix*cz,dz=-(iz*cz)+ix*sx,L=Math.hypot(dx,dz)||1,sp=4.6*mag*dt*(G.crouch?.55:G.run&&!G.tired?1.85:1);
     const nx=G.p.x+dx/L*sp,nz=G.p.z+dz/L*sp;
     if(!blocked(nx,G.p.z,G.p.y))G.p.x=nx;if(!blocked(G.p.x,nz,G.p.y))G.p.z=nz;
     const tf=Math.atan2(dx,dz);let d=tf-G.face;d=Math.atan2(Math.sin(d),Math.cos(d));G.face+=d*Math.min(1,dt*10);}
@@ -1343,9 +1363,12 @@ function gameFrame(t,dt){
   /* 카메라: 앞·옆으로 갈 때만 천천히 뒤를 따라감. 뒤로 갈 때(카메라 쪽으로 걸어올 때)는 시점 그대로 → 화면이 빙글 돌지 않음 */
   if(!G.drag&&mag>.08&&iz<.25){let d=G.face-G.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));
     if(Math.abs(d)<2.2)G.yaw+=d*Math.min(1,dt*1.4*Math.min(1,(.25-iz)*1.6))}
-  if(G.edit){const a=innerWidth/innerHeight,k=a<1?Math.min(2.2,1.1/a):1;cp.set(0,25*k,23*k);gcam.position.lerp(cp,Math.min(1,dt*4));gcam.lookAt(0,0,2.6)}
-  else{const md=MODES[G.mode],cr=G.crouch?.75:1;cp.set(G.p.x-Math.sin(G.yaw)*md.camD*cr,G.p.y+md.camH*cr,G.p.z-Math.cos(G.yaw)*md.camD*cr);gcam.position.lerp(cp,Math.min(1,dt*6));gcam.lookAt(G.p.x,G.p.y+md.look*cr,G.p.z)}
-  doorCheck();mpTick(t,dt);
+  if(G.edit){const a=innerWidth/innerHeight,k=a<1?Math.min(2.2,1.1/a):1,D=34*k*ECAM.z,el=ECAM.el;cp.set(Math.sin(ECAM.yaw)*Math.cos(el)*D,Math.sin(el)*D,2+Math.cos(ECAM.yaw)*Math.cos(el)*D);gcam.position.lerp(cp,Math.min(1,dt*6));gcam.lookAt(0,0,2)}
+  else{const md=MODES[G.mode],dist=Math.hypot(md.camD,md.camH),el0=Math.atan2(md.camH,md.camD);
+    if(!G.drag&&mag>.08)G.pitch+=(0-G.pitch)*Math.min(1,dt*2.2);   /* 앞으로 가면 원래 시점으로 */
+    const el=Math.max(.04,Math.min(1.35,el0+G.pitch));G.pitch=el-el0;
+    cp.set(G.p.x-Math.sin(G.yaw)*Math.cos(el)*dist,G.p.y+Math.sin(el)*dist,G.p.z-Math.cos(G.yaw)*Math.cos(el)*dist);gcam.position.lerp(cp,Math.min(1,dt*6));gcam.lookAt(G.p.x,G.p.y+md.look,G.p.z)}
+  doorCheck();mpTick(t,dt);runTick(dt,mag);
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("gtoast").classList.remove("on")}
   R.render(scene,gcam);
   tv.copy(G.p);tv.y+=SIT?(G.sitting&&G.cat.pose==="loaf"?1.7:2.45):(G.sitting?1.9:2.3);tv.project(gcam);tag.style.left=((tv.x+1)/2*innerWidth)+"px";tag.style.top=((1-tv.y)/2*innerHeight)+"px";
@@ -1357,7 +1380,7 @@ function gameFrame(t,dt){
  const mv=e=>{if(e.pointerId!==id)return;let dx=e.clientX-cx,dy=e.clientY-cy;const L=Math.hypot(dx,dy),mx=Math.max(30,(jz.clientWidth-kn.clientWidth)/2);if(L>mx){dx*=mx/L;dy*=mx/L}kn.style.transform=`translate(${dx}px,${dy}px)`;G.joy.x=dx/mx;G.joy.z=dy/mx};
  jz.addEventListener("pointermove",mv);
  const end=e=>{if(e.pointerId!==id)return;id=null;kn.style.transform="";G.joy.x=G.joy.z=0};jz.addEventListener("pointerup",end);jz.addEventListener("pointercancel",end);
- let lx=null;cv.addEventListener("pointerdown",e=>{if(G.on&&!G.edit){lx=e.clientX;G.drag=true}});cv.addEventListener("pointermove",e=>{if(G.on&&lx!==null){G.yaw-=(e.clientX-lx)*.008;lx=e.clientX}});
+ let lx=null,ly=0;G.pitch=0;cv.addEventListener("pointerdown",e=>{if(G.on&&!G.edit){lx=e.clientX;ly=e.clientY;G.drag=true}});cv.addEventListener("pointermove",e=>{if(G.on&&lx!==null){G.yaw-=(e.clientX-lx)*.008;G.pitch+=(e.clientY-ly)*.006;lx=e.clientX;ly=e.clientY}});
  const up2=()=>{lx=null;G.drag=false};cv.addEventListener("pointerup",up2);cv.addEventListener("pointercancel",up2);
  /* 점프: 누르고 있을수록 게이지가 차서 더 높이 (최대 0.9초 충전) */
  G.ch=0;const JB=$("gjump");
@@ -1616,7 +1639,7 @@ function poseAnim(pose,BN,BODY,body,C){
     else if(pose!=="loaf")for(let i=1;i<=6;i++)add("tail.0"+i,0,0,.06*Math.sin(t/1000-i*.6));
     if(pose==="loaf")add("tail.06",0,.12*Math.sin(t/1400),0);   /* 꼬리 끝만 살랑 */
     else{add("tail.01",lift,0,0);add("tail.02",lift*.4,0,0)}   /* 바닥에 닿으면 뒤·위로 들어 올림 */
-    if(pose==="walk"||pose==="crawl"){const cr=pose==="crawl",mv=C.userData.moving===undefined?1:C.userData.moving;ph+=dt*(C.userData.moving===undefined?(cr?5:7):(cr?8:11))*Math.max(.25,mv);const s=Math.sin(ph),q=Math.cos(ph);const a=(cr?.3:.42)*mv;
+    if(pose==="walk"||pose==="crawl"){const cr=pose==="crawl",mv=C.userData.moving===undefined?1:C.userData.moving;ph+=dt*(C.userData.moving===undefined?(cr?5:7):(cr?8:11))*Math.max(.25,mv)*(C.userData.runK||1);const s=Math.sin(ph),q=Math.cos(ph);const a=(cr?.3:.42)*mv*(C.userData.runK>1?1.3:1);
       add("upperarm.L",a*s,0,0);add("upperarm.R",-a*s,0,0);add("thigh.L",-a*s,0,0);add("thigh.R",a*s,0,0);
       add("forearm.L",-.5*mv*Math.max(0,-q),0,0);add("forearm.R",-.5*mv*Math.max(0,q),0,0);add("shin.L",.4*mv*Math.max(0,q),0,0);add("shin.R",.4*mv*Math.max(0,-q),0,0);
       add("hand.L",.45*mv*Math.max(0,-q),0,0);add("hand.R",.45*mv*Math.max(0,q),0,0);
