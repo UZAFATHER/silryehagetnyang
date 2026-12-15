@@ -1926,7 +1926,15 @@ function poseAnim(pose,BN,BODY,body,C){
     else if(pose!=="loaf")for(let i=1;i<=6;i++)add("tail.0"+i,0,0,.06*Math.sin(t/1000-i*.6));
     if(pose==="loaf")add("tail.06",0,.12*Math.sin(t/1400),0);   /* 꼬리 끝만 살랑 */
     else{add("tail.01",lift,0,0);add("tail.02",lift*.4,0,0)}   /* 바닥에 닿으면 뒤·위로 들어 올림 */
-    if(pose==="walk"||pose==="crawl"){const cr=pose==="crawl",mv=C.userData.moving===undefined?1:C.userData.moving;ph+=dt*(C.userData.moving===undefined?(cr?5:7):(cr?8:11))*Math.max(.25,mv)*(C.userData.runK||1);const s=Math.sin(ph),q=Math.cos(ph);const a=(cr?.3:.42)*mv*(C.userData.runK>1?1.3:1);
+    if(pose==="walk"&&C.userData.runK>1){ /* 달리기: 갤럽 — 앞다리 둘·뒷다리 둘이 함께 뻗었다(몸 쭉) 모았다(몸 둥글게) */
+      const mv=C.userData.moving===undefined?1:Math.min(1,C.userData.moving);ph+=dt*15*Math.max(.3,mv);const g=ph,sn=Math.sin(g),cs=Math.cos(g),A=.95*mv;
+      add("upperarm.L",-A*sn,0,0);add("upperarm.R",-A*Math.sin(g-.35),0,0);
+      add("forearm.L",-1.0*mv*Math.max(0,cs),0,0);add("forearm.R",-1.0*mv*Math.max(0,Math.cos(g-.35)),0,0);add("hand.L",.7*mv*Math.max(0,cs),0,0);add("hand.R",.7*mv*Math.max(0,Math.cos(g-.35)),0,0);
+      add("thigh.L",.85*mv*Math.sin(g-.25),0,0);add("thigh.R",.85*mv*Math.sin(g-.55),0,0);
+      add("shin.L",.9*mv*Math.max(0,-Math.sin(g-.25)),0,0);add("shin.R",.9*mv*Math.max(0,-Math.sin(g-.55)),0,0);add("foot.L",-.5*mv*Math.max(0,-Math.sin(g-.25)),0,0);add("foot.R",-.5*mv*Math.max(0,-Math.sin(g-.55)),0,0);
+      add("spine",.16*mv*sn,0,0);add("chest",-.1*mv*sn,0,0);add("neck",-.08*mv*sn,0,0);add("head",.1*mv*sn,0,0);
+      add("tail.01",-.35*mv,0,0);add("tail.02",.12*mv*Math.sin(g*.5),0,0);add("ear.L",-.25*mv,0,.1*mv);add("ear.R",-.25*mv,0,-.1*mv)}
+    else if(pose==="walk"||pose==="crawl"){const cr=pose==="crawl",mv=C.userData.moving===undefined?1:C.userData.moving;ph+=dt*(C.userData.moving===undefined?(cr?5:7):(cr?8:11))*Math.max(.25,mv)*(C.userData.runK||1);const s=Math.sin(ph),q=Math.cos(ph);const a=(cr?.3:.42)*mv*(C.userData.runK>1?1.3:1);
       add("upperarm.L",a*s,0,0);add("upperarm.R",-a*s,0,0);add("thigh.L",-a*s,0,0);add("thigh.R",a*s,0,0);
       add("forearm.L",-.5*mv*Math.max(0,-q),0,0);add("forearm.R",-.5*mv*Math.max(0,q),0,0);add("shin.L",.4*mv*Math.max(0,q),0,0);add("shin.R",.4*mv*Math.max(0,-q),0,0);
       add("hand.L",.45*mv*Math.max(0,-q),0,0);add("hand.R",.45*mv*Math.max(0,q),0,0);
