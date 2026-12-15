@@ -2171,8 +2171,10 @@ const count=()=>SLOTS.filter(Boolean).length;
 function toast2(t){const e=$("svToast");e.textContent=t;e.classList.add("on");clearTimeout(toast2.t);toast2.t=setTimeout(()=>e.classList.remove("on"),2200)}
 try{const a=JSON.parse(localStorage.getItem(SLOT_KEY)||"null");if(Array.isArray(a))SLOTS=[0,1,2].map(i=>clean(a[i]))}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(SLOT_KEY,JSON.stringify(SLOTS))}catch(e){}};
-if(!SLOTS.some(Boolean)||(SLOTS[0]&&SLOTS[0].name==="까망"&&SLOTS[0].neck==="bell"&&SLOTS[1]&&(SLOTS[1].name==="점박이"||SLOTS[1].name==="치즈"&&SLOTS[1].hat==="beret"))){SLOTS[0]=clean({fur:"#2B2A30",pat:"tuxedo",eyeL:"#E2A42E",eyeR:"#E2A42E",pose:"stand",neck:"bell",name:"먼지"});
+const SEED_KEY="silrye_seed_v2",seedGet=()=>{try{return localStorage.getItem(SEED_KEY)}catch(e){return null}},seedSet=v=>{try{localStorage.setItem(SEED_KEY,v)}catch(e){}};
+function seedCats(){SLOTS[0]=clean({fur:"#2B2A30",pat:"tuxedo",eyeL:"#E2A42E",eyeR:"#E2A42E",pose:"stand",neck:"bell",name:"먼지"});
   SLOTS[1]=clean({fur:"#F2F1F5",pat:"dalma",eyeL:"#4C8FE0",eyeR:"#4C8FE0",pose:"stand",glass:"shades",neck:"bell_b",shoe:"sneaker",bag:"pack",name:"스웨거"});saveLocal()}
+if(!seedGet()){seedCats();seedSet("local")}
 async function writeSlot(i){saveLocal();if(!DB)return;
   try{const ref=DB.collection("data/users/"+UID).doc("slot"+i);if(SLOTS[i])await ref.set({cat:SLOTS[i],t:Date.now()});else await ref.delete()}
   catch(e){toast2(e&&e.code==="quota_exceeded"?"저장 공간이 가득 찼어요":"이 브라우저에만 저장했어요")}}
@@ -2180,7 +2182,9 @@ if(window.claude&&claude.use)(async()=>{try{
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
   const snap=await db.collection("data/users/"+id).get();DB=db;UID=id;const got=[null,null,null];
   snap.docs.forEach(d=>{const m=/^slot([0-2])$/.exec(d.id);if(m&&d.exists){const x=d.data();if(x&&x.cat)got[+m[1]]=clean(x.cat)}});
-  if(got.some(Boolean)){SLOTS=got;saveLocal();if(CUR>=0&&!SLOTS[CUR])CUR=-1;slotUI()}
+  if(got.some(Boolean)){SLOTS=got;saveLocal();if(CUR>=0&&!SLOTS[CUR])CUR=-1}
+  if(seedGet()!=="cloud"){seedCats();seedSet("cloud");writeSlot(0);writeSlot(1)}
+  slotUI();if(document.body.dataset.scr==="select")drawSelect()
 }catch(e){}})();
 
 /* 저장 칸 썸네일: 액세서리까지 입힌 모습 */
