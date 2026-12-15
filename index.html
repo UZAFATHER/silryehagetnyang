@@ -845,7 +845,9 @@ function gameFrame(t,dt){
   // 터진 보따리에서 튀어나온 츄르
   m.burst=m.burst.filter(b=>{b.v.y-=9*dt;b.g.position.addScaledVector(b.v,dt);b.g.rotation.x+=dt*8;b.g.rotation.z+=dt*6;b.life-=dt;if(b.life<=0){G.world.remove(b.g);return false}return true});
   // camera
-  if(!G.drag&&mag>.08){let d=G.face-G.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));G.yaw+=d*Math.min(1,dt*2.6)}   /* 걷는 방향 뒤로 카메라가 따라감 */
+  /* 카메라: 앞·옆으로 갈 때만 천천히 뒤를 따라감. 뒤로 갈 때(카메라 쪽으로 걸어올 때)는 시점 그대로 → 화면이 빙글 돌지 않음 */
+  if(!G.drag&&mag>.08&&iz<.25){let d=G.face-G.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));
+    if(Math.abs(d)<2.2)G.yaw+=d*Math.min(1,dt*1.4*Math.min(1,(.25-iz)*1.6))}
   cp.set(G.p.x-Math.sin(G.yaw)*10,G.p.y+5,G.p.z-Math.cos(G.yaw)*10);gcam.position.lerp(cp,Math.min(1,dt*6));gcam.lookAt(G.p.x,G.p.y+1.5,G.p.z);
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("gtoast").classList.remove("on")}
   R.render(scene,gcam);
