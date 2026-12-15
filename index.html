@@ -1644,12 +1644,19 @@ function sfxChuru(n=1){const c=SND.ctx;if(!c||!SND.on)return;if(c.state==="suspe
   notes.forEach((f,i)=>{const t=t0+i*st;for(const [type,mul,v] of [["triangle",1,.22],["sine",2,.07]]){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f*mul,t);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+(i===notes.length-1?.45:.18));o.connect(g);g.connect(SND.gain);o.start(t);o.stop(t+.5)}});
   if(n>=5){const t=t0+notes.length*st;[0,1,2].forEach(k=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(2600+k*450,t+k*.05);g.gain.setValueAtTime(.05,t+k*.05);g.gain.exponentialRampToValueAtTime(.001,t+k*.05+.12);o.connect(g);g.connect(SND.gain);o.start(t+k*.05);o.stop(t+k*.05+.15)})}}
-/* 보따리 쥐 등장: 경보 "띵동띵동" + 찍찍 */
-function sfxMouse(){const c=SND.ctx;if(!c||!SND.on)return;if(c.state==="suspended")c.resume();const t0=c.currentTime+.01;
-  [988,784,988,784].forEach((f,i)=>{const t=t0+i*.13,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.setValueAtTime(f,t);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(SND.gain);o.start(t);o.stop(t+.13)});
-  [0,.14].forEach(d=>{const t=t0+.6+d,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(2200,t);o.frequency.exponentialRampToValueAtTime(3600,t+.05);o.frequency.exponentialRampToValueAtTime(2400,t+.09);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g);g.connect(SND.gain);o.start(t);o.stop(t+.11)})}
+/* 보따리 쥐 등장: 비상 사이렌(위잉~위잉~) + 경보 삐삐 + 찍찍 */
+function sfxMouse(){const c=SND.ctx;if(!c||!SND.on)return;if(c.state==="suspended")c.resume();const t0=c.currentTime+.01,out=c.createGain();out.gain.value=.9;out.connect(SND.gain);
+  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2600;lp.connect(out);
+  /* 사이렌 2번: 톱니파 두 개를 살짝 어긋나게 → 거친 경보음 */
+  for(const det of[0,7]){const o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.detune.value=det;
+    o.frequency.setValueAtTime(520,t0);for(let k=0;k<2;k++){const t=t0+k*.62;o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(1250,t+.32);o.frequency.linearRampToValueAtTime(520,t+.62)}
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.085,t0+.04);g.gain.setValueAtTime(.085,t0+1.18);g.gain.linearRampToValueAtTime(0,t0+1.26);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+1.3)}
+  /* 경보 삐삐삐 */
+  for(let k=0;k<4;k++){const t=t0+1.3+k*.11,o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.setValueAtTime(1480,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.005);g.gain.setValueAtTime(.06,t+.06);g.gain.linearRampToValueAtTime(0,t+.07);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.08)}
+  /* 찍찍! */
+  [0,.13].forEach(d=>{const t=t0+1.82+d,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(2200,t);o.frequency.exponentialRampToValueAtTime(3600,t+.05);o.frequency.exponentialRampToValueAtTime(2400,t+.09);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g);g.connect(out);o.start(t);o.stop(t+.11)})}
 function sndUI(){const b=$("gsnd");b.setAttribute("aria-pressed",SND.on);b.setAttribute("aria-label",SND.on?"소리 끄기":"소리 켜기");b.querySelector("span").textContent=SND.on?"소리":"음소거"}
 function enterGame(mode){if(typeof mode!=="string")mode="plaza";sndInit();bgmStart();mpStart();
   G.on=true;spin.visible=false;ped.visible=rim.visible=false;scene.children.forEach(o=>{if(o.userData.stage)o.visible=false});HL.intensity=.55;L1.intensity=.8;
