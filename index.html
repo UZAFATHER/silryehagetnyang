@@ -1660,7 +1660,7 @@ const SND={ctx:null,buf:{},bgm:null,gain:null,on:true};
 try{SND.on=localStorage.getItem("silrye_sound")!=="off"}catch(e){}
 function sndInit(){if(SND.ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   SND.ctx=new AC();SND.gain=SND.ctx.createGain();SND.gain.gain.value=SND.on?1:0;SND.gain.connect(SND.ctx.destination);
-  for(const k of["bgm","jump"])fetch((window.SNDDIR||"audio/")+(k==="bgm"?"bgm_v2":k)+".mp3").then(r=>r.arrayBuffer()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{SND.buf[k]=b;if(k==="bgm"&&G.on)bgmStart()}).catch(()=>{})}
+  for(const k of["bgm","jump"])fetch((window.SNDDIR||"audio/")+k+".mp3").then(r=>r.arrayBuffer()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{SND.buf[k]=b;if(k==="bgm"&&G.on)bgmStart()}).catch(()=>{})}
 function bgmStart(){const c=SND.ctx;if(!c||!SND.buf.bgm||SND.bgm)return;if(c.state==="suspended")c.resume();
   const s=c.createBufferSource(),g=c.createGain();s.buffer=SND.buf.bgm;s.loop=true;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.42,c.currentTime+1.5);
   s.connect(g);g.connect(SND.gain);s.start();SND.bgm={s,g}}
