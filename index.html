@@ -1610,7 +1610,7 @@ function gameFrame(t,dt){
   const walk=mag>.08&&G.ground;c.legs.forEach(l=>{l.g.rotation.x=walk?Math.sin(t/90+l.ph)*.55*mag:l.g.rotation.x*.8});
   if(c.tail)c.tail.rotation.z=Math.sin(t/300)*.12;
   if(walk&&!SIT)c.g.position.y+=Math.abs(Math.sin(t/90))*.05;
-  {const pw=G.jgauge?G.jgauge():0,sq=G.ground?pw:0;c.g.scale.set(1+.08*sq,1-.18*sq,1+.08*sq)}
+  {const pw=G.jgauge?G.jgauge():0;c.g.userData.charge=G.ground?pw:0;c.g.userData.air=G.ground?0:G.vy;c.g.scale.set(1,1,1)}
   // items
   G.items.forEach(it=>{if(!it.on)return;it.g.rotation.y+=dt*2.5;it.g.position.y=it.base+Math.sin(t/300+it.base)*.12;
     if(it.g.position.distanceTo(tv.copy(G.p).setY(G.p.y+.5))<1.1){it.on=false;it.g.visible=false;G.churu++;$("gch").textContent=G.churu;toast(G.churu===G.items.length?"츄르를 모두 모았다냥!":"츄르 +1")}});
@@ -1939,6 +1939,16 @@ function poseAnim(pose,BN,BODY,body,C){
       add("forearm.L",-.5*mv*Math.max(0,-q),0,0);add("forearm.R",-.5*mv*Math.max(0,q),0,0);add("shin.L",.4*mv*Math.max(0,q),0,0);add("shin.R",.4*mv*Math.max(0,-q),0,0);
       add("hand.L",.45*mv*Math.max(0,-q),0,0);add("hand.R",.45*mv*Math.max(0,q),0,0);
       add("head",.04*mv*Math.sin(ph*2),0,0);add("spine",0,0,.025*mv*s);}
+    { /* 점프 준비(게이지): 뒷다리·앞다리를 접고 엉덩이를 낮춰 웅크림 → 꽉 차면 엉덩이 씰룩 / 공중: 오를 땐 쭉 뻗고, 내려올 땐 앞발을 내밀어 착지 준비 */
+      const ch=C.userData.charge||0,air=C.userData.air||0;
+      if(ch>0&&(pose==="walk"||pose==="crawl"||pose==="stand")){const k=Math.min(1,ch*1.6),wig=ch>.6?Math.sin(t/55)*.09*(ch-.6)/.4:0;
+        add("upperarm.L",.5*k,0,0);add("upperarm.R",.5*k,0,0);add("forearm.L",-1.0*k,0,0);add("forearm.R",-1.0*k,0,0);add("hand.L",.5*k,0,0);add("hand.R",.5*k,0,0);
+        add("thigh.L",-.62*k,0,0);add("thigh.R",-.62*k,0,0);add("shin.L",1.2*k,0,0);add("shin.R",1.2*k,0,0);add("foot.L",-.6*k,0,0);add("foot.R",-.6*k,0,0);
+        add("spine",.08*k,0,0);add("neck",.12*k,0,0);add("head",-.12*k,0,0);add("hips",0,0,wig);add("tail.01",.25*k,0,0);add("tail.03",0,0,wig*1.5)}
+      if(air&&(pose==="walk"||pose==="crawl"||pose==="stand")){const up=Math.max(0,Math.min(1,air/6)),dn=Math.max(0,Math.min(1,-air/6));
+        add("upperarm.L",-.9*up-.55*dn,0,0);add("upperarm.R",-.9*up-.55*dn,0,0);add("forearm.L",.15*up,0,0);add("forearm.R",.15*up,0,0);add("hand.L",-.3*up+.2*dn,0,0);add("hand.R",-.3*up+.2*dn,0,0);
+        add("thigh.L",.75*up-.35*dn,0,0);add("thigh.R",.75*up-.35*dn,0,0);add("shin.L",-.25*up+.3*dn,0,0);add("shin.R",-.25*up+.3*dn,0,0);add("foot.L",.3*up,0,0);add("foot.R",.3*up,0,0);
+        add("spine",-.1*up+.06*dn,0,0);add("tail.01",-.3*up,0,0)}}
     if(pose==="stand")add("head",0,.15*Math.sin(t/1900),.05*Math.sin(t/1300));
     if(pose==="sit")add("head",0,.12*Math.sin(t/1900),.04*Math.sin(t/1300));
     if(pose==="knead"){ /* 꾹꾹이: 왼발 들기→꾸욱, 오른발 들기→꾸욱 … 한 발씩만 움직이고 몸 전체는 펌프질하지 않음. 누르는 쪽 어깨로만 체중 이동 */
