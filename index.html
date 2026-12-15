@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <div class="load" id="load">옥상 광장으로 가는 중…</div>
 <canvas id="cv" aria-label="3D 고양이 미리보기. 끌어서 돌릴 수 있어요"></canvas>
 <div id="tag" class="out"><i>♥</i><span id="tagName">치즈</span></div>
-<div class="hud plate out" role="button" tabindex="0" title="고양이 선택으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><g fill="#fff"><ellipse cx="20" cy="25" rx="7.5" ry="6.2"/><circle cx="11.5" cy="17" r="3.2"/><circle cx="17" cy="12" r="3.2"/><circle cx="23" cy="12" r="3.2"/><circle cx="28.5" cy="17" r="3.2"/></g></svg><div><b>‹ 캐릭터 만들기</b><small>옥상 광장 입장 전, 나만의 고양이</small></div></div>
+<div class="hud plate out" role="button" tabindex="0" title="고양이 선택으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#5B4BA0"/><g fill="#fff"><ellipse cx="20" cy="25" rx="7.5" ry="6.2"/><circle cx="11.5" cy="17" r="3.2"/><circle cx="17" cy="12" r="3.2"/><circle cx="23" cy="12" r="3.2"/><circle cx="28.5" cy="17" r="3.2"/></g></svg><div><b>‹ 고양이 선택 돌아가기</b><small>지금 만드는 고양이는 저장해야 남아요</small></div></div>
 <style>
 .slots{right:max(32px,env(safe-area-inset-right));top:calc(max(28px,env(safe-area-inset-top)) + 96px);width:84px;height:84px;border-radius:6px;background:var(--lav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;color:var(--ink)}
 .slots svg{width:34px;height:34px}.slots small{font-size:13px;color:var(--pu)}
@@ -2171,6 +2171,8 @@ const count=()=>SLOTS.filter(Boolean).length;
 function toast2(t){const e=$("svToast");e.textContent=t;e.classList.add("on");clearTimeout(toast2.t);toast2.t=setTimeout(()=>e.classList.remove("on"),2200)}
 try{const a=JSON.parse(localStorage.getItem(SLOT_KEY)||"null");if(Array.isArray(a))SLOTS=[0,1,2].map(i=>clean(a[i]))}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(SLOT_KEY,JSON.stringify(SLOTS))}catch(e){}};
+if(!SLOTS.some(Boolean)){SLOTS[0]=clean({fur:"#2B2A30",pat:"tuxedo",eyeL:"#E2A42E",eyeR:"#E2A42E",pose:"stand",neck:"bell",name:"까망"});
+  SLOTS[1]=clean({fur:"#E39A4B",pat:"tabbyw",eyeL:"#5DBB63",eyeR:"#5DBB63",pose:"stand",hat:"beret",neck:"bell_y",name:"치즈"});saveLocal()}
 async function writeSlot(i){saveLocal();if(!DB)return;
   try{const ref=DB.collection("data/users/"+UID).doc("slot"+i);if(SLOTS[i])await ref.set({cat:SLOTS[i],t:Date.now()});else await ref.delete()}
   catch(e){toast2(e&&e.code==="quota_exceeded"?"저장 공간이 가득 찼어요":"이 브라우저에만 저장했어요")}}
