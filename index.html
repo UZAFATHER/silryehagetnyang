@@ -75,6 +75,11 @@ body.ingame .slots,body.ingame .sw{display:none}
 <button class="sw out" id="swL" aria-label="이전 고양이" hidden><svg viewBox="0 0 20 20"><path d="M13 3L6 10l7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="sw out" id="swR" aria-label="다음 고양이" hidden><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="svToast"></div>
+<div class="modal" id="rpmod" role="dialog" aria-modal="true" aria-label="사진으로 방 만들기"><div class="pm"><h3>📷 사진으로 방 만들기</h3>
+<p id="rpst">방 입구 쪽에서 방 안쪽을 향해 찍은 사진이 좋아요. 사진 속 침대·소파·TV·의자·화분 같은 가구를 찾아서 비슷한 자리에 놓아 줘요. 사진은 이 기기 안에서만 분석해요.</p>
+<div id="rpstage" hidden><canvas id="rpcv"></canvas></div><div id="rpres"></div>
+<label class="pbtn out">방 사진 찍기 / 고르기<input type="file" id="rpfile" accept="image/*" hidden></label>
+<div class="mb"><button class="sv out" id="rpapply" disabled>이 방으로 만들기</button><button class="out" id="rpclose">닫기</button></div></div></div>
 <div class="modal" id="pmod" role="dialog" aria-modal="true" aria-label="우리 고양이 사진으로 만들기"><div class="pm"><h3>📷 우리 고양이 사진으로</h3>
 <p id="phint">고양이가 잘 보이는 사진을 찍거나 골라 주세요. 사진은 이 기기 안에서만 분석해요.</p>
 <div id="pstage" hidden><canvas id="pcv"></canvas><div id="pbox" hidden></div></div><div id="pres"></div>
@@ -410,6 +415,10 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 @media(max-width:620px){.gjc{gap:8px}.gjc #grun{height:50px!important;font-size:16px!important}}
 @media (orientation:landscape) and (max-height:520px){.gjc{gap:6px}.gjc #grun{height:42px!important;font-size:14px!important}}
 @media(max-width:620px){.it span:not(.f){white-space:normal;word-break:keep-all;line-height:1.12;font-size:12px;width:calc(100% + 12px);margin-left:-6px}}
+#rpmod .pm{background:#fff;border-radius:6px;padding:18px;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:10px}
+#rpmod h3{margin:0;font-weight:400;font-size:24px;color:var(--pu)}#rpst{margin:0;font-size:14px;color:#5A5578;line-height:1.45}
+#rpstage{border:3px solid var(--ink);border-radius:6px;overflow:hidden;background:#EEE}#rpcv{display:block;width:100%;height:auto}
+#rpres{display:flex;flex-direction:column;gap:6px}#rpapply:disabled{opacity:.4}#rpmod{z-index:60}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
@@ -427,7 +436,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 <button class="gh out" id="gsnd" aria-label="소리 끄기" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15h7l9-7v24l-9-7H7z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><path class="w" d="M28 14c3 3 3 9 0 12M32 10c5 5 5 15 0 20" fill="none" stroke="#2F2660" stroke-width="3" stroke-linecap="round"/><path class="x" d="M28 15l9 10M37 15l-9 10" stroke="#E0524F" stroke-width="3.4" stroke-linecap="round"/></svg><span>소리</span></button>
 <button class="gh out" id="gedit" aria-label="꾸미기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l3-9L26 8l6 6-15 15z" fill="#FFD24D" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><path d="M23 11l6 6" stroke="#2F2660" stroke-width="3"/></svg><span>꾸미기</span></button>
 <button class="out" id="gdoor"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="5" width="20" height="31" rx="2" fill="#B98A5E" stroke="#2F2660" stroke-width="3"/><circle cx="25" cy="21" r="2.4" fill="#FFD24D"/></svg><span>들어가기</span></button>
-<div id="etop" class="out"><div id="emode"><button data-m="furn">가구 꾸미기</button><button data-m="room">방 구조</button></div><button id="eundo" class="ic" aria-label="되돌리기"></button><button id="eredo" class="ic" aria-label="다시하기"></button><button id="enew">새로 만들기</button><button id="ereset">처음 배치로</button><button id="edone">완료</button></div>
+<div id="etop" class="out"><div id="emode"><button data-m="furn">가구 꾸미기</button><button data-m="room">방 구조</button></div><button id="eundo" class="ic" aria-label="되돌리기"></button><button id="eredo" class="ic" aria-label="다시하기"></button><button id="ephoto">📷 사진으로</button><button id="enew">새로 만들기</button><button id="ereset">처음 배치로</button><button id="edone">완료</button></div>
 <div id="epal"><div id="etabs"></div><div id="egrid"></div></div>
 <div id="estool" class="out"></div><div id="efl" class="out"></div>
 <div id="efab"><button id="efrot" class="out" aria-label="돌리기"></button><button id="efdel" class="out" aria-label="지우기"></button></div>
@@ -1441,7 +1450,63 @@ function eFloor(rc){const t=-rc.ray.origin.y/rc.ray.direction.y;return t>0?rc.ra
 function eHitAsset(rc){const h=rc.intersectObjects(eRec().AG.children,true).find(q=>!q.object.userData.ov);return h?h.object.userData.asset:null}
 function eAdd(k,p){const rec=eRec(),o={k,x:0,z:0,r:0};const panel=$("epal").getBoundingClientRect(),wide=panel.left>innerWidth*.5;
   const f=p||eFloor(eRay({clientX:wide?panel.left/2:innerWidth/2,clientY:wide?innerHeight*.5:innerHeight*.4}));if(f){o.x=f.x;o.z=f.z}eClamp(o);rec.layout.push(o);eRebuildOne(o);ePush();return o}
-function initEdit(){
+/* ---------- 사진으로 방 만들기: 방 사진 속 가구를 찾아 같은 자리에 비슷한 가구를 놓고, 바닥 색도 맞춤 ---------- */
+const RP={img:null,dets:[],plan:null};
+async function cocoDetector(){if(window.__coco)return window.__coco;
+  if(!window.cocoSsd){const L=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+    if(!window.tf)await L("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js");await L("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")}
+  window.__coco=await Promise.race([cocoSsd.load({base:"lite_mobilenet_v2"}),new Promise((_,no)=>setTimeout(()=>no("timeout"),20000))]);return window.__coco}
+const RP_MAP={bed:"bed",couch:"sofa",chair:"stool",tv:"tv",laptop:"table","potted plant":"plant","dining table":"table",refrigerator:"fridge",oven:"counter",microwave:"counter",sink:"counter",
+  book:"bookshelf",clock:"frame",vase:"plant2","teddy bear":"toys","sports ball":"toys",cat:"catbed",dog:"catbed",bowl:"bowls",suitcase:"box",backpack:"openbox",toilet:null};
+const RP_KO={bed:"침대",sofa:"소파",stool:"의자",tv:"TV",table:"테이블","plant":"큰 화분",fridge:"냉장고",counter:"주방 조리대",bookshelf:"책장",frame:"액자",plant2:"작은 화분",toys:"장난감",catbed:"방석",bowls:"밥그릇",box:"상자",openbox:"종이 상자",rug:"러그",lamp:"스탠드",wardrobe:"장롱"};
+function rpFloor(cv){const g=cv.getContext("2d"),w=cv.width,h=cv.height,d=g.getImageData(Math.round(w*.2),Math.round(h*.86),Math.round(w*.6),Math.round(h*.12)).data;let r=0,gg=0,b=0,n=0;
+  for(let i=0;i<d.length;i+=16){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}r/=n;gg/=n;b/=n;
+  const opts=[["wood",[200,155,106]],["mint",[189,232,214]],["pink",[246,201,214]],["lav",[216,204,242]],["gray",[214,211,220]],["yel",[248,227,160]]];
+  const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx-mn<22)return ["gray",[r,gg,b]];   /* 무채색 바닥 */
+  if(r>gg&&gg>b&&r-b>40&&mx<215)return ["wood",[r,gg,b]];                            /* 갈색 계열 = 나무 */
+  let best=opts[0],bd=1e9;for(const o of opts){const c=o[1],dd=(c[0]-r)**2+(c[1]-gg)**2+(c[2]-b)**2;if(dd<bd){bd=dd;best=o}}return [best[0],[r,gg,b]]}
+function rpPlan(dets,W,H){const out=[],used=[],books=dets.filter(d=>d.class==="book");
+  const half=(k,r)=>{const h=AS[k].h;return r%2?[h[1],h[0]]:h};
+  const fits=(k,x,z,r)=>{const [hx,hz]=half(k,r);if(x-hx<ROOM.X0+.3||x+hx>ROOM.X1-.3||z-hz<ROOM.Z0+.3||z+hz>ROOM.Z1-.3)return false;
+    if(z+hz>ROOM.Z1-2.2&&x-hx<ROOM.X0+3)return false;   /* 입구 앞은 비우기 */
+    return !used.some(u=>x-hx<u.x1-.1&&x+hx>u.x0+.1&&z-hz<u.z1-.1&&z+hz>u.z0+.1)};
+  const place=(k,cx,cz,r,src)=>{const [hx,hz]=half(k,r);cx=Math.max(ROOM.X0+hx+.4,Math.min(ROOM.X1-hx-.4,cx));cz=Math.max(ROOM.Z0+hz+.4,Math.min(ROOM.Z1-hz-.4,cz));
+    for(let s=0;s<40;s++){const a=s*2.39,rr=s*.45,x=Math.round((cx+Math.cos(a)*rr)*2)/2,z=Math.round((cz+Math.sin(a)*rr)*2)/2;
+      if(fits(k,x,z,r)){const [hx2,hz2]=half(k,r);used.push({x0:x-hx2,x1:x+hx2,z0:z-hz2,z1:z+hz2});out.push({k,x,z,r,src});return true}}return false};
+  /* 사진 좌표 → 방 좌표: 가로 위치 → x, 물건 아랫변 높이 → 앞뒤(z). 사진은 방 앞쪽(입구 쪽)에서 안쪽을 찍었다고 가정 */
+  const toXZ=d=>{const [bx,by,bw,bh]=d.bbox,cx=(bx+bw/2)/W,bot=(by+bh)/H;const t=Math.max(0,Math.min(1,(bot-.42)/.56));
+    const z=ROOM.Z0+1.2+t*(ROOM.Z1-ROOM.Z0-3.4),spread=.55+.45*t;return [(cx-.5)*(ROOM.X1-ROOM.X0-3)*spread*1.15,z]};
+  const big=["bed","sofa","fridge","counter","tv","table","bookshelf"];
+  const list=dets.filter(d=>d.score>.35&&RP_MAP[d.class]&&d.class!=="book").map(d=>({d,k:RP_MAP[d.class]}));
+  if(books.length>=3){const bx=Math.min(...books.map(b=>b.bbox[0])),by=Math.min(...books.map(b=>b.bbox[1])),ex=Math.max(...books.map(b=>b.bbox[0]+b.bbox[2])),ey=Math.max(...books.map(b=>b.bbox[1]+b.bbox[3]));
+    list.push({d:{class:"book",bbox:[bx,by,ex-bx,ey-by],score:.5},k:"bookshelf"})}
+  list.sort((a,b)=>(big.includes(b.k)-big.includes(a.k))||(b.d.bbox[2]*b.d.bbox[3]-a.d.bbox[2]*a.d.bbox[3]));
+  const cnt={};for(const {d,k} of list){cnt[k]=(cnt[k]||0)+1;if(cnt[k]>(k==="stool"?4:k==="plant"||k==="plant2"?3:2))continue;
+    let [x,z]=toXZ(d),r=0;
+    if(k==="tv"||k==="bookshelf"||k==="fridge"||k==="frame"){z=ROOM.Z0+half(k,0)[1]+.5}               /* 벽에 붙는 가구는 안쪽 벽으로 */
+    if(k==="sofa")r=z<0?2:0;if(k==="bed"&&Math.abs(x)>ROOM.X1-6){r=x<0?1:3}
+    if(k==="counter"){r=x<0?0:2;x=x<0?ROOM.X0+1.5:ROOM.X1-1.5}
+    place(k,x,z,r,d.class)}
+  if(out.some(o=>o.k==="sofa")&&!out.some(o=>o.k==="rug")){const s=out.find(o=>o.k==="sofa");place("rug",s.x,s.z+(s.r===2?4.5:-4.5),0,"auto")}
+  place("catbed",ROOM.X1-3,ROOM.Z1-3,0,"auto");place("bowls",ROOM.X0+4,ROOM.Z0+2,0,"auto");
+  return out}
+function rpDraw(){const cv=$("rpcv"),g=cv.getContext("2d");if(!RP.img)return;g.drawImage(RP.img,0,0,cv.width,cv.height);const s=cv.width/RP.img.naturalWidth;
+  g.lineWidth=3;g.font="bold 15px sans-serif";for(const d of RP.dets){const k=RP_MAP[d.class];if(!k&&d.class!=="book")continue;const [x,y,w,h]=d.bbox.map(v=>v*s);
+    g.strokeStyle="#FFD24D";g.strokeRect(x,y,w,h);const t=RP_KO[k]||(d.class==="book"?"책":"");if(!t)continue;g.fillStyle="#2F2660";g.fillRect(x,y-20,g.measureText(t).width+10,20);g.fillStyle="#fff";g.fillText(t,x+5,y-5)}}
+async function rpLoad(f){const st=$("rpst"),url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();RP.img=img;
+  const cv=$("rpcv"),sc=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);$("rpstage").hidden=false;rpDraw();
+  st.textContent="가구를 찾는 중이에요… (처음엔 몇 초 걸려요)";$("rpapply").disabled=true;RP.dets=[];
+  try{const det=await cocoDetector();RP.dets=await det.detect(cv,30,.3)}catch(e){RP.dets=[];st.textContent="가구 찾기 도구를 불러오지 못했어요. 바닥 색만 맞출게요."}
+  rpDraw();const [fl,rgb]=rpFloor(cv);RP.plan={floor:fl,items:rpPlan(RP.dets,cv.width,cv.height)};
+  const names=RP.plan.items.filter(o=>o.src!=="auto").map(o=>RP_KO[o.k]||o.k);const fln=(FLOORS.find(f=>f[0]===fl)||[0,"나무"])[1];
+  $("rpres").innerHTML=`<div class="pr"><span>바닥</span><i style="background:rgb(${rgb.map(Math.round).join(",")})"></i><b>${fln}</b></div><div class="pr"><span>가구</span><b>${names.length?names.join(", "):"찾은 가구가 없어요"}</b></div><div class="pr"><small>고양이 방석과 밥그릇도 같이 놓아 줄게요. 만든 뒤에 직접 옮기고 고칠 수 있어요.</small></div>`;
+  if(RP.dets.length||names.length)st.textContent=names.length?"이렇게 찾았어요!":"가구는 못 찾았지만 바닥 색은 맞출 수 있어요.";$("rpapply").disabled=false}
+function rpApply(){const rec=eRec(),P=RP.plan;if(!P)return;rec.layout.length=0;for(const o of P.items)rec.layout.push({k:o.k,x:o.x,z:o.z,r:o.r});
+  rec.room=defaultRoom("home");if(P.floor!=="wood")for(let i=0;i<GI;i++)for(let j=0;j<GJ;j++)rec.room.f[i+","+j]=P.floor;
+  eSelect(null);buildRoom(rec);rec.WG.scale.y=.32;homeAssets(rec);ePush();$("rpmod").classList.remove("on");toast("사진 속 방을 옮겨 왔다냥! 마음에 안 드는 가구는 옮기거나 지워 보세요")}
+function rpInit(){$("ephoto").addEventListener("click",()=>{$("rpmod").classList.add("on")});$("rpclose").addEventListener("click",()=>$("rpmod").classList.remove("on"));
+  $("rpfile").addEventListener("change",e=>{const f=e.target.files[0];if(f)rpLoad(f);e.target.value=""});$("rpapply").addEventListener("click",rpApply)}
+function initEdit(){rpInit();
   $("gedit").addEventListener("click",()=>G.edit?exitEdit():enterEdit());$("edone").addEventListener("click",exitEdit);$("eundo").addEventListener("click",eUndo);$("eredo").addEventListener("click",eRedo);
   $("ereset").addEventListener("click",()=>{const b=$("ereset");if(Date.now()-ERESET>2500){ERESET=Date.now();b.textContent="한 번 더 누르면 초기화";setTimeout(()=>b.textContent="처음 배치로",2500);return}
     b.textContent="처음 배치로";const rec=eRec();rec.layout.length=0;HOME_DEF.forEach(o=>rec.layout.push(Object.assign({},o)));rec.room=defaultRoom("home");eSelect(null);buildRoom(rec);rec.WG.scale.y=.32;homeAssets(rec);ePush();toast("처음 배치로 되돌렸다냥")});
