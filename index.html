@@ -960,8 +960,9 @@ function mouseModel(){
   g.userData.parts={P,head,arms,legs,tail,bag,halo,sp,glowMats};return g}
 /* ================= 옥상 동네 (PPT 콘셉트: 아파트·빌라·단독주택·한옥 옥상 + 담장·지붕·판자 다리) ================= */
 const MC={};const mc=(c,o)=>{const k=c+(o?JSON.stringify(o):"");return MC[k]||(MC[k]=M(Object.assign({color:c},o||{})))};
-function tm(name,rx,ry,o){const t=TX[name].clone();t.needsUpdate=true;t.repeat.set(rx,ry);return new THREE.MeshStandardMaterial(Object.assign({map:t,roughness:.9},o||{}))}
-function BX(par,x0,x1,y0,y1,z0,z1,mat,col=true){par.add(mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat,[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2]));if(col)G.boxes.push({x0,x1,y0,y1,z0,z1})}
+function tm(name,rx,ry,o){const t=TX[name].clone();t.needsUpdate=true;t.repeat.set(rx,ry);const m=new THREE.MeshStandardMaterial(Object.assign({map:t,roughness:.9},o||{}));if(name==="cream")m.userData.cap=0xF2E5C9;return m}
+const CAPM={};/* 창문 무늬 벽 재질은 윗면·아랫면을 민무늬로 (지붕 아래 윗면에 창문이 보이던 문제) */
+function BX(par,x0,x1,y0,y1,z0,z1,mat,col=true){if(mat&&mat.userData&&mat.userData.cap){const c=CAPM[mat.userData.cap]||(CAPM[mat.userData.cap]=new THREE.MeshStandardMaterial({color:mat.userData.cap,roughness:.9}));mat=[mat,mat,c,c,mat,mat]}par.add(mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat,[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2]));if(col)G.boxes.push({x0,x1,y0,y1,z0,z1})}
 function texs2(){
   TX.aptW=cvTex(128,128,(g,w,h)=>{g.fillStyle="#F4F1F6";g.fillRect(0,0,w,h);g.fillStyle="#E4E0EA";g.fillRect(0,104,w,6);g.fillStyle="#fff";g.fillRect(22,22,84,70);g.fillStyle="#A9C4E4";g.fillRect(27,27,74,60);g.fillStyle="#C6DAF0";g.fillRect(27,27,36,60);g.fillStyle="#fff";g.fillRect(62,27,4,60)},[1,1]);
   TX.stone=cvTex(128,128,(g,w,h)=>{g.fillStyle="#A9A49D";g.fillRect(0,0,w,h);let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -1047,7 +1048,11 @@ function bgBuilding(par,x,z,k,r){const w=6+r()*4,d=6+r()*4;
 /* 정적인 배경 메시를 재질별로 하나로 합쳐서 그리기 호출 수를 크게 줄임 (폰 성능) */
 function mergeStatic(W){W.updateMatrixWorld(true);const by=new Map(),kill=[];
   W.traverse(o=>{if(!o.isMesh)return;let g=o.geometry;if(!g.attributes.uv||!g.attributes.normal)return;
-    g=g.index?g.toNonIndexed():g.clone();g.applyMatrix4(o.matrixWorld);const k=o.material.uuid;if(!by.has(k))by.set(k,{m:o.material,gs:[]});by.get(k).gs.push(g);kill.push(o)});
+    g=g.index?g.toNonIndexed():g.clone();g.applyMatrix4(o.matrixWorld);
+    const put=(m,gg)=>{const k=m.uuid;if(!by.has(k))by.set(k,{m,gs:[]});by.get(k).gs.push(gg)};
+    if(Array.isArray(o.material)){for(const gr of g.groups){const m=o.material[gr.materialIndex];if(!m)continue;const sub=new THREE.BufferGeometry();
+        for(const nm of["position","normal","uv"]){const at=g.attributes[nm],sz=at.itemSize;sub.setAttribute(nm,new THREE.BufferAttribute(at.array.slice(gr.start*sz,(gr.start+gr.count)*sz),sz))}put(m,sub)}g.dispose()}
+    else put(o.material,g);kill.push(o)});
   kill.forEach(o=>o.parent.remove(o));
   const rmEmpty=g=>{[...g.children].forEach(c=>{if(!c.isMesh){rmEmpty(c);if(!c.children.length)c.parent.remove(c)}})};rmEmpty(W);
   for(const {m,gs} of by.values()){let n=0;gs.forEach(g=>n+=g.attributes.position.count);const P=new Float32Array(n*3),Nn=new Float32Array(n*3),U=new Float32Array(n*2);let o=0;
