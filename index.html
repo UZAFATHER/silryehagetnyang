@@ -1467,7 +1467,7 @@ window.cocoDetector=cocoDetector;async function cocoDetector(){if(window.__coco)
   if(!window.cocoSsd){const L=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
     if(!window.tf)await L("ml/tf.min.js");await L("ml/coco-ssd.min.js")}
   /* 모델 파일을 사이트에 같이 올려 둬서 외부 서버(구글 저장소)가 막혀도 동작 */
-  window.__coco=await Promise.race([cocoSsd.load({base:"mobilenet_v2",modelUrl:new URL("ml/coco/model.json",location.href).href}),new Promise((_,no)=>setTimeout(()=>no("timeout"),40000))]);return window.__coco}
+  window.__coco=await Promise.race([cocoSsd.load({base:"mobilenet_v2",modelUrl:(/github\.io$|localhost/.test(location.hostname)?new URL("ml/coco/model.json",location.href).href:"https://uzafather.github.io/silryehagetnyang/ml/coco/model.json")}),new Promise((_,no)=>setTimeout(()=>no("timeout"),40000))]);return window.__coco}
 const RP_MAP={bed:"bed",couch:"sofa",chair:"stool",tv:"tv",laptop:"table","potted plant":"plant","dining table":"table",refrigerator:"fridge",oven:"counter",microwave:"counter",sink:"counter",
   book:"bookshelf",clock:"frame",vase:"plant2","teddy bear":"toys","sports ball":"toys",cat:"catbed",dog:"catbed",bowl:"bowls",suitcase:"box",backpack:"openbox",toilet:null};
 const RP_KO={bed:"침대",sofa:"소파",stool:"의자",tv:"TV",table:"테이블","plant":"큰 화분",fridge:"냉장고",counter:"주방 조리대",bookshelf:"책장",frame:"액자",plant2:"작은 화분",toys:"장난감",catbed:"방석",bowls:"밥그릇",box:"상자",openbox:"종이 상자",rug:"러그",lamp:"스탠드",wardrobe:"장롱"};
