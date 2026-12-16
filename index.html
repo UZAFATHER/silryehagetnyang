@@ -424,6 +424,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 .rpg button,.rpdel,.rpx{height:38px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:14px;color:var(--ink);padding:0 6px}.rpdel{background:#FFE1E6}.rpx{background:#fff}
 @media(max-width:620px){#efab.on{gap:6px!important}#efab button{width:46px!important;height:46px!important}#efab svg{width:24px!important;height:24px!important}}
 @media (max-width:620px),(pointer:coarse) and (max-height:520px){#glog{display:none!important}}
+body.hidemenu #gmove,body.hidemenu #gview2{display:none!important}#gmover{display:none}body.hidemenu #gmover{display:flex}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
@@ -431,6 +432,8 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
  <div class="row"><span>시점</span><div class="seg" data-s="view"><button data-v="3">3인칭</button><button data-v="1">1인칭</button></div></div>
  <div class="row"><span>고양이 눈</span><div class="seg" data-s="eye"><button data-v="0">끔</button><button data-v="1">켬</button></div></div>
  <div class="row"><span>소리</span><div class="seg" data-s="snd"><button data-v="1">켬</button><button data-v="0">끔</button></div></div>
+ <div class="row" id="gmover"><span>장소 이동</span><div class="seg"><button id="gmove2">열기</button></div></div>
+ <div class="row"><span>위쪽 버튼</span><div class="seg"><button id="ghide">숨기기</button></div></div>
  <div class="row" id="gfullr"><span>전체 화면</span><div class="seg"><button id="gfull">켜기</button></div></div></div>
 <div id="gmovep" class="out gpanel" role="dialog" aria-label="이동"><b>어디로 갈까냥?</b>
  <button data-go="plaza">옥상 광장<small>친구들이 모이는 곳</small></button><button data-go="home">우리 집<small>내 집 꾸미기</small></button>
@@ -2502,8 +2505,10 @@ function goFull(){const d=document,el=d.documentElement;if(d.fullscreenElement||
 const IS_IOS=/iP(hone|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1&&!document.documentElement.requestFullscreen);
 const STANDALONE=matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone;
 function iosGuide(on){$("iosg").classList.toggle("on",on)}
+function hideSync(){const on=document.body.classList.contains("hidemenu"),b=$("ghide");if(b){b.textContent=on?"보이기":"숨기기";b.classList.toggle("on",on)}}
 function fullSync(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement),b=$("gfull");if(b){b.textContent=on?"끄기":"켜기";b.classList.toggle("on",on)}}
-function startInit(){const fr=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(!fr)$("gfullr").hidden=true;
+function startInit(){try{if(localStorage.getItem("silrye_hidemenu")==="1")document.body.classList.add("hidemenu")}catch(e){}hideSync();
+  $("gmove2").addEventListener("click",()=>{menuOpen(null);setTimeout(()=>menuOpen("gmovep"),0)});$("ghide").addEventListener("click",()=>{const on=document.body.classList.toggle("hidemenu");try{localStorage.setItem("silrye_hidemenu",on?"1":"0")}catch(e){}hideSync();if(on)toast("이동·시점 버튼을 숨겼어요. 톱니바퀴에서 다시 보일 수 있어요")});const fr=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(!fr)$("gfullr").hidden=true;
   $("gfull").addEventListener("click",()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else goFull()});
   ["fullscreenchange","webkitfullscreenchange"].forEach(k=>document.addEventListener(k,()=>{fullSync();setTimeout(()=>dispatchEvent(new Event("resize")),120)}));fullSync();if(IS_IOS&&!STANDALONE&&window.top===window){$("tIos").hidden=false;let seen=0;try{seen=sessionStorage.getItem("silrye_iosg")}catch(e){}if(!seen){iosGuide(true);try{sessionStorage.setItem("silrye_iosg","1")}catch(e){}}}
   $("tIos").addEventListener("click",()=>iosGuide(true));$("iosClose").addEventListener("click",()=>iosGuide(false));
