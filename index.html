@@ -423,6 +423,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 #rppick>b{font-weight:400;font-size:16px;color:var(--pu)}#rppick small{font-size:12px;color:#6E6A8C}.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
 .rpg button,.rpdel,.rpx{height:38px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:14px;color:var(--ink);padding:0 6px}.rpdel{background:#FFE1E6}.rpx{background:#fff}
 @media(max-width:620px){#efab.on{gap:6px!important}#efab button{width:46px!important;height:46px!important}#efab svg{width:24px!important;height:24px!important}}
+@media (max-width:620px),(pointer:coarse) and (max-height:520px){#glog{display:none!important}}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
@@ -1462,42 +1463,43 @@ function eAdd(k,p){const rec=eRec(),o={k,x:0,z:0,r:0};const panel=$("epal").getB
   const f=p||eFloor(eRay({clientX:wide?panel.left/2:innerWidth/2,clientY:wide?innerHeight*.5:innerHeight*.4}));if(f){o.x=f.x;o.z=f.z}eClamp(o);rec.layout.push(o);eRebuildOne(o);ePush();return o}
 /* ---------- 사진으로 방 만들기: 방 사진 속 가구를 찾아 같은 자리에 비슷한 가구를 놓고, 바닥 색도 맞춤 ---------- */
 const RP={img:null,dets:[],plan:null,manual:[],off:new Set(),rgb:null};
-async function cocoDetector(){if(window.__coco)return window.__coco;
+window.cocoDetector=cocoDetector;async function cocoDetector(){if(window.__coco)return window.__coco;
   if(!window.cocoSsd){const L=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
-    if(!window.tf)await L("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js");await L("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")}
-  window.__coco=await Promise.race([cocoSsd.load({base:"lite_mobilenet_v2"}),new Promise((_,no)=>setTimeout(()=>no("timeout"),20000))]);return window.__coco}
+    if(!window.tf)await L("ml/tf.min.js");await L("ml/coco-ssd.min.js")}
+  /* 모델 파일을 사이트에 같이 올려 둬서 외부 서버(구글 저장소)가 막혀도 동작 */
+  window.__coco=await Promise.race([cocoSsd.load({base:"mobilenet_v2",modelUrl:new URL("ml/coco/model.json",location.href).href}),new Promise((_,no)=>setTimeout(()=>no("timeout"),40000))]);return window.__coco}
 const RP_MAP={bed:"bed",couch:"sofa",chair:"stool",tv:"tv",laptop:"table","potted plant":"plant","dining table":"table",refrigerator:"fridge",oven:"counter",microwave:"counter",sink:"counter",
   book:"bookshelf",clock:"frame",vase:"plant2","teddy bear":"toys","sports ball":"toys",cat:"catbed",dog:"catbed",bowl:"bowls",suitcase:"box",backpack:"openbox",toilet:null};
 const RP_KO={bed:"침대",sofa:"소파",stool:"의자",tv:"TV",table:"테이블","plant":"큰 화분",fridge:"냉장고",counter:"주방 조리대",bookshelf:"책장",frame:"액자",plant2:"작은 화분",toys:"장난감",catbed:"방석",bowls:"밥그릇",box:"상자",openbox:"종이 상자",rug:"러그",lamp:"스탠드",wardrobe:"장롱"};
 function rpFloor(cv){const g=cv.getContext("2d"),w=cv.width,h=cv.height,d=g.getImageData(Math.round(w*.2),Math.round(h*.86),Math.round(w*.6),Math.round(h*.12)).data;let r=0,gg=0,b=0,n=0;
   for(let i=0;i<d.length;i+=16){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}r/=n;gg/=n;b/=n;
   const opts=[["wood",[200,155,106]],["mint",[189,232,214]],["pink",[246,201,214]],["lav",[216,204,242]],["gray",[214,211,220]],["yel",[248,227,160]]];
-  const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(mx-mn<22)return ["gray",[r,gg,b]];   /* 무채색 바닥 */
+  const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);if(r>b+10&&r>=gg-2&&mx<225&&mx>60)return ["wood",[r,gg,b]];if(mx-mn<22)return ["gray",[r,gg,b]];   /* 무채색 바닥 */
   if(r>gg&&gg>b&&r-b>40&&mx<215)return ["wood",[r,gg,b]];                            /* 갈색 계열 = 나무 */
   let best=opts[0],bd=1e9;for(const o of opts){const c=o[1],dd=(c[0]-r)**2+(c[1]-gg)**2+(c[2]-b)**2;if(dd<bd){bd=dd;best=o}}return [best[0],[r,gg,b]]}
 function rpPlan(dets,W,H){const out=[],used=[],books=dets.filter(d=>d.class==="book"&&!RP.off.has(d));
   const half=(k,r)=>{const h=AS[k].h;return r%2?[h[1],h[0]]:h};
   const fits=(k,x,z,r)=>{const [hx,hz]=half(k,r);if(x-hx<ROOM.X0+.3||x+hx>ROOM.X1-.3||z-hz<ROOM.Z0+.3||z+hz>ROOM.Z1-.3)return false;
     if(z+hz>ROOM.Z1-2.2&&x-hx<ROOM.X0+3)return false;   /* 입구 앞은 비우기 */
-    return !used.some(u=>x-hx<u.x1-.1&&x+hx>u.x0+.1&&z-hz<u.z1-.1&&z+hz>u.z0+.1)};
+    if(k==="rug")return true;return !used.some(u=>!u.rug&&x-hx<u.x1-.1&&x+hx>u.x0+.1&&z-hz<u.z1-.1&&z+hz>u.z0+.1)};
   const place=(k,cx,cz,r,src)=>{const [hx,hz]=half(k,r);cx=Math.max(ROOM.X0+hx+.4,Math.min(ROOM.X1-hx-.4,cx));cz=Math.max(ROOM.Z0+hz+.4,Math.min(ROOM.Z1-hz-.4,cz));
     for(let s=0;s<40;s++){const a=s*2.39,rr=s*.45,x=Math.round((cx+Math.cos(a)*rr)*2)/2,z=Math.round((cz+Math.sin(a)*rr)*2)/2;
-      if(fits(k,x,z,r)){const [hx2,hz2]=half(k,r);used.push({x0:x-hx2,x1:x+hx2,z0:z-hz2,z1:z+hz2});out.push({k,x,z,r,src});return true}}return false};
+      if(fits(k,x,z,r)){const [hx2,hz2]=half(k,r);used.push({x0:x-hx2,x1:x+hx2,z0:z-hz2,z1:z+hz2,rug:k==="rug"});out.push({k,x,z,r,src});return true}}return false};
   /* 사진 좌표 → 방 좌표: 가로 위치 → x, 물건 아랫변 높이 → 앞뒤(z). 사진은 방 앞쪽(입구 쪽)에서 안쪽을 찍었다고 가정 */
   const toXZ=d=>{const [bx,by,bw,bh]=d.bbox,cx=(bx+bw/2)/W,bot=(by+bh)/H;const t=Math.max(0,Math.min(1,(bot-.42)/.56));
     const z=ROOM.Z0+1.2+t*(ROOM.Z1-ROOM.Z0-3.4),spread=.55+.45*t;return [(cx-.5)*(ROOM.X1-ROOM.X0-3)*spread*1.15,z]};
   const big=["bed","sofa","fridge","counter","tv","table","bookshelf"];
-  const list=dets.filter(d=>d.score>.35&&RP_MAP[d.class]&&d.class!=="book"&&!RP.off.has(d)).map(d=>({d,k:RP_MAP[d.class]})).concat(RP.manual.map(m=>({d:m,k:m.k})));
+  const list=dets.filter(d=>d.score>.28&&RP_MAP[d.class]&&d.class!=="book"&&!RP.off.has(d)).map(d=>({d,k:RP_MAP[d.class]})).concat(RP.manual.map(m=>({d:m,k:m.k})));
   if(books.length>=3){const bx=Math.min(...books.map(b=>b.bbox[0])),by=Math.min(...books.map(b=>b.bbox[1])),ex=Math.max(...books.map(b=>b.bbox[0]+b.bbox[2])),ey=Math.max(...books.map(b=>b.bbox[1]+b.bbox[3]));
     list.push({d:{class:"book",bbox:[bx,by,ex-bx,ey-by],score:.5},k:"bookshelf"})}
   list.sort((a,b)=>(big.includes(b.k)-big.includes(a.k))||(b.d.bbox[2]*b.d.bbox[3]-a.d.bbox[2]*a.d.bbox[3]));
   const cnt={};for(const {d,k} of list){cnt[k]=(cnt[k]||0)+1;if(d.class!=="manual"&&cnt[k]>(k==="stool"?4:k==="plant"||k==="plant2"?3:2))continue;
     let [x,z]=toXZ(d),r=0;
     if(["tv","bookshelf","fridge","frame","wardrobe","shelf1","shelf2","shelf3"].includes(k)){z=ROOM.Z0+half(k,0)[1]+.5}               /* 벽에 붙는 가구는 안쪽 벽으로 */
-    if(k==="sofa")r=z<0?2:0;if(k==="bed"&&Math.abs(x)>ROOM.X1-6){r=x<0?1:3}
+    if(k==="sofa")r=z<0?0:2;   /* 사진 속 소파는 보통 카메라(입구) 쪽을 봄 */if(k==="bed"&&Math.abs(x)>ROOM.X1-6){r=x<0?1:3}
     if(k==="counter"){r=x<0?0:2;x=x<0?ROOM.X0+1.5:ROOM.X1-1.5}
     place(k,x,z,r,d.class)}
-  if(out.some(o=>o.k==="sofa")&&!list.some(o=>o.k==="rug")&&!out.some(o=>o.k==="rug")){const s=out.find(o=>o.k==="sofa");place("rug",s.x,s.z+(s.r===2?4.5:-4.5),0,"auto")}
+  if(out.some(o=>o.k==="sofa")&&!list.some(o=>o.k==="rug")&&!out.some(o=>o.k==="rug")){const s=out.find(o=>o.k==="sofa");place("rug",s.x,s.z+(s.r===0?4.5:-4.5),0,"auto")}
   place("catbed",ROOM.X1-3,ROOM.Z1-3,0,"auto");place("bowls",ROOM.X0+4,ROOM.Z0+2,0,"auto");
   return out}
 function rpDraw(){const cv=$("rpcv"),g=cv.getContext("2d");if(!RP.img)return;g.drawImage(RP.img,0,0,cv.width,cv.height);const s=1;
@@ -1506,9 +1508,9 @@ function rpDraw(){const cv=$("rpcv"),g=cv.getContext("2d");if(!RP.img)return;g.d
 async function rpLoad(f){const st=$("rpst"),url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();RP.img=img;RP.manual=[];RP.off=new Set();$("rppick").hidden=true;
   const cv=$("rpcv"),sc=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.round(img.naturalWidth*sc);cv.height=Math.round(img.naturalHeight*sc);$("rpstage").hidden=false;rpDraw();
   st.textContent="가구를 찾는 중이에요… (처음엔 몇 초 걸려요)";$("rpapply").disabled=true;RP.dets=[];
-  try{const det=await cocoDetector();RP.dets=await det.detect(cv,30,.3)}catch(e){RP.dets=[];st.textContent="가구 찾기 도구를 불러오지 못했어요. 바닥 색만 맞출게요."}
+  RP.fail=0;try{const det=await cocoDetector();RP.dets=(await det.detect(cv,40,.22)).map(d=>d.class==="chair"&&d.bbox[2]>d.bbox[3]*1.05?Object.assign({},d,{class:"dining table"}):d)}catch(e){RP.dets=[];RP.fail=1;st.textContent="가구 찾기 도구를 불러오지 못했어요 ("+(e&&e.message||e)+"). 사진을 눌러 가구를 직접 넣어 주세요."}
   const [fl,rgb]=rpFloor(cv);RP.floor=fl;RP.rgb=rgb;rpReplan();
-  st.textContent="찾은 가구에 노란 네모가 생겨요. 빠진 가구(캣타워·장롱·러그 등)는 사진에서 그 자리를 눌러 추가하고, 잘못 찾은 건 눌러서 뺄 수 있어요.";$("rpapply").disabled=false}
+  if(!RP.fail)st.textContent="찾은 가구에 노란 네모가 생겨요. 빠진 가구(캣타워·장롱·러그 등)는 사진에서 그 자리를 눌러 추가하고, 잘못 찾은 건 눌러서 뺄 수 있어요.";$("rpapply").disabled=false}
 function rpReplan(){const cv=$("rpcv");rpDraw();RP.plan={floor:RP.floor,items:rpPlan(RP.dets,cv.width,cv.height)};
   const names=RP.plan.items.filter(o=>o.src!=="auto").map(o=>RP_KO[o.k]||AS[o.k].n);const fln=(FLOORS.find(f=>f[0]===RP.floor)||[0,"나무"])[1];
   $("rpres").innerHTML=`<div class="pr"><span>바닥</span><i style="background:rgb(${RP.rgb.map(Math.round).join(",")})"></i><b>${fln}</b></div><div class="pr"><span>가구</span><b>${names.length?names.join(", "):"아직 없어요 — 사진을 눌러 추가해 보세요"}</b></div><div class="pr"><small>고양이 방석과 밥그릇도 같이 놓아 줄게요. 만든 뒤에 직접 옮기고 고칠 수 있어요.</small></div>`}
@@ -2454,9 +2456,8 @@ function analyzeCat(cv,box){const W=cv.width,H=cv.height,x0=Math.max(0,box.x|0),
     pat=wht>.3?(stripes?"tabbyw":"tuxedo"):wht>.07?(stripes?"tabbyw":"socks"):(stripes?"tabby":"solid")}
   return {fur,pat,white:wht,main,cl}}
 function nearestEye(hex){const t=new THREE.Color(hex);let best=EYE[0][1],bd=1e9;for(const [,v] of EYE){const c=new THREE.Color(v),d=(c.r-t.r)**2+(c.g-t.g)**2+(c.b-t.b)**2;if(d<bd){bd=d;best=v}}return best}
-async function findCat(img){try{if(!window.cocoSsd){const L=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
-    await L("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js");await L("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")}
-  if(!PH.det)PH.det=await Promise.race([cocoSsd.load({base:"lite_mobilenet_v2"}),new Promise((_,no)=>setTimeout(()=>no("timeout"),15000))]);
+async function findCat(img){try{
+  if(!PH.det)PH.det=await window.cocoDetector();
   const r=(await PH.det.detect(img)).filter(q=>q.class==="cat"||q.class==="dog").sort((a,b)=>b.score-a.score)[0];return r?{x:r.bbox[0],y:r.bbox[1],w:r.bbox[2],h:r.bbox[3]}:null}catch(e){return null}}
 function phDraw(){const cv=$("pcv"),b=PH.box,el=$("pbox");if(!b){el.hidden=true;return}const k=cv.clientWidth/cv.width;el.hidden=false;
   Object.assign(el.style,{left:b.x*k+"px",top:b.y*k+"px",width:b.w*k+"px",height:b.h*k+"px"})}
