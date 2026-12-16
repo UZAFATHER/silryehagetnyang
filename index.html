@@ -422,6 +422,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 #rpcv{cursor:pointer}#rppick{border:3px solid var(--ink);border-radius:6px;background:#F4F0FC;padding:10px;display:flex;flex-direction:column;gap:8px}#rppick[hidden]{display:none}
 #rppick>b{font-weight:400;font-size:16px;color:var(--pu)}#rppick small{font-size:12px;color:#6E6A8C}.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
 .rpg button,.rpdel,.rpx{height:38px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:14px;color:var(--ink);padding:0 6px}.rpdel{background:#FFE1E6}.rpx{background:#fff}
+@media(max-width:620px){#efab.on{gap:6px!important}#efab button{width:46px!important;height:46px!important}#efab svg{width:24px!important;height:24px!important}}
 </style>
 <button class="hud ent2 out" id="enter2">입장하기</button><button class="hud ent2 ent3 out" id="enter3" hidden>우리 집 가기</button>
 <div class="gh" id="gmenu"><button id="gset" class="out" aria-label="설정" aria-expanded="false"><svg viewBox="-3 -3 46 46" style="overflow:visible" aria-hidden="true"><path d="M17 4h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" stroke="#2F2660" stroke-width="2.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="5.5" fill="#B9A2E6" stroke="#2F2660" stroke-width="2.6"/></svg></button><button id="gmove" class="out" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-11 11-19a11 11 0 0 0-22 0c0 8 11 19 11 19z" fill="#FFD24D" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><circle cx="20" cy="17" r="4" fill="#fff" stroke="#2F2660" stroke-width="2.4"/></svg><span>이동</span></button><button id="gview2" class="out" aria-pressed="false" aria-label="1인칭·3인칭 바꾸기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z" fill="#fff" stroke="#2F2660" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="20" cy="20" rx="3.2" ry="6" fill="#2F2660"/></svg><span>3인칭</span></button></div>
@@ -442,7 +443,7 @@ body:not(.ingame) #glog,body.editing #glog{display:none}#glog.empty #gloglist::b
 <div id="etop" class="out"><div id="emode"><button data-m="furn">가구 꾸미기</button><button data-m="room">방 구조</button></div><button id="eundo" class="ic" aria-label="되돌리기"></button><button id="eredo" class="ic" aria-label="다시하기"></button><button id="ephoto">📷 사진으로</button><button id="enew">새로 만들기</button><button id="ereset">처음 배치로</button><button id="edone">완료</button></div>
 <div id="epal"><div id="etabs"></div><div id="egrid"></div></div>
 <div id="estool" class="out"></div><div id="efl" class="out"></div>
-<div id="efab"><button id="efrot" class="out" aria-label="돌리기"></button><button id="efdel" class="out" aria-label="지우기"></button></div>
+<div id="efab"><button id="efup" class="out" aria-label="위로 올리기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8 8 22h8v10h8V22h8z" fill="#2F2660"/></svg></button><button id="efdn" class="out" aria-label="아래로 내리기"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32 8 18h8V8h8v10h8z" fill="#2F2660"/></svg></button><button id="efrot" class="out" aria-label="돌리기"></button><button id="efdel" class="out" aria-label="지우기"></button></div>
 <button class="gh out" id="gchat" aria-expanded="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h28v18H17l-7 6v-6H6z" fill="#fff" stroke="#2F2660" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="18" r="2" fill="#2F2660"/><circle cx="20" cy="18" r="2" fill="#2F2660"/><circle cx="26" cy="18" r="2" fill="#2F2660"/></svg><span>말하기</span></button>
 <div id="gchatp" class="out" role="dialog" aria-label="말하기"><div id="gemo"></div><div class="row"><input id="gchatin" maxlength="40" placeholder="하고 싶은 말 (40자)" autocomplete="off" enterkeyhint="send"><button id="gchatgo">보내기</button></div></div>
 <div class="gh" id="joy"><div id="knob"></div></div>
@@ -1282,10 +1283,10 @@ function loadMyHome(){try{const a=JSON.parse(localStorage.getItem(HKEY)||"null")
 function saveMyHome(){try{const r=G.worlds.home;localStorage.setItem(HKEY,JSON.stringify({v:2,layout:r.layout,room:r.room}))}catch(e){}}
 /* 에셋 1개 만들기: 그룹 + (회전 반영된) 월드 충돌 상자 */
 function makeAsset(o){const g=new THREE.Group(),keep=G.boxes;G.boxes=[];AS[o.k].b(g);const lb=G.boxes;G.boxes=keep;
-  g.position.set(o.x,0,o.z);g.rotation.y=-o.r*Math.PI/2;g.userData.asset=o;g.traverse(m=>{if(m.isMesh)m.userData.asset=o});
+  g.position.set(o.x,o.y||0,o.z);g.rotation.y=-o.r*Math.PI/2;g.userData.asset=o;g.traverse(m=>{if(m.isMesh)m.userData.asset=o});
   const c=Math.round(Math.cos(o.r*Math.PI/2)),s=Math.round(Math.sin(o.r*Math.PI/2)),wb=lb.map(b=>{const xs=[],zs=[];
     for(const [x,z] of[[b.x0,b.z0],[b.x1,b.z0],[b.x0,b.z1],[b.x1,b.z1]]){xs.push(o.x+x*c-z*s);zs.push(o.z+x*s+z*c)}
-    return {x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),y0:b.y0,y1:b.y1}});
+    return {x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),y0:b.y0+(o.y||0),y1:b.y1+(o.y||0)}});
   return {g,wb}}
 function assetHalf(o){const h=AS[o.k].h;return o.r%2?[h[1],h[0]]:[h[0],h[1]]}
 function buildHome(id){
@@ -1415,8 +1416,14 @@ function eSelect(o){if(EOV){EOV.parent&&EOV.parent.remove(EOV);EOV=null}ESEL=o;$
   const [hx,hz]=AS[o.k].h,pm=new THREE.MeshBasicMaterial({map:fpTex(),transparent:true,depthWrite:false});pm.map.repeat.set(Math.max(1,Math.round(hx)),Math.max(1,Math.round(hz)));
   const pl=mesh(new THREE.PlaneGeometry(hx*2+.4,hz*2+.4),pm,[0,.05,0],null,[-Math.PI/2,0,0]);pl.userData.ov=1;ov.add(pl);
   const am=new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.9,depthWrite:false}),tri=new THREE.Shape();tri.moveTo(0,.45);tri.lineTo(-.35,0);tri.lineTo(-.12,0);tri.lineTo(-.12,-.3);tri.lineTo(.12,-.3);tri.lineTo(.12,0);tri.lineTo(.35,0);tri.lineTo(0,.45);
-  for(const [x,z,a] of[[0,-hz-.9,0],[0,hz+.9,Math.PI],[-hx-.9,0,Math.PI/2],[hx+.9,0,-Math.PI/2]]){const ar=mesh(new THREE.ShapeGeometry(tri),am,[x,.07,z],null,[-Math.PI/2,0,a]);ar.userData.ov=1;ov.add(ar)}
+  const hitM=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+  for(const [x,z,a,dx,dz] of[[0,-hz-.9,0,0,-1],[0,hz+.9,Math.PI,0,1],[-hx-.9,0,Math.PI/2,-1,0],[hx+.9,0,-Math.PI/2,1,0]]){const ar=mesh(new THREE.ShapeGeometry(tri),am,[x,.07,z],null,[-Math.PI/2,0,a]);ar.userData.ov=1;ar.userData.arr=[dx,dz];ov.add(ar);
+    const hp=mesh(new THREE.PlaneGeometry(1.3,1.3),hitM,[x,.08,z],null,[-Math.PI/2,0,0]);hp.userData.arr=[dx,dz];ov.add(hp)}
   ov.traverse(m=>m.userData.ov=1);g.add(ov);EOV=ov}
+function eNudge(lx,lz){const o=ESEL;if(!o)return;const t=-o.r*Math.PI/2,c=Math.cos(t),sn=Math.sin(t);
+  o.x+=Math.round(lx*c+lz*sn);o.z+=Math.round(-lx*sn+lz*c);eClamp(o);eRebuildOne(o);eSelect(o);homeAssets(eRec());eSelect(o);ePush()}
+function eLift(d){const o=ESEL;if(!o)return;const y=Math.max(0,Math.min(7,Math.round(((o.y||0)+d)*2)/2));if(y===(o.y||0))return toast(d>0?"더 높이는 못 올려요":"바닥이에요");
+  o.y=y;if(!y)delete o.y;homeAssets(eRec());eSelect(o);ePush()}
 function eClamp(o){const [hx,hz]=assetHalf(o),{X0,X1,Z0,Z1}=ROOM;o.x=Math.max(X0+hx,Math.min(X1-hx,Math.round(o.x*2)/2));o.z=Math.max(Z0+hz,Math.min(Z1-hz,Math.round(o.z*2)/2))}
 function eRebuildOne(o){const rec=eRec(),old=rec.amap.get(o);if(old){rec.AG.remove(old);old.traverse(m=>{if(m.geometry&&!m.userData.ov)m.geometry.dispose()})}
   if(rec.layout.includes(o)){const {g}=makeAsset(o);rec.AG.add(g);rec.amap.set(o,g)}else rec.amap.delete(o)}
@@ -1538,7 +1545,7 @@ function initEdit(){rpInit();
     toast({wall:"바닥을 끌어서 벽을 그려요",door:"벽을 누르면 문이 생겨요 (고양이가 지나갈 수 있어요)",win:"벽을 누르면 창문이 생겨요",floor:"바닥 칸을 누르거나 끌어서 칠해요",stairs:"바닥을 누르면 계단이 놓여요",erase:"벽·문·창문이나 가구를 누르면 지워져요"}[ETOOL]||"도구를 끄면 화면을 돌릴 수 있어요")});
   $("efl").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){EFL=b.dataset.f;editPalette()}});
   $("efrot").addEventListener("click",()=>{if(!ESEL)return;ESEL.r=(ESEL.r+1)%4;eClamp(ESEL);eRebuildOne(ESEL);eSelect(ESEL);ePush()});
-  $("efdel").addEventListener("click",()=>{if(ESEL)eDelete(ESEL)});
+  $("efdel").addEventListener("click",()=>{if(ESEL)eDelete(ESEL)});$("efup").addEventListener("click",()=>eLift(.5));$("efdn").addEventListener("click",()=>eLift(-.5));
   cv.addEventListener("wheel",e=>{if(!G.edit)return;e.preventDefault();ECAM.z=Math.max(.35,Math.min(1.6,ECAM.z*(e.deltaY>0?1.1:.9)))},{passive:false});
   const paint=f=>{if(!f)return;const i=Math.floor((f.x-ROOM.X0)/GRID),j=Math.floor((f.z-ROOM.Z0)/GRID);if(i<0||j<0||i>=GI||j>=GJ)return;const k=i+","+j,r=eRec();
     if(EFL==="wood"){if(!r.room.f[k])return;delete r.room.f[k]}else{if(r.room.f[k]===EFL)return;r.room.f[k]=EFL}buildRoom(r);r.WG.scale.y=.32;EPAINT.ch=1};
@@ -1553,6 +1560,7 @@ function initEdit(){rpInit();
       if(f){const k=nearEdge(f);if(!k)return;const cur=r.room.e[k];if(cur==="e")return toast("현관문은 지울 수 없어요");
         if(ETOOL==="erase"){if(cur){const [o,i,j]=k.split(",");delete r.room.e[k];sparkle(V(o==="h"?gx(+i)+1:gx(+i),0,o==="h"?gz(+j):gz(+j)+1),V(2,3,2));roomChanged()}return}
         const t=ETOOL==="door"?"d":"n";r.room.e[k]=cur===t?"w":t;roomChanged()}return}
+    if(EM==="furn"&&ESEL&&EOV){const ah=rc.intersectObjects(EOV.children,true).find(q=>q.object.userData.arr);if(ah){eNudge(...ah.object.userData.arr);return}}
     const o=eHitAsset(rc);if(!o||EM!=="furn"){EORB={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0};return}
     eSelect(o);EDRAG=f?{id:e.pointerId,dx:o.x-f.x,dz:o.z-f.z,moved:0}:null;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
   cv.addEventListener("pointermove",e=>{if(!G.edit)return;if(EPT.has(e.pointerId))EPT.set(e.pointerId,[e.clientX,e.clientY]);
